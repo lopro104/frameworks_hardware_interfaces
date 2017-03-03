@@ -22,6 +22,30 @@
       "revId": "dd1f4b92750dca5206a37b495debe4c05990ec49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7bff2d8_bad28655",
+        "filename": "update-makefiles.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2017-03-03T00:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5799cf1_23e05a03",
+      "range": {
+        "startLine": 19,
+        "startChar": 26,
+        "endLine": 19,
+        "endChar": 53
+      },
+      "revId": "dd1f4b92750dca5206a37b495debe4c05990ec49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

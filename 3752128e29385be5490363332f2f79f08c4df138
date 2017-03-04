@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f80a53b6_ae69ba7f",
+        "filename": "project.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2017-03-04T00:01:37Z",
+      "side": 1,
+      "message": "Global +2 users should have +2 too.",
+      "revId": "3752128e29385be5490363332f2f79f08c4df138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

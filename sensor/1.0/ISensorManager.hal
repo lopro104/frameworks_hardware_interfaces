@@ -1,0 +1,199 @@
+/*
+ * Copyright (C) 2017 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package android.frameworks.sensor@1.0;
+
+import ISensor;
+import ISensorEventQueue;
+
+// frameworks/native/include/android/sensor.h
+
+// TODO clean up the comments.
+
+/**
+ * {@link ISensorManager} is an opaque type to manage sensors and
+ * events queues.
+ *
+ * {@link ISensorManager} is a singleton that can be obtained using
+ * getInstance().
+ *
+ * This file provides a set of functions that uses {@link
+ * ISensorManager} to access and list hardware sensors, and
+ * create and destroy event queues:
+ * - getSensorList()
+ * - getDefaultSensor()
+ * - getDefaultSensorEx()
+ * - createEventQueue()
+ * - destroyEventQueue()
+ */
+interface ISensorManager {
+
+    // TODO: Deprecated: use ISensorManager::getService instead?
+    /**
+     * Get a reference to the sensor manager. ASensorManager is a singleton
+     * per package as different packages may have access to different sensors.
+     *
+     * Deprecated: Use ASensorManager_getInstanceForPackage(const char*) instead.
+     *
+     * Example:
+     *
+     *     ASensorManager* sensorManager = ASensorManager_getInstance();
+     *
+     */
+    // ASensorManager* ASensorManager_getInstance();
+
+    // TODO: Deprecated: use ISensorManager::getService instead?
+    /**
+     * Get a reference to the sensor manager. ASensorManager is a singleton
+     * per package as different packages may have access to different sensors.
+     *
+     * Example:
+     *
+     *    ASensorManager* sensorManager = ASensorManager_getInstanceForPackage("foo.bar.baz");
+     *
+     */
+    // ASensorManager* ASensorManager_getInstanceForPackage(const char* packageName);
+
+    /**
+     * Returns the list of available sensors.
+     */
+    getSensorList() generates (vec<ISensor> list, Status status);
+
+    /**
+     * Returns the default sensor for the given type, or NULL if no sensor
+     * of that type exists.
+     */
+    getDefaultSensor(Type type) generates (ISensor sensor); // TODO type is correct?
+
+    // #if __ANDROID_API__ >= 21
+    /**
+     * Returns the default sensor with the given type and wakeUp properties or NULL if no sensor
+     * of this type and wakeUp properties exists.
+     */
+    getDefaultSensorEx(Type type, bool wakeUp) generates (ISensor sensor);
+    // #endif
+
+    /**
+     * Creates a new sensor event queue and associate it with a looper.
+     *
+     * "ident" is a identifier for the events that will be returned when
+     * calling ALooper_pollOnce(). The identifier must be >= 0, or
+     * ALOOPER_POLL_CALLBACK if providing a non-NULL callback.
+     */
+    // ASensorEventQueue* ASensorManager_createEventQueue(ASensorManager* manager,
+    //         ALooper* looper, int ident, ALooper_callbackFunc callback, void* data);
+    // TODO ALooper?
+
+    /**
+     * Destroys the event queue and free all resources associated to it.
+     */
+    // TODO does it resolve to the same binder?
+    destroyEventQueue(ISensorEventQueue queue, Status stsatus);
+
+
+    // #if __ANDROID_API__ >= __ANDROID_API_O__
+    /**
+     * Create direct channel based on shared memory
+     *
+     * Create a direct channel of {@link ASENSOR_DIRECT_CHANNEL_TYPE_SHARED_MEMORY} to be used
+     * for configuring sensor direct report.
+     *
+     * \param fd      file descriptor representing a shared memory created by
+     *                {@link ASharedMemory_create}
+     * \param size    size to be used, must be less or equal to size of shared memory.
+     *
+     * \return a positive integer as a channel id to be used in
+     *         {@link ASensorManager_destroyDirectChannel} and
+     *         {@link ASensorManager_configureDirectReport}, or value less or equal to 0 for failures.
+     */
+    createSharedMemoryDirectChannel(handle fd, uint64_t size)
+                         generates (ChannelId id, Status status);
+
+    /**
+     * Create direct channel based on AHardwareBuffer
+     *
+     * Create a direct channel of {@link ASENSOR_DIRECT_CHANNEL_TYPE_HARDWARE_BUFFER} type to be used
+     * for configuring sensor direct report.
+     *
+     * \param buffer  {@link AHardwareBuffer} instance created by {@link AHardwareBuffer_allocate}.
+     * \param size    the intended size to be used, must be less or equal to size of buffer.
+     *
+     * \return a positive integer as a channel id to be used in
+     *         {@link ASensorManager_destroyDirectChannel} and
+     *         {@link ASensorManager_configureDirectReport}, or value less or equal to 0 for failures.
+     */
+    // int ASensorManager_createHardwareBufferDirectChannel(
+    //         ASensorManager* manager, AHardwareBuffer const * buffer, size_t size);
+    // TODO AHardwareBuffer?
+
+    /**
+     * Destroy a direct channel
+     *
+     * Destroy a direct channel previously created using {@link ASensorManager_createDirectChannel}.
+     * The buffer used for creating direct channel does not get destroyed with
+     * {@link ASensorManager_destroy} and has to be close or released separately.
+     *
+     * \param channelId channel id (a positive integer) returned from
+     *                  {@link ASensorManager_createSharedMemoryDirectChannel} or
+     *                  {@link ASensorManager_createHardwareBufferDirectChannel}.
+     */
+    destroyDirectChannel(ChannelId channelId);
+
+    /**
+     * Configure direct report on channel
+     *
+     * Configure sensor direct report on a direct channel: set rate to value other than
+     * {@link ASENSOR_DIRECT_RATE_STOP} so that sensor event can be directly
+     * written into the shared memory region used for creating the buffer; set rate to
+     * {@link ASENSOR_DIRECT_RATE_STOP} will stop the sensor direct report.
+     *
+     * To stop all active sensor direct report configured to a channel, set sensor to NULL and rate to
+     * {@link ASENSOR_DIRECT_RATE_STOP}.
+     *
+     * In order to successfully configure a direct report, the sensor has to support the specified rate
+     * and the channel type, which can be checked by {@link ASensor_getHighestDirectReportRateLevel} and
+     * {@link ASensor_isDirectChannelTypeSupported}, respectively.
+     *
+     * Example:
+     * \code{.cpp}
+     *      ASensorManager *manager = ...;
+     *      ASensor *sensor = ...;
+     *      int channelId = ...;
+     *
+     *      ASensorManager_configureDirectReport(
+     *              manager, sensor, channel_id, ASENSOR_DIRECT_RATE_FAST);
+     * \endcode
+     *
+     * \param sensor    a {@link ASensor} to denote which sensor to be operate. It can be NULL if rate
+     *                  is {@link ASENSOR_DIRECT_RATE_STOP}, denoting stopping of all active sensor
+     *                  direct report.
+     * \param channelId channel id (a positive integer) returned from
+     *                  {@link ASensorManager_createSharedMemoryDirectChannel} or
+     *                  {@link ASensorManager_createHardwareBufferDirectChannel}.
+     *
+     * \return 0 for success or negative integer for failure.
+     */
+    configureDirectReport(
+            ISensor sensor, ChannelId channelId, DirectReportRate rate)
+        generates(Status status);
+
+    // #endif
+
+
+
+};
+
+

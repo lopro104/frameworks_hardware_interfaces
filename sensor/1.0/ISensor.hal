@@ -1,0 +1,122 @@
+/*
+ * Copyright (C) 2017 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package android.frameworks.sensor@1.0;
+
+// frameworks/native/include/android/sensor.h
+
+// TODO clean up the comments.
+
+/**
+ * {@link ISensor} is an opaque type that provides information about
+ * an hardware sensors.
+ *
+ * A {@link ISensor} pointer can be obtained using
+ * ISensorManager_getDefaultSensor(),
+ * ISensorManager_getDefaultSensorEx() or from a {@link ISensorList}.
+ *
+ * This file provides a set of functions to access properties of a
+ * {@link ISensor}:
+ * - getName()
+ * - getVendor()
+ * - getType()
+ * - getResolution()
+ * - getMinDelay()
+ * - getFifoMaxEventCount()
+ * - getFifoReservedEventCount()
+ * - getStringType()
+ * - getReportingMode()
+ * - isWakeUpSensor()
+ */
+interface ISensor {
+
+    /**
+     * Returns this sensor's name (non localized)
+     */
+    getName() generates (string name);
+
+    /**
+     * Returns this sensor's vendor's name (non localized)
+     */
+    getVendor() generates (string vendor);
+
+    /**
+     * Return this sensor's type
+     */
+    getType() generates (Type type);
+
+    /**
+     * Returns this sensors's resolution
+     */
+    getResolution() generates (float resolution);
+
+    /**
+     * Returns the minimum delay allowed between events in microseconds.
+     * A value of zero means that this sensor doesn't report events at a
+     * constant rate, but rather only when a new data is available.
+     */
+    getMinDelay() generates (int32_t minDelay);
+
+    // #if __ANDROID_API__ >= 21
+
+    /**
+     * Returns the maximum size of batches for this sensor. Batches will often be
+     * smaller, as the hardware fifo might be used for other sensors.
+     */
+    getFifoMaxEventCount() generates (int32_t count);
+
+    /**
+     * Returns the hardware batch fifo size reserved to this sensor.
+     */
+    ASensor_getFifoReservedEventCount() generates (int32_t count);
+
+    /**
+     * Returns this sensor's string type.
+     */
+    getStringType() generates (string type);
+
+    /**
+     * Returns the reporting mode for this sensor. One of AREPORTING_MODE_* constants.
+     */
+    getReportingMode() generates (ReportingMode reportingMode);
+
+    /**
+     * Returns true if this is a wake up sensor, false otherwise.
+     */
+    isWakeUpSensor() generates (bool wakeupSensor);
+
+    // #endif /* __ANDROID_API__ >= 21 */
+
+    // #if __ANDROID_API__ >= __ANDROID_API_O__
+    /**
+     * Test if sensor supports a certain type of direct channel.
+     *
+     * @param channelType  Channel type constant, either
+     *                     {@ASENSOR_DIRECT_CHANNEL_TYPE_SHARED_MEMORY}
+     *                     or {@link ASENSOR_DIRECT_CHANNEL_TYPE_HARDWARE_BUFFER}.
+     * @returns true if sensor supports the specified direct channel type.
+     */
+    isDirectChannelTypeSupported(DirectChannelType channelType)
+                      generates (bool isSupported);
+    /**
+     * Get the highest direct rate level that a sensor support.
+     *
+     * @return a ASENSOR_DIRECT_RATE_... enum denoting the highest rate level supported by the sensor.
+     *         If return value is {@link ASENSOR_DIRECT_RATE_STOP}, it means the sensor
+     *         does not support direct report.
+     */
+    getHighestDirectReportRateLevel() generates (DirectReportRate rate);
+};

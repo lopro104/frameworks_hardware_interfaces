@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d9640a0c_f511ebeb",
+        "filename": "sensor/1.0/ISensorEventQueue.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-07T19:25:50Z",
+      "side": 1,
+      "message": "This gonna be strange.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 80
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84e612ce_337723e2",
         "filename": "sensor/1.0/ISensorManager.hal",
         "patchSetId": 1
@@ -48,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "02120202_ad23acdf",
+        "filename": "sensor/1.0/ISensorManager.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-07T19:25:50Z",
+      "side": 1,
+      "message": "getService will be fine. We can do client tracking in implementation.",
+      "parentUuid": "e57538a6_56525b4d",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 85
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1886465_573333bb",
         "filename": "sensor/1.0/ISensorManager.hal",
         "patchSetId": 1
@@ -64,6 +111,53 @@
         "startChar": 0,
         "endLine": 98,
         "endChar": 20
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a52a9e6_53ae4a6f",
+        "filename": "sensor/1.0/ISensorManager.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-07T19:25:50Z",
+      "side": 1,
+      "message": "This is the \"client native lib\" complexity I mentioned yesterday. We should re-implement this as a callback (assume hidl can handle 400Hz-800Hz call without problem) or recreate HAL version of the socket communication library. We need to discuss this in details.",
+      "parentUuid": "e1886465_573333bb",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "646bbea7_a17763ad",
+        "filename": "sensor/1.0/ISensorManager.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-07T19:25:50Z",
+      "side": 1,
+      "message": "all these should go away. HIDL is itself versioned.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 47
       },
       "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -110,6 +204,76 @@
         "startChar": 12,
         "endLine": 140,
         "endChar": 27
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f545d52_3f7426bd",
+        "filename": "sensor/1.0/ISensorManager.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-07T19:25:50Z",
+      "side": 1,
+      "message": "use \"handle\" type here. AHardwareBuffer is a wrapper.",
+      "parentUuid": "a8bd22e5_6a286951",
+      "range": {
+        "startLine": 140,
+        "startChar": 12,
+        "endLine": 140,
+        "endChar": 27
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3734fae8_8b77a0c5",
+        "filename": "sensor/1.0/ISensorManager.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-07T19:25:50Z",
+      "side": 1,
+      "message": "You might want to make this an object. I will explain why in meeting.",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 46
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff3c0696_081b8dc2",
+        "filename": "sensor/1.0/types.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-07T19:25:50Z",
+      "side": 1,
+      "message": "Can we reuse ISensors here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 21
       },
       "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",

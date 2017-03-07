@@ -1,0 +1,81 @@
+/*
+ * Copyright (C) 2017 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package android.frameworks.sensorservice@1.0;
+
+import IDirectReportChannel;
+
+import android.hardware.sensors@1.0::Result;
+import android.hardware.sensors@1.0::SensorInfo;
+import android.hardware.sensors@1.0::SensorType;
+
+/**
+ * ISensorManager is an interface to manage sensors
+ *
+ * This file provides a set of functions that uses
+ * ISensorManager to access and list hardware sensors.
+ */
+interface ISensorManager {
+
+    /**
+     * @return list   the list of available sensors, or empty on failure
+     * @return result OK on success or negative values on failure
+     */
+    getSensorList() generates (vec<SensorInfo> list, Result result);
+
+    /**
+     * @return sensor the default sensor for the given type, or undetermined
+     *                value on failure.
+     * @return result on failure (no sensor of that type exists), negative
+                      values indicating the error.
+     */
+    getDefaultSensor(SensorType type)
+          generates (SensorInfo sensor, Result result);
+
+    /**
+     * Create direct channel based on shared memory
+     *
+     * Create a direct channel of DIRECT_CHANNEL_ASHMEM to be used
+     * for configuring sensor direct report.
+     *
+     * @param mem     file descriptor representing a shared memory.
+     * @param size    size to be used, must be less or equal to size of
+     *                shared memory.
+     *
+     * @return chan   The created channel, or NULL if failure.
+     * @return result OK if successful, value less than 0 for failures.
+     */
+    createSharedMemoryDirectChannel(memory mem, uint64_t size)
+                         generates (IDirectReportChannel chan, Result result);
+
+    /**
+     * Create direct channel based on hardware buffer
+     *
+     * Create a direct channel of DIRECT_CHANNEL_GRALLOC type to be used
+     * for configuring sensor direct report.
+     *
+     * @param buffer  file descriptor describing the hardware buffer.
+     * @param size    the intended size to be used, must be less or equal to
+     *                size of buffer.
+     *
+     * @return chan   The created channel, or NULL if failure.
+     * @return result OK if successful, value less than 0 for failures.
+     */
+    createHardwareBufferDirectChannel(handle buffer, uint64_t size)
+                           generates (IDirectReportChannel chan, Result result);
+};
+
+

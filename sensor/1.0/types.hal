@@ -1,0 +1,245 @@
+/*
+ * Copyright (C) 2017 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package android.frameworks.sensor@1.0;
+
+/** Negative == error. */
+// TODO better status enum?
+typedef int32_t Status;
+typedef uint32_t ChannelId;
+
+/**
+ * Sensor types.
+ * (keep in sync with hardware/sensors.h)
+ */
+enum Type : int32_t {
+    /**
+     * {@link ACCELEROMETER}
+     * reporting-mode: continuous
+     *
+     *  All values are in SI units (m/s^2) and measure the acceleration of the
+     *  device minus the force of gravity.
+     */
+    ACCELEROMETER       = 1,
+    /**
+     * {@link MAGNETIC_FIELD}
+     * reporting-mode: continuous
+     *
+     *  All values are in micro-Tesla (uT) and measure the geomagnetic
+     *  field in the X, Y and Z axis.
+     */
+    MAGNETIC_FIELD      = 2,
+    /**
+     * {@link GYROSCOPE}
+     * reporting-mode: continuous
+     *
+     *  All values are in radians/second and measure the rate of rotation
+     *  around the X, Y and Z axis.
+     */
+    GYROSCOPE           = 4,
+    /**
+     * {@link LIGHT}
+     * reporting-mode: on-change
+     *
+     * The light sensor value is returned in SI lux units.
+     */
+    LIGHT               = 5,
+    /**
+     * {@link PROXIMITY}
+     * reporting-mode: on-change
+     *
+     * The proximity sensor which turns the screen off and back on during calls is the
+     * wake-up proximity sensor. Implement wake-up proximity sensor before implementing
+     * a non wake-up proximity sensor. For the wake-up proximity sensor set the flag
+     * SENSOR_FLAG_WAKE_UP.
+     * The value corresponds to the distance to the nearest object in centimeters.
+     */
+    PROXIMITY           = 8,
+    /**
+     * {@link LINEAR_ACCELERATION}
+     * reporting-mode: continuous
+     *
+     *  All values are in SI units (m/s^2) and measure the acceleration of the
+     *  device not including the force of gravity.
+     */
+    LINEAR_ACCELERATION = 10
+};
+
+/**
+ * Sensor accuracy measure.
+ */
+enum AccuracyMeasure : int32_t {
+    /** no contact */
+    NO_CONTACT       = -1,
+    /** unreliable */
+    UNRELIABLE       = 0,
+    /** low accuracy */
+    ACCURACY_LOW     = 1,
+    /** medium accuracy */
+    ACCURACY_MEDIUM  = 2,
+    /** high accuracy */
+    ACCURACY_HIGH    = 3
+};
+
+/**
+ * Sensor Reporting Modes.
+ */
+enum ReportingMode : int32_t {
+    /** continuous reporting */
+    CONTINUOUS = 0,
+    /** reporting on change */
+    ON_CHANGE = 1,
+    /** on shot reporting */
+    ONE_SHOT = 2,
+    /** special trigger reporting */
+    SPECIAL_TRIGGER = 3
+};
+
+/**
+ * Sensor Direct Report Rates.
+ */
+enum DirectReportRate : int32_t {
+    /** stopped */
+    STOP = 0,
+    /** nominal 50Hz */
+    NORMAL = 1,
+    /** nominal 200Hz */
+    FAST = 2,
+    /** nominal 800Hz */
+    VERY_FAST = 3
+};
+
+/**
+ * Sensor Direct Channel Type.
+ */
+enum DirectChannelType : int32_t {
+    /** shared memory created by ASharedMemory_create */
+    SHARED_MEMORY = 1,
+    /** AHardwareBuffer */
+    HARDWARE_BUFFER = 2
+};
+
+/** Earth's gravity in m/s^2 */
+// #define ASENSOR_STANDARD_GRAVITY            (9.80665f)
+/** Maximum magnetic field on Earth's surface in uT */
+// #define ASENSOR_MAGNETIC_FIELD_EARTH_MAX    (60.0f)
+/** Minimum magnetic field on Earth's surface in uT*/
+// #define ASENSOR_MAGNETIC_FIELD_EARTH_MIN    (30.0f)
+
+/**
+ * A point in the 3D Cartesian coordinates.
+ */
+struct Cartesian3D {
+    float x;
+    float y;
+    float z;
+};
+
+struct SensorVector {
+    struct EulerAngle {
+        float azimuth;
+        float pitch;
+        float roll;
+    };
+    union Location {
+        float[3] v;
+        Cartesian3D cartesianPoint;
+        EulerAngle eulerAngle;
+    };
+
+    Location location;
+    int8_t status; // enum?
+    // uint8_t reserved[3];
+};
+
+struct MetaDataEvent {
+    int32_t what; // enum?
+    int32_t sensor; // enum?
+};
+
+struct UncalibratedEvent {
+    union UncaliberatedPoint {
+        float[3] v;
+        Cartesian3D point;
+    } uncalib;
+    union Bias {
+        float[3] v;
+        Cartesian3D delta;
+    } bias;
+
+    UncaliberatedPoint uncalib;
+    Bias bias;
+};
+
+struct HeartRateEvent {
+    float bpm;
+    int8_t status; // enum?
+};
+
+struct DynamicSensorEvent {
+    int32_t  connected;
+    int32_t  eventHandle; // handle?
+};
+
+struct AdditionalInfoEvent {
+    union Data {
+        int32_t[14] int32Data;
+        float  [14] floatData;
+    };
+
+    int32_t type; // is there an enum for this?
+    int32_t serial;
+    Data data;
+} ;
+
+typedef int64_t Timestamp;
+
+/**
+ * A sensor event.
+ */
+struct SensorEvent {
+
+    // I really don't like this. There must be a way around this.
+    union Data {
+        float[16]           data;
+        SensorVector        vector;
+        SensorVector        acceleration;
+        SensorVector        magnetic;
+        float               temperature;
+        float               distance;
+        float               light;
+        float               pressure;
+        float               relativeHumidity;
+        UncalibratedEvent   uncalibratedGyro;
+        UncalibratedEvent   uncalibratedMagnetic;
+        MetaDataEvent       metaData;
+        HeartRateEvent      heartRate;
+        DynamicSensorEvent  dynamicSensorMeta;
+        AdditionalInfoEvent additionalInfo;
+
+        uint64_t            stepCounter; // why is it separated?
+    };
+
+    // int32_t version; /* sizeof(struct ASensorEvent) */
+    int32_t sensor; // is there an enum for this?
+    int32_t type; // is there an enum for this?
+    // int32_t reserved0;
+    Timestamp timestamp;
+    Data data;
+
+    uint32_t flags; // bitfield?
+    // int32_t reserved1[3];
+};

@@ -1,0 +1,136 @@
+/*
+ * Copyright (C) 2017 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package android.frameworks.sensorservice@1.0;
+
+import android.hardware.sensors@1.0::types;
+
+/**
+ * ISensorManagerInstance is an interface to manage sensors.
+ *
+ * ISensorManagerInstance is a singleton that can be obtained using
+ * ISensorManager.getInstance(string).
+ *
+ * This file provides a set of functions that uses
+ * ISensorManagerInstance to access and list hardware sensors.
+ * - getSensorList()
+ * - getDefaultSensor()
+ * - getDefaultSensorEx()
+ */
+interface ISensorManagerInstance {
+
+    /**
+     * @return list   the list of available sensors.
+     * @return result OK on success or negative values on failure
+     */
+    getSensorList() generates (vec<SensorInfo> list, Result result);
+
+    /**
+     * @return sensor the default sensor for the given type.
+     * @return result on failure (no sensor of that type exists), negative
+                      values indicating the error.
+     */
+    getDefaultSensor(SensorType type)
+          generates (SensorInfo sensor, Result result);
+
+    /**
+     * @return sensor the default sensor with the given type and
+                      wakeUp properties.
+     * @return result on failure (no sensor of this type and wakeUp properties
+                      exists), negative values indicating the error.
+     */
+    getDefaultSensorEx(SensorType type, bool wakeUp)
+            generates (SensorInfo sensor, Result result);
+
+    /**
+     * Create direct channel based on shared memory
+     *
+     * Create a direct channel of DIRECT_CHANNEL_ASHMEM to be used
+     * for configuring sensor direct report.
+     *
+     * @param fd      file descriptor representing a shared memory.
+     * @param size    size to be used, must be less or equal to size of
+     *                shared memory.
+     *
+     * @return id     a positive integer as a channel id to be used in
+     *                destroyDirectChannel and configureDirectReport, or value
+     *                equal to 0 for failures.
+     * @return result OK if successful, value less than for failures.
+     */
+    createSharedMemoryDirectChannel(handle fd, uint64_t size)
+                         generates (int32_t id, Result result);
+
+    /**
+     * Create direct channel based on AHardwareBuffer
+     *
+     * Create a direct channel of DIRECT_CHANNEL_GRALLOC type to be used
+     * for configuring sensor direct report.
+     *
+     * @param buffer  file descriptor describing the hardware buffer.
+     * @param size    the intended size to be used, must be less or equal to
+     *                size of buffer.
+     *
+     * @return id     a positive integer as a channel id to be used in
+     *                destroyDirectChannel and configureDirectReport, or value
+     *                equal to 0 for failures.
+     * @return result OK if successful, value less than for failures.
+     */
+    createHardwareBufferDirectChannel(handle buffer, uint64_t size)
+                           generates (int32_t id, Result result);
+
+    /**
+     * Destroy a direct channel
+     *
+     * Destroy a direct channel previously created using createDirectChannel.
+     * The buffer used for creating direct channel does not get destroyed with
+     * destroy and has to be close or released separately.
+     *
+     * @param channelId channel id (a positive integer) returned from
+     *                  createSharedMemoryDirectChannel or
+     *                  createHardwareBufferDirectChannel. No effect
+     *                  if the channel isn't found.
+     */
+    destroyDirectChannel(int32_t channelId);
+
+    /**
+     * Configure direct report on channel
+     *
+     * Configure sensor direct report on a direct channel: set rate to value
+     * other than STOP so that sensor event can be directly written into the
+     * shared memory region used for creating the buffer; set rate to STOP will
+     * stop the sensor direct report.
+     *
+     * To stop all active sensor direct report configured to a channel, set
+     * sensor to -1 and rate to STOP.
+     *
+     * @param sensorHandle to denote which sensor to be operate. It can be -1
+     *                     if rate is STOP, denoting stopping of all active
+     *                     sensor direct report.
+     * @param channelId    channel id (a positive integer) returned from
+     *                     createSharedMemoryDirectChannel or
+     *                     createHardwareBufferDirectChannel.
+     *
+     * @return  result OK on success; BAD_VALUE if parameter is invalid (such as
+     *          rate level is not supported by sensor, channelHandle does not
+     *          exist, etc); INVALID_OPERATION if functionality is not
+     *          supported.
+     */
+    configureDirectReport(int32_t sensorHandle,
+                          int32_t channelId,
+                          RateLevel rate) generates (Result result);
+};
+
+

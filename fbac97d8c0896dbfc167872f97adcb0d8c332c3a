@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84e612ce_337723e2",
+        "filename": "sensor/1.0/ISensorManager.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-07T02:29:26Z",
+      "side": 1,
+      "message": "need to know how getInstance works and see if android.frameworks.sensor works in passthrough or binderized mode and see if getService can replace this.\n\nAlso see if we still need this deprecated func",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 52
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e57538a6_56525b4d",
+        "filename": "sensor/1.0/ISensorManager.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-07T02:29:26Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 85
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1886465_573333bb",
+        "filename": "sensor/1.0/ISensorManager.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-07T02:29:26Z",
+      "side": 1,
+      "message": "See how do we include ALooper",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe8f9403_6672c677",
+        "filename": "sensor/1.0/ISensorManager.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-07T02:29:26Z",
+      "side": 1,
+      "message": "fd should be able to be represented by a native_handle_t",
+      "range": {
+        "startLine": 122,
+        "startChar": 36,
+        "endLine": 122,
+        "endChar": 42
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8bd22e5_6a286951",
+        "filename": "sensor/1.0/ISensorManager.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-07T02:29:26Z",
+      "side": 1,
+      "message": "See how do we include AHardwareBuffer",
+      "range": {
+        "startLine": 140,
+        "startChar": 12,
+        "endLine": 140,
+        "endChar": 27
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

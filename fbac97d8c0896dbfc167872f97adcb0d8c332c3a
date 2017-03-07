@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ab1fd1db_20b9203f",
+        "filename": "sensor/1.0/ISensorEventQueue.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-07T19:41:55Z",
+      "side": 1,
+      "message": "Need to discuss this. I am only copy-pasting from sensors.h and making logical inductions from there.",
+      "parentUuid": "d9640a0c_f511ebeb",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 80
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84e612ce_337723e2",
         "filename": "sensor/1.0/ISensorManager.hal",
         "patchSetId": 1
@@ -365,6 +389,30 @@
       "writtenOn": "2017-03-07T19:25:50Z",
       "side": 1,
       "message": "Can we reuse ISensors here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f59dcb2_e3f5b67c",
+        "filename": "sensor/1.0/types.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-07T19:41:55Z",
+      "side": 1,
+      "message": "No. What do you mean? This is originally just a bunch of enums.",
+      "parentUuid": "ff3c0696_081b8dc2",
       "range": {
         "startLine": 28,
         "startChar": 0,

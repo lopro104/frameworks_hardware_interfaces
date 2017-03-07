@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "0f8217eb_f7756595",
+        "filename": "sensor/1.0/ISensorManager.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-07T19:39:42Z",
+      "side": 1,
+      "message": "need to discuss this in meeting. My concern is that if it is a binderized HAL getService has a process per ISensorManager for each package",
+      "parentUuid": "02120202_ad23acdf",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 85
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1886465_573333bb",
         "filename": "sensor/1.0/ISensorManager.hal",
         "patchSetId": 1
@@ -153,6 +177,30 @@
       "writtenOn": "2017-03-07T19:25:50Z",
       "side": 1,
       "message": "all these should go away. HIDL is itself versioned.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 47
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc9e919b_74dee4f9",
+        "filename": "sensor/1.0/ISensorManager.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-07T19:39:42Z",
+      "side": 1,
+      "message": "that\u0027s why it is a comment :)\n(I am just copy pasting)",
+      "parentUuid": "646bbea7_a17763ad",
       "range": {
         "startLine": 107,
         "startChar": 0,
@@ -235,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "2f88185f_8d0a0076",
+        "filename": "sensor/1.0/ISensorManager.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-07T19:39:42Z",
+      "side": 1,
+      "message": "okay",
+      "parentUuid": "8f545d52_3f7426bd",
+      "range": {
+        "startLine": 140,
+        "startChar": 12,
+        "endLine": 140,
+        "endChar": 27
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3734fae8_8b77a0c5",
         "filename": "sensor/1.0/ISensorManager.hal",
         "patchSetId": 1
@@ -246,6 +318,30 @@
       "writtenOn": "2017-03-07T19:25:50Z",
       "side": 1,
       "message": "You might want to make this an object. I will explain why in meeting.",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 46
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f503400d_46f7d794",
+        "filename": "sensor/1.0/ISensorManager.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-07T19:39:42Z",
+      "side": 1,
+      "message": "like ISensorChannel? make sense",
+      "parentUuid": "3734fae8_8b77a0c5",
       "range": {
         "startLine": 153,
         "startChar": 4,

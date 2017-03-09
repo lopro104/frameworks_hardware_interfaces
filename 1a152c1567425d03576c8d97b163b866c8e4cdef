@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2a02a46_dee164a3",
+        "filename": "sensorservice/1.0/ISensorManager.hal",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-03-09T01:55:26Z",
+      "side": 1,
+      "message": "should we also be able to get available? @param for packageName?",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "1a152c1567425d03576c8d97b163b866c8e4cdef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6203ca1_3af7d986",
+        "filename": "sensorservice/1.0/ISensorManagerInstance.hal",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-03-09T01:55:26Z",
+      "side": 1,
+      "message": "hidl_memory?",
+      "range": {
+        "startLine": 73,
+        "startChar": 36,
+        "endLine": 73,
+        "endChar": 42
+      },
+      "revId": "1a152c1567425d03576c8d97b163b866c8e4cdef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

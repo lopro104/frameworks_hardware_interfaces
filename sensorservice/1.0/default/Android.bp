@@ -1,0 +1,20 @@
+cc_library_shared {
+    name: "android.frameworks.sensorservice@1.0-impl",
+    relative_install_path: "hw",
+    proprietary: true,
+    srcs: [
+        "DirectReportChannel.cpp",
+        "SensorManager.cpp",
+        "convert.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libhidlbase",
+        "libhidltransport",
+        "libsensor",
+        "libutils",
+        "android.frameworks.sensorservice@1.0",
+        "android.hardware.sensors@1.0",
+        "android.hidl.base@1.0",
+    ],
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a463c67_531ff334",
+        "filename": "sensorservice/1.0/ISensorManager.hal",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-09T22:11:59Z",
+      "side": 1,
+      "message": "Actually, Steven, should we be using Status::serviceSpecificError instead?",
+      "range": {
+        "startLine": 36,
+        "startChar": 53,
+        "endLine": 36,
+        "endChar": 66
+      },
+      "revId": "bab392b3f1ea3853689ede0520c03ce1d18c8477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

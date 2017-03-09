@@ -16,6 +16,24 @@
       "revId": "003cf5cff6a378cb00b69e915f52748e8345b84b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5dd4b801_0b79af6f",
+        "filename": "sensorservice/1.0/ISensorManager.hal",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-09T21:10:35Z",
+      "side": 1,
+      "message": "Yes, let\u0027s keep the size param.",
+      "parentUuid": "ed6e79c0_65c3f5a7",
+      "revId": "003cf5cff6a378cb00b69e915f52748e8345b84b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

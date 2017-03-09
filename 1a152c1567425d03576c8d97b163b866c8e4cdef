@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a71890e9_2f8b342f",
+        "filename": "sensorservice/1.0/ISensorManager.hal",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-09T02:00:06Z",
+      "side": 1,
+      "message": "match this with directory name",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "1a152c1567425d03576c8d97b163b866c8e4cdef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2a02a46_dee164a3",
         "filename": "sensorservice/1.0/ISensorManager.hal",
         "patchSetId": 6
@@ -25,6 +48,75 @@
     },
     {
       "key": {
+        "uuid": "ef37a355_196cc730",
+        "filename": "sensorservice/1.0/ISensorManager.hal",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-09T02:00:06Z",
+      "side": 1,
+      "message": "Does HALs have concept of package name?",
+      "range": {
+        "startLine": 32,
+        "startChar": 26,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "1a152c1567425d03576c8d97b163b866c8e4cdef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bca4520_5063cca1",
+        "filename": "sensorservice/1.0/ISensorManager.hal",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-09T02:00:06Z",
+      "side": 1,
+      "message": "remove \"ForPackage\" since we do not have legacy.",
+      "range": {
+        "startLine": 32,
+        "startChar": 15,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "1a152c1567425d03576c8d97b163b866c8e4cdef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8fd1fc1_0a0680c0",
+        "filename": "sensorservice/1.0/ISensorManagerInstance.hal",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-09T02:00:06Z",
+      "side": 1,
+      "message": "These can be omitted in the first batch. HALs can filter themselves.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 57
+      },
+      "revId": "1a152c1567425d03576c8d97b163b866c8e4cdef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6203ca1_3af7d986",
         "filename": "sensorservice/1.0/ISensorManagerInstance.hal",
         "patchSetId": 6
@@ -45,6 +137,29 @@
       "revId": "1a152c1567425d03576c8d97b163b866c8e4cdef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcdf0cbe_13cf0e27",
+        "filename": "sensorservice/1.0/ISensorManagerInstance.hal",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-09T02:00:06Z",
+      "side": 1,
+      "message": "Potentially, we can combine them and add type parameter. Reduce number of functions by one.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 65
+      },
+      "revId": "1a152c1567425d03576c8d97b163b866c8e4cdef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "03765472_6eb70859",
+        "filename": "sensor/1.0/ISensorManager.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-09T00:46:49Z",
+      "side": 1,
+      "message": "That was an unfinished sentence. getService works only for instances that are registered against IServiceManager. In this case, we are (lazily) creating a singleton instance every time getInstance is called. I\u0027ve abandoned this and put up another interface to manage ISensorManagerInstance\u0027s instead.",
+      "parentUuid": "133b5d19_8881a435",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 85
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1886465_573333bb",
         "filename": "sensor/1.0/ISensorManager.hal",
         "patchSetId": 1
@@ -461,6 +485,30 @@
       "side": 1,
       "message": "This is not exactly an enum class kind of enum, value outside this list may also be valid.",
       "parentUuid": "1f59dcb2_e3f5b67c",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "fbac97d8c0896dbfc167872f97adcb0d8c332c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6994573a_92acc28b",
+        "filename": "sensor/1.0/types.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-09T00:46:49Z",
+      "side": 1,
+      "message": "Used android.hardware.sensors@1.0::types instead.",
+      "parentUuid": "b8aae3fc_1533c3e3",
       "range": {
         "startLine": 28,
         "startChar": 0,

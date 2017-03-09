@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed6e79c0_65c3f5a7",
+        "filename": "sensorservice/1.0/ISensorManager.hal",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-09T20:26:25Z",
+      "side": 1,
+      "message": "What is the original size param? does that mean only part of the hidl_memory can be used? do we need this param?",
+      "revId": "003cf5cff6a378cb00b69e915f52748e8345b84b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

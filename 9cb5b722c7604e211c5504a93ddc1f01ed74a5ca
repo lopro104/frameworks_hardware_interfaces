@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2090c69_e4995255",
+        "filename": "sensorservice/1.0/default/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-09T23:25:57Z",
+      "side": 1,
+      "message": "I really don\u0027t know if this is the proper way to do this, because if it is done this way, SystemServer::startSensorService will have to link against android.frameworks.sensorservice@1.0-impl to instantiate this ISensorManager and configureRpcPool / registerService / etc.\nLet me see what you guys think.",
+      "range": {
+        "startLine": 2,
+        "startChar": 4,
+        "endLine": 2,
+        "endChar": 54
+      },
+      "revId": "9cb5b722c7604e211c5504a93ddc1f01ed74a5ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

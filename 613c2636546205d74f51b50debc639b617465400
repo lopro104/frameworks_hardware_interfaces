@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "50638532_756de98a",
+        "filename": "sensorservice/1.0/ISensorManager.hal",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-10T05:18:38Z",
+      "side": 1,
+      "message": "I mean createAshmemDirectChannel as we are going to reuse the type DIRECT_CHANNEL_ASHMEM.",
+      "parentUuid": "b35b018a_6451ef4f",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "613c2636546205d74f51b50debc639b617465400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb82f26f_638206e0",
         "filename": "sensorservice/1.0/ISensorManager.hal",
         "patchSetId": 10

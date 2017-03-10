@@ -93,6 +93,75 @@
       "revId": "9cb5b722c7604e211c5504a93ddc1f01ed74a5ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8bf8ec4_c9b438a7",
+        "filename": "sensorservice/1.0/default/DirectReportChannel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-10T01:40:54Z",
+      "side": 1,
+      "message": "use reference, manager it is not owned by this object and manage must be valid.\n\nMoreover, please do not use alias for SensorManager, it is confusing",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 34
+      },
+      "revId": "9cb5b722c7604e211c5504a93ddc1f01ed74a5ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bdb6684_85cd7406",
+        "filename": "sensorservice/1.0/default/DirectReportChannel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-10T01:40:54Z",
+      "side": 1,
+      "message": "add const",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 7
+      },
+      "revId": "9cb5b722c7604e211c5504a93ddc1f01ed74a5ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1076f60d_e366d624",
+        "filename": "sensorservice/1.0/default/SensorManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-10T01:40:54Z",
+      "side": 1,
+      "message": "mLegacyManager-\u003ecreate... ?",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "9cb5b722c7604e211c5504a93ddc1f01ed74a5ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

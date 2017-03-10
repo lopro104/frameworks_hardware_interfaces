@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b35b018a_6451ef4f",
+        "filename": "sensorservice/1.0/ISensorManager.hal",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-10T02:06:40Z",
+      "side": 1,
+      "message": "What name do you want me to change into? (Did you copy-paste the same name?)\n\nSteven, can you confirm this? Right now \"memory\" will be mapped to \"hidl_memory\" in C++, which is just a wrapper of a handle, a name and a size. The way to instantiate it is through IAllocator::getService(\"ashmem\")-\u003eallocate(size); so to be accurate, a hidl_memory doesn\u0027t have to be ashmem, but ashmem should always be supported.",
+      "parentUuid": "8fba64e2_63ff9f3d",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "613c2636546205d74f51b50debc639b617465400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb82f26f_638206e0",
         "filename": "sensorservice/1.0/ISensorManager.hal",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-10T00:47:24Z",
       "side": 1,
       "message": "Note that concept of HardwareBuffer does not exist in HAL layer, change this to createGrallocDirectChannel.",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 37
+      },
+      "revId": "613c2636546205d74f51b50debc639b617465400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "187f644b_d13af325",
+        "filename": "sensorservice/1.0/ISensorManager.hal",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-10T02:06:40Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "cb82f26f_638206e0",
       "range": {
         "startLine": 76,
         "startChar": 4,

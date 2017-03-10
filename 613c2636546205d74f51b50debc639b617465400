@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fba64e2_63ff9f3d",
+        "filename": "sensorservice/1.0/ISensorManager.hal",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-10T00:47:24Z",
+      "side": 1,
+      "message": "Change this to createSharedMemoryDirectChannel?\n\nBy the way, would you confirm with Steven that the hidl memory will be ashmem forever and will never switch to another implementation later?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "613c2636546205d74f51b50debc639b617465400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb82f26f_638206e0",
+        "filename": "sensorservice/1.0/ISensorManager.hal",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1074523
+      },
+      "writtenOn": "2017-03-10T00:47:24Z",
+      "side": 1,
+      "message": "Note that concept of HardwareBuffer does not exist in HAL layer, change this to createGrallocDirectChannel.",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 37
+      },
+      "revId": "613c2636546205d74f51b50debc639b617465400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

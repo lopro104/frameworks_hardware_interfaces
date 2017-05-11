@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc4588e7_ce2c6cdd",
+        "filename": "update-makefiles.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-05-11T23:39:52Z",
+      "side": 1,
+      "message": "nit:\nif $ANDROID_BUILD_TOP is defined\nuse it\nelse\nuse pwd",
+      "range": {
+        "startLine": 3,
+        "startChar": 7,
+        "endLine": 3,
+        "endChar": 25
+      },
+      "revId": "b9d30cfae90bd5584a8e7926ec6d938ce323e0fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

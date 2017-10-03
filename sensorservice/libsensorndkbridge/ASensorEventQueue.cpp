@@ -35,6 +35,7 @@ ASensorEventQueue::ASensorEventQueue(
       mIdent(ident),
       mCallback(callback),
       mData(data) {
+    (void)mIdent;  // suppress unused-private-field warning
 }
 
 void ASensorEventQueue::setImpl(const sp<IEventQueue> &queueImpl) {

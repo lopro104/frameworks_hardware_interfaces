@@ -147,13 +147,16 @@ genrule {
 cc_test {
     name: "android.frameworks.displayservice@1.0-adapter",
     defaults: ["hidl-module-defaults"],
+    static_libs: [
+        "android.frameworks.displayservice@1.0",
+        "android.frameworks.displayservice@1.0-adapter-helper",
+    ],
     shared_libs: [
         "libhidladapter",
         "libhidlbase",
         "libhidltransport",
+        "libhwbinder",
         "libutils",
-        "android.frameworks.displayservice@1.0",
-        "android.frameworks.displayservice@1.0-adapter-helper",
     ],
     generated_sources: ["android.frameworks.displayservice@1.0-adapter_genc++"],
 }

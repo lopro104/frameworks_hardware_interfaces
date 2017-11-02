@@ -1,0 +1,8 @@
+Verified+1: Andreas Huber <andih@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Steven Moreland <smoreland@google.com>
+Submitted-by: Andreas Huber <andih@google.com>
+Submitted-at: Thu, 02 Nov 2017 17:06:04 +0000
+Reviewed-on: https://android-review.googlesource.com/526248
+Project: platform/frameworks/hardware/interfaces
+Branch: refs/heads/master

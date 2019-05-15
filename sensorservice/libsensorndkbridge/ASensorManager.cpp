@@ -25,6 +25,7 @@
 #include <sensors/convert.h>
 
 using android::hardware::sensors::V1_0::SensorInfo;
+using android::hardware::sensors::V1_0::SensorFlagBits;
 using android::frameworks::sensorservice::V1_0::IEventQueue;
 using android::frameworks::sensorservice::V1_0::ISensorManager;
 using android::frameworks::sensorservice::V1_0::Result;
@@ -397,12 +398,15 @@ int ASensor_getReportingMode(ASensor const* sensor) {
     RETURN_IF_SENSOR_IS_NULL(AREPORTING_MODE_INVALID);
     return 0;
 }
+#endif
 
 bool ASensor_isWakeUpSensor(ASensor const* sensor) {
     RETURN_IF_SENSOR_IS_NULL(false);
-    return false;
+    uint32_t flags = reinterpret_cast<const SensorInfo *>(sensor)->flags;
+    return (flags & SensorFlagBits::WAKE_UP) != 0;
 }
 
+#if 0
 bool ASensor_isDirectChannelTypeSupported(
         ASensor const* sensor, int channelType) {
     RETURN_IF_SENSOR_IS_NULL(false);

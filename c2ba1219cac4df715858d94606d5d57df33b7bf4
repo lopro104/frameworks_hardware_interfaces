@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6aa095e2_3b536d3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2019-08-07T16:27:27Z",
+      "side": 1,
+      "message": "_current?",
+      "range": {
+        "startLine": 10,
+        "startChar": 21,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "c2ba1219cac4df715858d94606d5d57df33b7bf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68b43c65_50e4490d",
         "filename": "Android.bp",
         "patchSetId": 2

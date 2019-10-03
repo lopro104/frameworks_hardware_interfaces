@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7dac2705_955c211b",
+        "filename": "sensorservice/libsensorndkbridge/tests/libsensorndkbridge_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1094493
+      },
+      "writtenOn": "2019-10-03T01:35:59Z",
+      "side": 1,
+      "message": "This test doesn\u0027t quite match the description, please update before submitting (e.g. \"Verify that if there are two accelerometers, one is...\")",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 52
+      },
+      "revId": "9fb1f007bbc5dbefc983827239acad2a1a9191e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

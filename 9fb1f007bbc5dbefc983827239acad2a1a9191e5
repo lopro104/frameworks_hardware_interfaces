@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed9a49f7_6d28c24d",
+        "filename": "sensorservice/libsensorndkbridge/ASensorManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1521801
+      },
+      "writtenOn": "2019-10-07T17:43:18Z",
+      "side": 1,
+      "message": "You think this extra safety is not necessary on all these APIs since ASensorRefs should have come from getSensorList, which should return a valid list of ASensorRefs?",
+      "parentUuid": "a7c81855_daefb5d1",
+      "range": {
+        "startLine": 404,
+        "startChar": 4,
+        "endLine": 404,
+        "endChar": 28
+      },
+      "revId": "9fb1f007bbc5dbefc983827239acad2a1a9191e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18ecc7f1_84ada975",
         "filename": "sensorservice/libsensorndkbridge/ASensorManager.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-03T19:48:05Z",
       "side": 1,
       "message": "with the right headers, you should be able to get rid of this",
+      "range": {
+        "startLine": 405,
+        "startChar": 21,
+        "endLine": 405,
+        "endChar": 37
+      },
+      "revId": "9fb1f007bbc5dbefc983827239acad2a1a9191e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77c762f7_7734d6c4",
+        "filename": "sensorservice/libsensorndkbridge/ASensorManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1521801
+      },
+      "writtenOn": "2019-10-07T17:43:18Z",
+      "side": 1,
+      "message": "Clients pass in the ASensorRef (essentially, a pointer to a constant ASensor), and ASensor is an opaque type according to frameworks/native/include/android/sensor.h, so it seems that some type cast would always be necessary.  Unless some function were added to ASensorManager which would search its mSensorList for a matching ASensorRef and return a reference to SensorInfo.",
+      "parentUuid": "18ecc7f1_84ada975",
       "range": {
         "startLine": 405,
         "startChar": 21,
@@ -68,6 +116,30 @@
       "revId": "9fb1f007bbc5dbefc983827239acad2a1a9191e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2935bd43_be2a88bc",
+        "filename": "sensorservice/libsensorndkbridge/tests/libsensorndkbridge_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1521801
+      },
+      "writtenOn": "2019-10-07T17:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dac2705_955c211b",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 52
+      },
+      "revId": "9fb1f007bbc5dbefc983827239acad2a1a9191e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

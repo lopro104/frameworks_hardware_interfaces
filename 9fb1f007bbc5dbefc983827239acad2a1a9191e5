@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "73675ae4_039eb228",
+        "filename": "sensorservice/libsensorndkbridge/ASensorManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-10-07T18:08:21Z",
+      "side": 1,
+      "message": "Since this evaluates to \u0027if (sensor \u003d\u003d NULL) return false;\u0027, I never understood why there was a macro here. The regular ndk implementation has a log in the macro, maybe this should too? Anyway, idk.",
+      "parentUuid": "ed9a49f7_6d28c24d",
+      "range": {
+        "startLine": 404,
+        "startChar": 4,
+        "endLine": 404,
+        "endChar": 28
+      },
+      "revId": "9fb1f007bbc5dbefc983827239acad2a1a9191e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18ecc7f1_84ada975",
         "filename": "sensorservice/libsensorndkbridge/ASensorManager.cpp",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Clients pass in the ASensorRef (essentially, a pointer to a constant ASensor), and ASensor is an opaque type according to frameworks/native/include/android/sensor.h, so it seems that some type cast would always be necessary.  Unless some function were added to ASensorManager which would search its mSensorList for a matching ASensorRef and return a reference to SensorInfo.",
       "parentUuid": "18ecc7f1_84ada975",
+      "range": {
+        "startLine": 405,
+        "startChar": 21,
+        "endLine": 405,
+        "endChar": 37
+      },
+      "revId": "9fb1f007bbc5dbefc983827239acad2a1a9191e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dad5f7af_16f68c4d",
+        "filename": "sensorservice/libsensorndkbridge/ASensorManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-10-07T18:08:21Z",
+      "side": 1,
+      "message": "oof, yeah, this codebase is already peppered with these.\n\nI would have preferred re-declaring the type here, similar to how the regular implementation does does:\n    struct ASensor { };\n    class Sensor : public ASensor, ...\n\nOr just:\n    struct ASensor { SensorInfo info; }\n\nbut it seems like that would be too big of a change. OC, then you would get ODR if the ndk library is loaded in the same context. I didn\u0027t check if this could happen, but I can\u0027t think of a case where we would want to load both.",
+      "parentUuid": "77c762f7_7734d6c4",
       "range": {
         "startLine": 405,
         "startChar": 21,

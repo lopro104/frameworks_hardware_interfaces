@@ -1,0 +1,11 @@
+Verified+1: Nick Desaulniers <ndesaulniers@google.com>
+Code-Review+1: Nick Desaulniers <ndesaulniers@google.com>
+Code-Review+2: Steven Moreland <smoreland@google.com>
+Code-Review+2: Maggie White <maggiewhite@google.com>
+Autosubmit+1: Nick Desaulniers <ndesaulniers@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Sat, 12 Oct 2019 04:03:40 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/frameworks/hardware/interfaces/+/1141207
+Project: platform/frameworks/hardware/interfaces
+Branch: refs/heads/master

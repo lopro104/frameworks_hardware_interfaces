@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb60fb78_b6ebc3b0",
+        "filename": "sensorservice/libsensorndkbridge/tests/libsensorndkbridge_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-11-09T00:00:53Z",
+      "side": 1,
+      "message": "would it make more sense to test that if there are n accelerometers, only 1 is awake?",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 49
+      },
+      "revId": "4df46aa57de6f034cb669544fd60809ab4740675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

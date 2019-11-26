@@ -14,8 +14,8 @@
 // limitations under the License.
 //
 
-cc_test {
-    name: "VtsHalCameraServiceV2_0TargetTest",
+cc_defaults {
+    name: "VtsHalCameraServiceV2_0Defaults",
     defaults: ["VtsHalTargetTestDefaults"],
 
     srcs: ["VtsHalCameraServiceV2_0TargetTest.cpp"],
@@ -38,4 +38,20 @@ cc_test {
         //       (http://b/123320603). This is needed for libmediandk's llndk only api.
         "-D__ANDROID_VNDK__",
     ],
+}
+
+cc_test {
+    name: "VtsHalCameraServiceV2_0TargetTest",
+    defaults: ["VtsHalCameraServiceV2_0Defaults"],
+}
+
+cc_test {
+    name: "HalCameraServiceV2_0TargetTest",
+    defaults: ["VtsHalCameraServiceV2_0Defaults"],
+    auto_gen_config: true,
+    test_suites: ["vts-core"],
+}
+
+vts_config {
+    name: "VtsHalCameraServiceV2_0Target",
 }

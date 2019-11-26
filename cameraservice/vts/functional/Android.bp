@@ -38,4 +38,5 @@ cc_test {
         //       (http://b/123320603). This is needed for libmediandk's llndk only api.
         "-D__ANDROID_VNDK__",
     ],
+    test_suites: ["vts-core"],
 }

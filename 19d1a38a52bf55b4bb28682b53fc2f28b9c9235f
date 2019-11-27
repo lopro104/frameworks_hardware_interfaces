@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c7cec6f_55faa06f",
+        "filename": "cameraservice/vts/functional/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2019-11-27T18:06:11Z",
+      "side": 1,
+      "message": "This is only used when there is already an AndroidTest.xml. Say there are 2 cc_test in Android.bp, and the AndroidTest.xml is only for 1 test. Without auto_gen_config set to true, both tests will use that config. When it\u0027s set to true for one test, it will use the auto-generated test. The other test will still still use AndroidTest.xml\n\nIn this case, the auto-generated config will be used and existing AndroidTest.xml will be ignored. I talked to Nelson to create a separate old VTS test which uses AndroidTest.xml.",
+      "parentUuid": "ba30178c_2e28505e",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "19d1a38a52bf55b4bb28682b53fc2f28b9c9235f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc9b1c05_76e79dbb",
         "filename": "cameraservice/vts/functional/AndroidTest.xml",
         "patchSetId": 3

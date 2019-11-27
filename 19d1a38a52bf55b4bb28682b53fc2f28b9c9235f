@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc9b1c05_76e79dbb",
+        "filename": "cameraservice/vts/functional/AndroidTest.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2019-11-27T06:23:22Z",
+      "side": 1,
+      "message": "I\u0027m wondering why this one doesn\u0027t create vts_config of VtsHalCameraServiceV2_0Target.\nMaybe we should add that to keep the pattern.",
+      "revId": "19d1a38a52bf55b4bb28682b53fc2f28b9c9235f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

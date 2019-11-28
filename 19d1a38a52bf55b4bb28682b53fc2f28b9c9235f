@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fa868dde_ff7fdf6c",
+        "filename": "cameraservice/vts/functional/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1307893
+      },
+      "writtenOn": "2019-11-28T08:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c7cec6f_55faa06f",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "19d1a38a52bf55b4bb28682b53fc2f28b9c9235f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc9b1c05_76e79dbb",
         "filename": "cameraservice/vts/functional/AndroidTest.xml",
         "patchSetId": 3
@@ -63,6 +87,24 @@
       "revId": "19d1a38a52bf55b4bb28682b53fc2f28b9c9235f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12d0329_ea1fb610",
+        "filename": "cameraservice/vts/functional/AndroidTest.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1307893
+      },
+      "writtenOn": "2019-11-28T08:52:55Z",
+      "side": 1,
+      "message": "It used the Android.mk to add it to VTS and I just removed it.",
+      "parentUuid": "dc9b1c05_76e79dbb",
+      "revId": "19d1a38a52bf55b4bb28682b53fc2f28b9c9235f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36c57b31_47c73bcf",
+        "filename": "cameraservice/vts/functional/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2019-12-02T17:58:13Z",
+      "side": 1,
+      "message": "why do we need this test? Can\u0027t we just add test config to VtsHalCameraServiceV2_0TargetTest?",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "fa4749c20ef220589e5845304f97cf0b7adeba05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

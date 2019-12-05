@@ -46,6 +46,30 @@
       "revId": "fa4749c20ef220589e5845304f97cf0b7adeba05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e01fd2b6_83a60a40",
+        "filename": "cameraservice/vts/functional/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1307893
+      },
+      "writtenOn": "2019-12-05T02:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55f0d127_0125bf5f",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "fa4749c20ef220589e5845304f97cf0b7adeba05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,7 @@
 #include <fmq/MessageQueue.h>
 #include <utils/Condition.h>
 #include <utils/Mutex.h>
+#include <utils/String8.h>
 #include <utils/StrongPointer.h>
 
 #include <gtest/gtest.h>
@@ -34,11 +35,13 @@
 #include <stdio.h>
 #include <algorithm>
 #include <mutex>
+#include <regex>
 #include <string>
 #include <vector>
 
 #include <media/NdkImageReader.h>
 
+#include <android/hardware/camera/provider/2.4/ICameraProvider.h>
 #include <android/log.h>
 
 #include <CameraMetadata.h>
@@ -71,6 +74,8 @@ using android::hardware::hidl_vec;
 using android::hardware::Return;
 using android::hardware::Void;
 using android::hardware::camera::common::V1_0::helper::CameraMetadata;
+using android::hardware::camera::provider::V2_4::ICameraProvider;
+using android::hardware::camera::provider::V2_4::ICameraProviderCallback;
 using camera_metadata_enum_android_depth_available_depth_stream_configurations::
     ANDROID_DEPTH_AVAILABLE_DEPTH_STREAM_CONFIGURATIONS_OUTPUT;
 using RequestMetadataQueue = hardware::MessageQueue<uint8_t, hardware::kSynchronizedReadWrite>;
@@ -84,6 +89,99 @@ static constexpr int kNumRequests = 4;
 
 #define SETUP_TIMEOUT 2000000000  // ns
 #define IDLE_TIMEOUT 2000000000   // ns
+
+namespace {
+// "device@<version>/legacy/<id>"
+const char* kDeviceNameRE = "device@([0-9]+\\.[0-9]+)/%s/(.+)";
+const int CAMERA_DEVICE_API_VERSION_3_5 = 0x305;
+const int CAMERA_DEVICE_API_VERSION_3_4 = 0x304;
+const int CAMERA_DEVICE_API_VERSION_3_3 = 0x303;
+const int CAMERA_DEVICE_API_VERSION_3_2 = 0x302;
+const int CAMERA_DEVICE_API_VERSION_1_0 = 0x100;
+const char* kHAL3_5 = "3.5";
+const char* kHAL3_4 = "3.4";
+const char* kHAL3_3 = "3.3";
+const char* kHAL3_2 = "3.2";
+const char* kHAL1_0 = "1.0";
+
+bool matchDeviceName(const hidl_string& deviceName, const hidl_string& providerType,
+                     std::string* deviceVersion, std::string* cameraId) {
+    ::android::String8 pattern;
+    pattern.appendFormat(kDeviceNameRE, providerType.c_str());
+    std::regex e(pattern.string());
+    std::string deviceNameStd(deviceName.c_str());
+    std::smatch sm;
+    if (std::regex_match(deviceNameStd, sm, e)) {
+        if (deviceVersion != nullptr) {
+            *deviceVersion = sm[1];
+        }
+        if (cameraId != nullptr) {
+            *cameraId = sm[2];
+        }
+        return true;
+    }
+    return false;
+}
+
+int getCameraDeviceVersion(const hidl_string& deviceName, const hidl_string& providerType) {
+    std::string version;
+    bool match = matchDeviceName(deviceName, providerType, &version, nullptr);
+    if (!match) {
+        return -1;
+    }
+
+    if (version.compare(kHAL3_5) == 0) {
+        return CAMERA_DEVICE_API_VERSION_3_5;
+    } else if (version.compare(kHAL3_4) == 0) {
+        return CAMERA_DEVICE_API_VERSION_3_4;
+    } else if (version.compare(kHAL3_3) == 0) {
+        return CAMERA_DEVICE_API_VERSION_3_3;
+    } else if (version.compare(kHAL3_2) == 0) {
+        return CAMERA_DEVICE_API_VERSION_3_2;
+    } else if (version.compare(kHAL1_0) == 0) {
+        return CAMERA_DEVICE_API_VERSION_1_0;
+    }
+    return 0;
+}
+
+bool parseProviderName(const std::string& name, std::string* type /*out*/, uint32_t* id /*out*/) {
+    if (!type || !id) {
+        ADD_FAILURE();
+        return false;
+    }
+
+    std::string::size_type slashIdx = name.find('/');
+    if (slashIdx == std::string::npos || slashIdx == name.size() - 1) {
+        ADD_FAILURE() << "Provider name does not have / separator between type"
+                         "and id";
+        return false;
+    }
+
+    std::string typeVal = name.substr(0, slashIdx);
+
+    char* endPtr;
+    errno = 0;
+    long idVal = strtol(name.c_str() + slashIdx + 1, &endPtr, 10);
+    if (errno != 0) {
+        ADD_FAILURE() << "cannot parse provider id as an integer:" << name.c_str()
+                      << strerror(errno) << errno;
+        return false;
+    }
+    if (endPtr != name.c_str() + name.size()) {
+        ADD_FAILURE() << "provider id has unexpected length " << name.c_str();
+        return false;
+    }
+    if (idVal < 0) {
+        ADD_FAILURE() << "id is negative: " << name.c_str() << idVal;
+        return false;
+    }
+
+    *type = typeVal;
+    *id = static_cast<uint32_t>(idVal);
+
+    return true;
+}
+}  // namespace
 
 // Stub listener implementation
 class CameraServiceListener : public ICameraServiceListener {
@@ -219,7 +317,10 @@ class CameraHidlEnvironment : public ::testing::VtsHalHidlTargetTestEnvBase {
         return instance;
     }
 
-    virtual void registerTestServices() override { registerTestService<ICameraService>(); }
+    virtual void registerTestServices() override {
+        registerTestService<ICameraService>();
+        registerTestService<ICameraProvider>();
+    }
 };
 
 static bool convertFromHidlCloned(const hidl_vec<uint8_t>& metadata, CameraMetadata* rawMetadata) {
@@ -245,6 +346,14 @@ class VtsHalCameraServiceV2_0TargetTest : public ::testing::Test {
     void SetUp() override {
         cs = ::testing::VtsHalHidlTargetTestBase::getService<ICameraService>(
             CameraHidlEnvironment::Instance()->getServiceName<ICameraService>());
+
+        string service_name = CameraHidlEnvironment::Instance()->getServiceName<ICameraProvider>();
+        ALOGI("get service with name: %s", service_name.c_str());
+        mProvider = ::testing::VtsHalHidlTargetTestBase::getService<ICameraProvider>(service_name);
+        ASSERT_NE(mProvider, nullptr);
+
+        uint32_t id;
+        ASSERT_TRUE(parseProviderName(service_name, &mProviderType, &id));
     }
 
     void TearDown() override {}
@@ -313,7 +422,67 @@ class VtsHalCameraServiceV2_0TargetTest : public ::testing::Test {
         return streamConfig;
     }
 
+    hidl_vec<hidl_string> getCameraDeviceNames(sp<ICameraProvider> provider) {
+        std::vector<std::string> cameraDeviceNames;
+        Return<void> ret;
+        ret = provider->getCameraIdList([&](auto status, const auto& idList) {
+            ALOGI("getCameraIdList returns status:%d", (int)status);
+            for (size_t i = 0; i < idList.size(); i++) {
+                ALOGI("Camera Id[%zu] is %s", i, idList[i].c_str());
+            }
+            ASSERT_EQ(hardware::camera::common::V1_0::Status::OK, status);
+            for (const auto& id : idList) {
+                cameraDeviceNames.push_back(id);
+            }
+        });
+        if (!ret.isOk()) {
+            ADD_FAILURE();
+        }
+
+        // External camera devices are reported through cameraDeviceStatusChange
+        struct ProviderCb : public ICameraProviderCallback {
+            virtual Return<void> cameraDeviceStatusChange(
+                const hidl_string& devName,
+                hardware::camera::common::V1_0::CameraDeviceStatus newStatus) override {
+                ALOGI("camera device status callback name %s, status %d", devName.c_str(),
+                      (int)newStatus);
+                if (newStatus == hardware::camera::common::V1_0::CameraDeviceStatus::PRESENT) {
+                    externalCameraDeviceNames.push_back(devName);
+                }
+                return Void();
+            }
+
+            virtual Return<void> torchModeStatusChange(
+                const hidl_string&, hardware::camera::common::V1_0::TorchModeStatus) override {
+                return Void();
+            }
+
+            std::vector<std::string> externalCameraDeviceNames;
+        };
+        sp<ProviderCb> cb = new ProviderCb;
+        auto status = mProvider->setCallback(cb);
+
+        for (const auto& devName : cb->externalCameraDeviceNames) {
+            if (cameraDeviceNames.end() ==
+                std::find(cameraDeviceNames.begin(), cameraDeviceNames.end(), devName)) {
+                cameraDeviceNames.push_back(devName);
+            }
+        }
+
+        hidl_vec<hidl_string> retList(cameraDeviceNames.size());
+        for (size_t i = 0; i < cameraDeviceNames.size(); i++) {
+            retList[i] = cameraDeviceNames[i];
+        }
+        return retList;
+    }
+
     sp<ICameraService> cs = nullptr;
+
+    // Camera provider service
+    sp<ICameraProvider> mProvider;
+
+    // Camera provider type.
+    std::string mProviderType;
 };
 
 // Basic HIDL calls for ICameraService
@@ -327,12 +496,26 @@ TEST_F(VtsHalCameraServiceV2_0TargetTest, BasicCameraLifeCycleTest) {
             cameraStatuses = retStatuses;
         });
     EXPECT_TRUE(remoteRet.isOk() && status == Status::NO_ERROR);
+
+    hidl_vec<hidl_string> cameraDeviceNames = getCameraDeviceNames(mProvider);
+    EXPECT_TRUE(cameraStatuses.size() == cameraDeviceNames.size());
+
     for (const auto& it : cameraStatuses) {
         CameraMetadata rawMetadata;
         listener->onStatusChanged(it);
         if (it.deviceStatus != CameraDeviceStatus::STATUS_PRESENT) {
             continue;
         }
+
+        int deviceVersion =
+            getCameraDeviceVersion(cameraDeviceNames[stoi(it.cameraId)], mProviderType);
+        EXPECT_GT(deviceVersion, 0);  // Must be a valid device version
+        ALOGI("camera HIDL version is 0x%03x", deviceVersion);
+        if (CAMERA_DEVICE_API_VERSION_1_0 == deviceVersion) {
+            ALOGI("SKIP: getCameraCharacteristics will return null in camera device version 1.0.");
+            continue;
+        }
+
         remoteRet = cs->getCameraCharacteristics(
             it.cameraId, [&status, &rawMetadata](auto s, const hidl_vec<uint8_t>& metadata) {
                 status = s;

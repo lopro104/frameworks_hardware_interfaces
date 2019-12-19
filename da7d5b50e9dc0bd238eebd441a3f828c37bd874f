@@ -1,0 +1,25 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000001252515",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1195755?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6ebaf6f4_5c13103d",
+        "filename": "cameraservice/vts/functional/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2019-12-19T18:05:55Z",
+      "side": 1,
+      "message": "Android.mk files are being deprecated, please use blueprint files (go/soong) to define the modules",
+      "revId": "da7d5b50e9dc0bd238eebd441a3f828c37bd874f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Elliott Hughes <enh@google.com>
+Open-Source-Licensing+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Submitted-by: Howard Ro <yro@google.com>
+Submitted-at: Sat, 01 Feb 2020 06:56:36 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/frameworks/hardware/interfaces/+/1222791
+Project: platform/frameworks/hardware/interfaces
+Branch: refs/heads/master

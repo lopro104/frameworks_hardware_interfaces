@@ -1,0 +1,11 @@
+Open-Source-Licensing+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Verified+1: Dan Shi <dshi@google.com>
+Autosubmit+1: Dan Shi <dshi@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Dan Shi <dshi@google.com>
+Submitted-by: Dan Shi <dshi@google.com>
+Submitted-at: Sat, 11 Apr 2020 20:02:08 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/frameworks/hardware/interfaces/+/1283762
+Project: platform/frameworks/hardware/interfaces
+Branch: refs/heads/master

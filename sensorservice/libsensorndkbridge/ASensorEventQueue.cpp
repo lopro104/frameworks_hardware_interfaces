@@ -30,7 +30,11 @@ using android::Mutex;
 using android::hardware::Return;
 
 ASensorEventQueue::ASensorEventQueue(ALooper* looper, ALooper_callbackFunc callback, void* data)
-    : mLooper(looper), mCallback(callback), mData(data), mRequestAdditionalInfo(false) {}
+    : mLooper(looper),
+      mCallback(callback),
+      mData(data),
+      mRequestAdditionalInfo(false),
+      mValid(true) {}
 
 void ASensorEventQueue::setImpl(const sp<IEventQueue> &queueImpl) {
     mQueueImpl = queueImpl;
@@ -116,7 +120,9 @@ Return<void> ASensorEventQueue::onEvent(const Event &event) {
                                                                                    sensorEvent);
         }
 
-        mLooper->signalSensorEvents(this);
+        if (mValid) {
+            mLooper->signalSensorEvents(this);
+        }
     }
 
     return android::hardware::Void();
@@ -134,6 +140,8 @@ void ASensorEventQueue::dispatchCallback() {
 }
 
 void ASensorEventQueue::invalidate() {
+    // mValid must be set false before invalidating the sensor queue or a race will occur in onEvent
+    mValid = false;
     mLooper->invalidateSensorQueue(this);
     setImpl(nullptr);
 }

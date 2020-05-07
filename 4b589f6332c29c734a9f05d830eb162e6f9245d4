@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3fddd26e_3e9d97cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1074038
+      },
+      "writtenOn": "2020-05-07T16:50:48Z",
+      "side": 1,
+      "message": "Yep you\u0027re totally right. I had this initially using atomics and removed to use mutexes and forgot to keep the bool. Will re-add.",
+      "parentUuid": "3a655f41_a92e09ca",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 34
+      },
+      "revId": "4b589f6332c29c734a9f05d830eb162e6f9245d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9d7b1f3_d672abef",
         "filename": "sensorservice/libsensorndkbridge/ASensorEventQueue.cpp",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2020-05-07T16:34:23Z",
       "side": 1,
       "message": "This looks safe today but it\u0027s a bit scary that we\u0027re now nesting the ASensorEventQueue lock and ALooper lock. As long as we keep that order we\u0027re OK (and this seems to be the case now), but right now the ALooper lock is held while dispatchCallback() is invoked, so if any future change is added that involves acquiring the ASensorEventQueue lock in there, we\u0027re liable to hit deadlocks. So I\u0027d suggest calling this danger out in the code, e.g. rename dispatchCallback to dispatchCallbackMustNotLock + add a comment explaining why, etc.",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 42
+      },
+      "revId": "4b589f6332c29c734a9f05d830eb162e6f9245d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6a36e71_4fb83579",
+        "filename": "sensorservice/libsensorndkbridge/ASensorEventQueue.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1074038
+      },
+      "writtenOn": "2020-05-07T16:50:48Z",
+      "side": 1,
+      "message": "Good call. Will add in a followup.",
+      "parentUuid": "c9d7b1f3_d672abef",
       "range": {
         "startLine": 115,
         "startChar": 8,

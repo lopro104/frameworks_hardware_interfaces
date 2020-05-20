@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe48c188_b5056e97",
+        "filename": "sensorservice/libsensorndkbridge/ASensorEventQueue.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1074038
+      },
+      "writtenOn": "2020-05-20T16:11:44Z",
+      "side": 1,
+      "message": "Brian, I expect this assumption is safe, but wondering if you could see a use case where this would happen. If so, we may need to do a larger reworking of this code (if possible) to fix this bug.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 54
+      },
+      "revId": "2c5122e8d7f0367739bc0f495daecefdf380cd98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

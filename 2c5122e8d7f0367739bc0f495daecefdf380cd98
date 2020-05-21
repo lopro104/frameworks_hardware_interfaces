@@ -46,6 +46,30 @@
       "revId": "2c5122e8d7f0367739bc0f495daecefdf380cd98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a17970e2_8fc6f0fa",
+        "filename": "sensorservice/libsensorndkbridge/ASensorEventQueue.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1074038
+      },
+      "writtenOn": "2020-05-21T17:55:38Z",
+      "side": 1,
+      "message": "Yeah, looked at the code some more too and no client would ever be able to do this before this change anyway since ALooper::mLock is locked prior to the dispatchCallback being called so it\u0027d deadlock inside invalidSensorQueue before we added this new lock.",
+      "parentUuid": "1fb829de_b32cc33a",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 54
+      },
+      "revId": "2c5122e8d7f0367739bc0f495daecefdf380cd98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

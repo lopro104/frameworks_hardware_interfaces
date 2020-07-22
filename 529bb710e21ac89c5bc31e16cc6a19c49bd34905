@@ -1,0 +1,11 @@
+Code-Review+2: Emilian Peev <epeev@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+DrNo-Review+1: Robin Jacob <robinjacob@google.com>
+Autosubmit+1: Jayant Chowdhary <jchowdhary@google.com>
+Open-Source-Licensing+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Wed, 22 Jul 2020 15:21:34 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/frameworks/hardware/interfaces/+/1364140
+Project: platform/frameworks/hardware/interfaces
+Branch: refs/heads/android10-tests-dev

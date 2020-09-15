@@ -16,6 +16,23 @@
       "revId": "257c663259cd7cfb1e794e3f95a1412c1d6018c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bb0fa58_24f512ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141048
+      },
+      "writtenOn": "2020-09-15T01:05:23Z",
+      "side": 1,
+      "message": "LGTM, Jayant could you also confirm?",
+      "revId": "257c663259cd7cfb1e794e3f95a1412c1d6018c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

@@ -19,9 +19,13 @@
 
 #include <android/frameworks/cameraservice/device/2.0/ICameraDeviceUser.h>
 #include <android/frameworks/cameraservice/service/2.0/ICameraService.h>
+<<<<<<< HEAD   (39cefc Fix VtsHalCameraServiceV2_0TargetTest to account for secure )
 #include <android/frameworks/cameraservice/service/2.1/ICameraService.h>
 #include <system/camera_metadata.h>
 #include <system/graphics.h>
+=======
+#include <system/camera_metadata.h>
+>>>>>>> BRANCH (ee13b6 VtsHalCameraServiceV2_0TargetTest: Choose AIMAGE_FORMAT_DEPT)
 
 #include <fmq/MessageQueue.h>
 #include <utils/Condition.h>
@@ -46,6 +50,11 @@
 #include <android/log.h>
 
 #include <CameraMetadata.h>
+<<<<<<< HEAD   (39cefc Fix VtsHalCameraServiceV2_0TargetTest to account for secure )
+=======
+#include <VtsHalHidlTargetTestBase.h>
+#include <VtsHalHidlTargetTestEnvBase.h>
+>>>>>>> BRANCH (ee13b6 VtsHalCameraServiceV2_0TargetTest: Choose AIMAGE_FORMAT_DEPT)
 
 namespace android {
 
@@ -283,7 +292,29 @@ struct StreamConfiguration {
     int32_t height = -1;
 };
 
+<<<<<<< HEAD   (39cefc Fix VtsHalCameraServiceV2_0TargetTest to account for secure )
 class VtsHalCameraServiceV2_0TargetTest : public ::testing::TestWithParam<std::string> {
+=======
+static bool convertFromHidlCloned(const hidl_vec<uint8_t>& metadata, CameraMetadata* rawMetadata) {
+    const camera_metadata* buffer = (camera_metadata_t*)(metadata.data());
+    size_t expectedSize = metadata.size();
+    int ret = validate_camera_metadata_structure(buffer, &expectedSize);
+    if (ret == OK || ret == CAMERA_METADATA_VALIDATION_SHIFTED) {
+        *rawMetadata = buffer;
+    } else {
+        ALOGE("%s: Malformed camera metadata received from caller", __FUNCTION__);
+        return false;
+    }
+    return true;
+}
+
+struct StreamConfiguration {
+    int32_t width = -1;
+    int32_t height = -1;
+};
+
+class VtsHalCameraServiceV2_0TargetTest : public ::testing::Test {
+>>>>>>> BRANCH (ee13b6 VtsHalCameraServiceV2_0TargetTest: Choose AIMAGE_FORMAT_DEPT)
    public:
     void SetUp() override {
         cs = ICameraService::getService(GetParam());
@@ -334,6 +365,7 @@ class VtsHalCameraServiceV2_0TargetTest : public ::testing::TestWithParam<std::s
         return false;
     }
 
+<<<<<<< HEAD   (39cefc Fix VtsHalCameraServiceV2_0TargetTest to account for secure )
     bool isSecureOnlyDevice(const CameraMetadata& characteristics) {
         camera_metadata_ro_entry rawEntry =
             characteristics.find(ANDROID_REQUEST_AVAILABLE_CAPABILITIES);
@@ -364,6 +396,27 @@ class VtsHalCameraServiceV2_0TargetTest : public ::testing::TestWithParam<std::s
             int32_t format = rawEntry.data.i32[i + STREAM_FORMAT_OFFSET];
             int32_t use = rawEntry.data.i32[i + STREAM_INOUT_OFFSET];
             if (format == chosenFormat && use == chosenUse) {
+=======
+    // Return the first advertised available depth stream sizes
+    StreamConfiguration getDepthStreamConfiguration(const CameraMetadata& characteristics) {
+        camera_metadata_ro_entry rawEntry =
+            characteristics.find(ANDROID_DEPTH_AVAILABLE_DEPTH_STREAM_CONFIGURATIONS);
+        StreamConfiguration streamConfig;
+        const size_t STREAM_FORMAT_OFFSET = 0;
+        const size_t STREAM_WIDTH_OFFSET = 1;
+        const size_t STREAM_HEIGHT_OFFSET = 2;
+        const size_t STREAM_INOUT_OFFSET = 3;
+        const size_t STREAM_CONFIG_SIZE = 4;
+        if (rawEntry.count < STREAM_CONFIG_SIZE) {
+            return streamConfig;
+        }
+        EXPECT_TRUE((rawEntry.count % STREAM_CONFIG_SIZE) == 0);
+        for (size_t i = 0; i < rawEntry.count; i += STREAM_CONFIG_SIZE) {
+            int32_t format = rawEntry.data.i32[i + STREAM_FORMAT_OFFSET];
+            int32_t use = rawEntry.data.i32[i + STREAM_INOUT_OFFSET];
+            if (format == AIMAGE_FORMAT_DEPTH16 &&
+                use == ANDROID_DEPTH_AVAILABLE_DEPTH_STREAM_CONFIGURATIONS_OUTPUT) {
+>>>>>>> BRANCH (ee13b6 VtsHalCameraServiceV2_0TargetTest: Choose AIMAGE_FORMAT_DEPT)
                 streamConfig.width = rawEntry.data.i32[i + STREAM_WIDTH_OFFSET];
                 streamConfig.height = rawEntry.data.i32[i + STREAM_HEIGHT_OFFSET];
                 return streamConfig;
@@ -389,6 +442,10 @@ TEST_P(VtsHalCameraServiceV2_0TargetTest, BasicCameraLifeCycleTest) {
     EXPECT_TRUE(remoteRet.isOk() && status == Status::NO_ERROR);
     for (const auto& it : cameraStatuses) {
         CameraMetadata rawMetadata;
+<<<<<<< HEAD   (39cefc Fix VtsHalCameraServiceV2_0TargetTest to account for secure )
+=======
+        listener->onStatusChanged(it);
+>>>>>>> BRANCH (ee13b6 VtsHalCameraServiceV2_0TargetTest: Choose AIMAGE_FORMAT_DEPT)
         if (it.deviceStatus != CameraDeviceStatus::STATUS_PRESENT) {
             continue;
         }
@@ -424,6 +481,7 @@ TEST_P(VtsHalCameraServiceV2_0TargetTest, BasicCameraLifeCycleTest) {
         int chosenImageFormat = AIMAGE_FORMAT_YUV_420_888;
         int chosenImageWidth = kVGAImageWidth;
         int chosenImageHeight = kVGAImageHeight;
+<<<<<<< HEAD   (39cefc Fix VtsHalCameraServiceV2_0TargetTest to account for secure )
         bool isSecureOnlyCamera = isSecureOnlyDevice(rawMetadata);
         status_t mStatus = OK;
         if (isSecureOnlyCamera) {
@@ -456,6 +514,19 @@ TEST_P(VtsHalCameraServiceV2_0TargetTest, BasicCameraLifeCycleTest) {
                                        kCaptureRequestCount, &reader);
         }
 
+=======
+        if (isDepthOnlyDevice) {
+            StreamConfiguration depthStreamConfig = getDepthStreamConfiguration(rawMetadata);
+            EXPECT_TRUE(depthStreamConfig.width != -1);
+            EXPECT_TRUE(depthStreamConfig.height != -1);
+            chosenImageFormat = AIMAGE_FORMAT_DEPTH16;
+            chosenImageWidth = depthStreamConfig.width;
+            chosenImageHeight = depthStreamConfig.height;
+        }
+
+        auto mStatus = AImageReader_new(chosenImageWidth, chosenImageHeight, chosenImageFormat,
+                                        kCaptureRequestCount, &reader);
+>>>>>>> BRANCH (ee13b6 VtsHalCameraServiceV2_0TargetTest: Choose AIMAGE_FORMAT_DEPT)
         EXPECT_EQ(mStatus, AMEDIA_OK);
         native_handle_t* wh = nullptr;
         mStatus = AImageReader_getWindowNativeHandle(reader, &wh);

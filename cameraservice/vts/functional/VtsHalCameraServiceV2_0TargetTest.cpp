@@ -363,7 +363,12 @@ class VtsHalCameraServiceV2_0TargetTest : public ::testing::TestWithParam<std::s
         for (size_t i = 0; i < rawEntry.count; i += STREAM_CONFIG_SIZE) {
             int32_t format = rawEntry.data.i32[i + STREAM_FORMAT_OFFSET];
             int32_t use = rawEntry.data.i32[i + STREAM_INOUT_OFFSET];
+<<<<<<< HEAD   (e0d91f [automerger skipped] VtsHalCameraServiceV2_0TargetTest: Choo)
             if (format == chosenFormat && use == chosenUse) {
+=======
+            if (format == HAL_PIXEL_FORMAT_Y16 &&
+                use == ANDROID_DEPTH_AVAILABLE_DEPTH_STREAM_CONFIGURATIONS_OUTPUT) {
+>>>>>>> BRANCH (07e652 Use appropriate format for Depth16 streams)
                 streamConfig.width = rawEntry.data.i32[i + STREAM_WIDTH_OFFSET];
                 streamConfig.height = rawEntry.data.i32[i + STREAM_HEIGHT_OFFSET];
                 return streamConfig;

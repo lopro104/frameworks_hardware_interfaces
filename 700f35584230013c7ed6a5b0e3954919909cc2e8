@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb35e2e_cbabaed1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-19T02:38:35Z",
+      "side": 1,
+      "message": "see also b/170681929. This is used by surfaceflinger, right?",
+      "revId": "700f35584230013c7ed6a5b0e3954919909cc2e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

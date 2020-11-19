@@ -16,6 +16,24 @@
       "message": "see also b/170681929. This is used by surfaceflinger, right?",
       "revId": "700f35584230013c7ed6a5b0e3954919909cc2e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd37416_dac5a9ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2020-11-19T02:46:08Z",
+      "side": 1,
+      "message": "Yes, but affected by ag/12553118.\nWe are discussing about that in b/173538619.",
+      "parentUuid": "edb35e2e_cbabaed1",
+      "revId": "700f35584230013c7ed6a5b0e3954919909cc2e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

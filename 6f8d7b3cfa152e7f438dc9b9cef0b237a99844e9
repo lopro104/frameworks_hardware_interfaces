@@ -16,6 +16,24 @@
       "message": "This interface should just be deleted (I think it\u0027s in the works)",
       "revId": "6f8d7b3cfa152e7f438dc9b9cef0b237a99844e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "672d849b_cc8d41f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2021-01-23T01:28:44Z",
+      "side": 1,
+      "message": "Should we merge this change first and then delete from aosp to avoid conflicts?",
+      "parentUuid": "0383c26d_e8117296",
+      "revId": "6f8d7b3cfa152e7f438dc9b9cef0b237a99844e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

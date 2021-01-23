@@ -1,0 +1,12 @@
+Open-Source-Licensing+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Presubmit-Verified+2: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+1: Roman Kiryanov <rkir@google.com>
+Code-Review+2: Steven Moreland <smoreland@google.com>
+Code-Review+2: Alec Mouri <alecmouri@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Autosubmit+1: Roman Kiryanov <rkir@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Sat, 23 Jan 2021 01:35:14 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/frameworks/hardware/interfaces/+/1558770
+Project: platform/frameworks/hardware/interfaces
+Branch: refs/heads/master

@@ -51,6 +51,24 @@
       "message": "oh, I see this is c/p. Yeah",
       "revId": "6f8d7b3cfa152e7f438dc9b9cef0b237a99844e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df6cb715_b5b51fc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-01-23T01:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "672d849b_cc8d41f0",
+      "revId": "6f8d7b3cfa152e7f438dc9b9cef0b237a99844e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

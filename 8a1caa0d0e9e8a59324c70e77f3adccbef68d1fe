@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e3c284_3986e803",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1408266
+      },
+      "writtenOn": "2021-10-19T01:25:35Z",
+      "side": 1,
+      "message": "Hi Andrew do you still own this test? And Benjamin do you own this test by any chance? I see you own a similar test in hardware/interfaces/power/stats/1.0/vts/functional/OWNERS",
+      "revId": "8a1caa0d0e9e8a59324c70e77f3adccbef68d1fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -16,6 +16,29 @@
       "message": "Hi, Can we please get an update on this CL. Thank you!!",
       "revId": "a3d1812e0f58ba1abce7b7157c12af1473354f02",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3984cd51_361e8b04",
+        "filename": "stats/1.0/vts/functional/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2021-10-21T00:45:35Z",
+      "side": 1,
+      "message": "I am not the OWNER of IStats HAL please remove me from this.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 19
+      },
+      "revId": "a3d1812e0f58ba1abce7b7157c12af1473354f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

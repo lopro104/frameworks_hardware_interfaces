@@ -38,4 +38,14 @@ union VendorAtomValue {
   long longValue;
   float floatValue;
   String stringValue;
+<<<<<<< HEAD
+=======
+  boolean boolValue;
+  @nullable int[] repeatedIntValue;
+  @nullable long[] repeatedLongValue;
+  @nullable float[] repeatedFloatValue;
+  @nullable String[] repeatedStringValue;
+  @nullable boolean[] repeatedBoolValue;
+  @nullable byte[] byteArrayValue;
+>>>>>>> ef0e0bf (Support repeated and nested field types in Vendor Atom)
 }

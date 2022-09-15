@@ -46,7 +46,7 @@ int main(int argc, char* argv[]) {
     std::shared_ptr<IStats> service =
         IStats::fromBinder(ndk::SpAIBinder(AServiceManager_getService(instance.c_str())));
     if (!service) {
-        std::cerr << "No Stats aidl HAL";
+        std::cerr << "No Stats aidl HAL " << instance << " found.";
         return 1;
     }
 

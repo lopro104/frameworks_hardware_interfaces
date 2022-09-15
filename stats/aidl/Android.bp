@@ -32,6 +32,12 @@ aidl_interface {
         },
         ndk: {
             enabled: true,
+            apex_available: [
+                "//apex_available:platform",
+                "com.android.os.statsd",
+                "test_com.android.os.statsd",
+            ],
+            min_sdk_version: "30",
         },
     },
     versions: ["1"],

@@ -22,6 +22,30 @@
       },
       "revId": "205bdeaadf19ce54ef6e9cc0c6af8290415f8681",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b979cb2a_afad829f",
+        "filename": "remoteprovisioning/aidl/android/security/rkp/IRegistration.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-11-07T20:28:55Z",
+      "side": 1,
+      "message": "Dropped \"database\" altogether.\n\nThere\u0027s no reason to leak the implementation details.",
+      "parentUuid": "199ef21b_de75450a",
+      "range": {
+        "startLine": 23,
+        "startChar": 34,
+        "endLine": 24,
+        "endChar": 71
+      },
+      "revId": "205bdeaadf19ce54ef6e9cc0c6af8290415f8681",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

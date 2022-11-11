@@ -16,6 +16,24 @@
       "message": "Is this interface going to be versioned? If not, adding `unstable: true` will allow you to not create the API dumps.",
       "revId": "aa6411ca7c881f6dcfd5ebe3865b680785bad4f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf719fe_c044a6f6",
+        "filename": "remoteprovisioning/aidl/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-11-11T15:37:47Z",
+      "side": 1,
+      "message": "This service lives in system server so that we can expose it via ServiceManager to keystore2. We\u0027d like to, one day, expose this directly from a mainline module (we cannot do that now, as stable API cannot safely be supported via mainline).\n\nWith that in mind, we don\u0027t need it stable today. However, I\u0027d like to hedge against a future in which we can expose this directly from our mainline module.\n\nTwo questions for the API councilors:\n1. Does this \"hedge\" make sense? Is stable AIDL + mainline likely to happen?\n2. If mainline were to get stable AIDL support, would it require a system update? Or is it purely a build system update (to guarantee the stability). If it\u0027s the latter (build system update) then I think this hedge is worthwhile, as we could potentially push a mainline module that drops the system server classpath component and simplifies our overall design (allowing keystore2 to call our mainline app directly).\n\nThere are some details left out here, as I was trying to simplify. go/rkpd-design has the details in case anyone really wants to go dive in 😊",
+      "parentUuid": "e2ba2d43_def1580e",
+      "revId": "aa6411ca7c881f6dcfd5ebe3865b680785bad4f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

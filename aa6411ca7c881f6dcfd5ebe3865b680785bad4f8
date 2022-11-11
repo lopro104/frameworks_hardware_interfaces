@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2ba2d43_def1580e",
+        "filename": "remoteprovisioning/aidl/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-11-11T01:00:14Z",
+      "side": 1,
+      "message": "Is this interface going to be versioned? If not, adding `unstable: true` will allow you to not create the API dumps.",
+      "revId": "aa6411ca7c881f6dcfd5ebe3865b680785bad4f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

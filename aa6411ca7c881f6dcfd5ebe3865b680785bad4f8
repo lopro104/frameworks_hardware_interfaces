@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd0328a5_2a245812",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-11-11T23:13:12Z",
+      "side": 1,
+      "message": "By \"cookies\" do you mean some sort of operation handle or id? That way we can reuse a single callback with multiple calls?",
+      "parentUuid": "2b011520_260ebeff",
+      "revId": "aa6411ca7c881f6dcfd5ebe3865b680785bad4f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2ba2d43_def1580e",
         "filename": "remoteprovisioning/aidl/Android.bp",
         "patchSetId": 3
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I\u0027d recommend using \u0027unstable: true\u0027 until it needs to be stabilized, so that we can make arbitrary changes to it. Once it\u0027s ready to stabilize, you could activate it.\n\nAlso - for services system\u003c-\u003esystem, they usually aren\u0027t placed here (this directory is mostly for hardware-facing interfaces). Could it be placed in a security-specific directory?",
       "parentUuid": "1bf719fe_c044a6f6",
+      "revId": "aa6411ca7c881f6dcfd5ebe3865b680785bad4f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a470e3f5_26953c06",
+        "filename": "remoteprovisioning/aidl/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-11-11T23:13:12Z",
+      "side": 1,
+      "message": "Yeah, happy to move it. I wasn\u0027t sure what a good home would be, though. Suggestions?\n\n`Once it\u0027s ready to stabilize, you could activate it.` \u003c-- awesome. I was concerned it wouldn\u0027t be this easy.",
+      "parentUuid": "3a5d08a4_3e047a98",
       "revId": "aa6411ca7c881f6dcfd5ebe3865b680785bad4f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

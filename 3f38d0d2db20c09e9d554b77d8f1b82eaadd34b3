@@ -16,6 +16,24 @@
       "message": "@smoreland@google.com What is the appropriate way to get AIDL-API-Review? Is there a rotation or something or designated group/contact name?\n\nI tried adding android-aidl-api-council, but it just spammed everyone in the group. That seemed less cool than just randomly bugging one of y\u0027all 😊",
       "revId": "3f38d0d2db20c09e9d554b77d8f1b82eaadd34b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "236c416b_7f819766",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-11-11T16:06:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2985e4df_c7064c69",
+      "revId": "3f38d0d2db20c09e9d554b77d8f1b82eaadd34b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

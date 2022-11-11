@@ -51,6 +51,24 @@
       "parentUuid": "e2ba2d43_def1580e",
       "revId": "aa6411ca7c881f6dcfd5ebe3865b680785bad4f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5d08a4_3e047a98",
+        "filename": "remoteprovisioning/aidl/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-11-11T23:07:05Z",
+      "side": 1,
+      "message": "I\u0027d recommend using \u0027unstable: true\u0027 until it needs to be stabilized, so that we can make arbitrary changes to it. Once it\u0027s ready to stabilize, you could activate it.\n\nAlso - for services system\u003c-\u003esystem, they usually aren\u0027t placed here (this directory is mostly for hardware-facing interfaces). Could it be placed in a security-specific directory?",
+      "parentUuid": "1bf719fe_c044a6f6",
+      "revId": "aa6411ca7c881f6dcfd5ebe3865b680785bad4f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

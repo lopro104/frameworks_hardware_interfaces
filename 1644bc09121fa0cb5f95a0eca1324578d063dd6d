@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97fab627_73609dc6",
+        "filename": "sensorservice/aidl/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-11-12T01:06:16Z",
+      "side": 1,
+      "message": "bpfmt -w Android.bp",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "1644bc09121fa0cb5f95a0eca1324578d063dd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7fc0952_f7f8a1e6",
+        "filename": "sensorservice/aidl/android/frameworks/sensorservice/IDirectReportChannel.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-11-12T01:06:16Z",
+      "side": 1,
+      "message": "do you know what values this takes on (if the existing API doesn\u0027t document this - consider parallel)",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 76
+      },
+      "revId": "1644bc09121fa0cb5f95a0eca1324578d063dd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779ade2c_499f0f63",
+        "filename": "sensorservice/aidl/android/frameworks/sensorservice/ISensorManager.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-11-12T01:06:16Z",
+      "side": 1,
+      "message": "nit: import",
+      "range": {
+        "startLine": 54,
+        "startChar": 53,
+        "endLine": 54,
+        "endChar": 78
+      },
+      "revId": "1644bc09121fa0cb5f95a0eca1324578d063dd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b32aeae5_ca7559f3",
+        "filename": "sensorservice/aidl/android/frameworks/sensorservice/ISensorManager.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-11-12T01:06:16Z",
+      "side": 1,
+      "message": "nit: can be removed?",
+      "range": {
+        "startLine": 87,
+        "startChar": 55,
+        "endLine": 87,
+        "endChar": 66
+      },
+      "revId": "1644bc09121fa0cb5f95a0eca1324578d063dd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f68757_3cd15ebc",
+        "filename": "sensorservice/aidl/android/frameworks/sensorservice/ISensorManager.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-11-12T01:06:16Z",
+      "side": 1,
+      "message": "many of these packages can be removed",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 29
+      },
+      "revId": "1644bc09121fa0cb5f95a0eca1324578d063dd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c6e4663_fd2104f9",
+        "filename": "sensorservice/aidl/vts/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-11-12T01:06:16Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "1644bc09121fa0cb5f95a0eca1324578d063dd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d4c386_c4585fb3",
+        "filename": "sensorservice/aidl/vts/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-11-12T01:06:16Z",
+      "side": 1,
+      "message": "dangling",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 53
+      },
+      "revId": "1644bc09121fa0cb5f95a0eca1324578d063dd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

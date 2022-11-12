@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "429912fe_bf253cc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-11-12T01:39:08Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "bd0328a5_2a245812",
+      "revId": "aa6411ca7c881f6dcfd5ebe3865b680785bad4f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2ba2d43_def1580e",
         "filename": "remoteprovisioning/aidl/Android.bp",
         "patchSetId": 3
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Yeah, happy to move it. I wasn\u0027t sure what a good home would be, though. Suggestions?\n\n`Once it\u0027s ready to stabilize, you could activate it.` \u003c-- awesome. I was concerned it wouldn\u0027t be this easy.",
       "parentUuid": "3a5d08a4_3e047a98",
+      "revId": "aa6411ca7c881f6dcfd5ebe3865b680785bad4f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "127b0b84_bcaeab40",
+        "filename": "remoteprovisioning/aidl/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-11-12T01:39:08Z",
+      "side": 1,
+      "message": "If you do plan on stabilizing it, and to keep git history simple, put it in frameworks/hardware/interfaces/staging/rkp/aidl/Android.bp and add a README in frameworks/hardware/interfaces/staging that this is for interfaces we plan to make available but aren\u0027t ready yet.\n\nIf you think it\u0027s a pipe dream, maybe system/security? or frameworks/base (where system_server stuff is defined)?",
+      "parentUuid": "a470e3f5_26953c06",
       "revId": "aa6411ca7c881f6dcfd5ebe3865b680785bad4f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

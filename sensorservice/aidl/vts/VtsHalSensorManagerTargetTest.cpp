@@ -17,6 +17,7 @@
 #define LOG_TAG "sensor_manager_aidl_hal_test"
 #include <aidl/Gtest.h>
 #include <aidl/Vintf.h>
+#include <aidl/android/frameworks/sensorservice/BnEventQueueCallback.h>
 #include <aidl/android/frameworks/sensorservice/ISensorManager.h>
 #include <aidl/sensors/convert.h>
 #include <android-base/logging.h>
@@ -28,11 +29,14 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 #include <sys/mman.h>
+#include <sys/resource.h>
 
 #include <chrono>
 #include <thread>
 
 using aidl::android::frameworks::sensorservice::IDirectReportChannel;
+using aidl::android::frameworks::sensorservice::IEventQueue;
+using aidl::android::frameworks::sensorservice::IEventQueueCallback;
 using aidl::android::frameworks::sensorservice::ISensorManager;
 using aidl::android::hardware::common::Ashmem;
 using aidl::android::hardware::sensors::Event;
@@ -250,6 +254,29 @@ TEST_P(SensorManagerTest, Accelerometer) {
             EXPECT_EQ(token, event.sensorHandle)
                 << "configure token and sensor handle don't match.";
         }
+    }
+}
+
+class QueueCallback : public ::aidl::android::frameworks::sensorservice::BnEventQueueCallback {
+    ::ndk::ScopedAStatus onEvent(const ::aidl::android::hardware::sensors::Event&) override {
+        return ::ndk::ScopedAStatus::ok();
+    }
+};
+
+// Make sure the implementation can clean up old queues/loopers
+TEST_P(SensorManagerTest, EventQueueStress) {
+    // sensorservice will create an FD for a looper for each event queue.
+    // Create and destroy an event queue enough times to hit the FD limit if the
+    // FDs are being leaked.
+    struct rlimit rlim;
+    ASSERT_EQ(getrlimit(RLIMIT_NOFILE, &rlim), 0);
+    LOG(INFO) << "rlim is : " << rlim.rlim_cur;
+    for (int i = 0; i <= rlim.rlim_cur + 1; i++) {
+        std::shared_ptr<IEventQueue> queue;
+        std::shared_ptr<IEventQueueCallback> cb = ndk::SharedRefBase::make<QueueCallback>();
+        auto ret = manager_->createEventQueue(cb, &queue);
+        EXPECT_TRUE(ret.isOk());
+        EXPECT_NE(queue, nullptr);
     }
 }
 

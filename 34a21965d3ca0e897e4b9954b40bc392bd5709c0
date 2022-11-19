@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3300d5_8a67a26f",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-11-19T01:14:22Z",
+      "side": 1,
+      "message": "\u0027Stress\u0027 from \u0027StressTest\u0027 bravo!",
+      "range": {
+        "startLine": 267,
+        "startChar": 42,
+        "endLine": 267,
+        "endChar": 43
+      },
+      "revId": "34a21965d3ca0e897e4b9954b40bc392bd5709c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eabc35cd_7de81a45",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-11-19T01:14:22Z",
+      "side": 1,
+      "message": "\u0027\u003c\u003d ... + 1\u0027 - a rare and beautiful combination",
+      "range": {
+        "startLine": 274,
+        "startChar": 22,
+        "endLine": 274,
+        "endChar": 42
+      },
+      "revId": "34a21965d3ca0e897e4b9954b40bc392bd5709c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

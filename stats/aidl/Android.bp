@@ -42,3 +42,33 @@ aidl_interface {
     ],
     host_supported: true,
 }
+
+aidl_interface {
+    name: "android.frameworks.stats.trusty",
+    vendor_available: true,
+    srcs: [
+        "android/frameworks/stats/trusty/IStatsSetter.aidl",
+    ],
+    stability: "vintf",
+    imports: ["android.frameworks.stats-V1"],
+    backend: {
+        cpp: {
+            enabled: true,
+        },
+        java: {
+            enabled: false,
+            platform_apis: false,
+        },
+        ndk: {
+            enabled: false,
+        },
+    },
+    versions_with_info: [
+        {
+            version: "1",
+            imports: ["android.frameworks.stats-V1"],
+        },
+    ],
+    frozen: true,
+
+}

@@ -16,6 +16,23 @@
       "message": "Steven,\nfollowing your recommendation, we\u0027re pushing the Trusty specific interfaces in same repo as Android\u0027s.\nFor this one, it totally makes sense to tightly couple it with the Android one as it is a simple Trusty specific extension of the existing stats namespace.\n\nHere we are proposing to add an interface in the namespace `android.frameworks.stats.trusty`, and share same Android.bp as `android.frameworks.stats`\n\nLooking forward to get your feedback on this source code factoring.\n-Armelle",
       "revId": "bacc7b97ee882400983576be36ce024ec4346b8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835d4445_bbedd182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-12-07T18:26:59Z",
+      "side": 1,
+      "message": "Make this generic w/ \u0027IBinder\u0027 + instance name (to align with servicemanager)?\n\nOr avoid @VintfStability, so we have the flexibility to do this in the future",
+      "revId": "bacc7b97ee882400983576be36ce024ec4346b8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

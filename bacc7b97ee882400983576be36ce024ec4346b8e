@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc18439_9637b4c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2022-12-07T03:10:12Z",
+      "side": 1,
+      "message": "Steven,\nfollowing your recommendation, we\u0027re pushing the Trusty specific interfaces in same repo as Android\u0027s.\nFor this one, it totally makes sense to tightly couple it with the Android one as it is a simple Trusty specific extension of the existing stats namespace.\n\nHere we are proposing to add an interface in the namespace `android.frameworks.stats.trusty`, and share same Android.bp as `android.frameworks.stats`\n\nLooking forward to get your feedback on this source code factoring.\n-Armelle",
+      "revId": "bacc7b97ee882400983576be36ce024ec4346b8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

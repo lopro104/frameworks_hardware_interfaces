@@ -42,3 +42,24 @@ aidl_interface {
     ],
     host_supported: true,
 }
+
+aidl_interface {
+    name: "android.frameworks.stats.setter",
+    vendor_available: true,
+    srcs: [
+        "android/frameworks/stats/setter/IStatsSetter.aidl",
+    ],
+    imports: ["android.frameworks.stats-V1"],
+    backend: {
+        cpp: {
+            enabled: true,
+        },
+        java: {
+            enabled: false,
+            platform_apis: false,
+        },
+        ndk: {
+            enabled: false,
+        },
+    },
+}

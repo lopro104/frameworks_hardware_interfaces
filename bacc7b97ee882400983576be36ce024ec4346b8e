@@ -33,6 +33,24 @@
       "message": "Make this generic w/ \u0027IBinder\u0027 + instance name (to align with servicemanager)?\n\nOr avoid @VintfStability, so we have the flexibility to do this in the future",
       "revId": "bacc7b97ee882400983576be36ce024ec4346b8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc24702_4038c12e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1856745
+      },
+      "writtenOn": "2022-12-08T01:54:45Z",
+      "side": 1,
+      "message": "do you mean: setInterface(in IBinder istats)?\n\nwhat is the rationale for doing so?",
+      "parentUuid": "835d4445_bbedd182",
+      "revId": "bacc7b97ee882400983576be36ce024ec4346b8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

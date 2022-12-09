@@ -105,7 +105,7 @@ int main(int argc, char* argv[]) {
                 std::vector<uint8_t> byteArrayValue = {21, 50, 3};
                 tmp.set<VendorAtomValue::byteArrayValue>(byteArrayValue);
                 values.push_back(tmp);
-                VendorAtom atom = {.reverseDomainName = "", .atomId = 104999, .values = values};
+                VendorAtom atom = {.atomId = 104999, .values = values};
                 const ndk::ScopedAStatus ret = service->reportVendorAtom(atom);
                 if (!ret.isOk()) {
                     std::cout << "reportVendorAtom failed: " << ret.getServiceSpecificError()

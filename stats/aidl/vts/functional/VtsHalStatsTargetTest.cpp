@@ -80,7 +80,7 @@ TEST_P(StatsAidlTest, reportVendorAtom) {
     tmp.set<VendorAtomValue::byteArrayValue>(byteArrayValue);
     values.push_back(tmp);
 
-    VendorAtom atom = {.reverseDomainName = "", .atomId = 104999, .values = values};
+    VendorAtom atom = {.atomId = 104999, .values = values};
     const ndk::ScopedAStatus ret = client->reportVendorAtom(atom);
 
     ASSERT_TRUE(ret.isOk());
@@ -101,7 +101,7 @@ TEST_P(StatsAidlTest, reportVendorAtomInvalidAtomIdLow) {
     values.push_back(tmp);
     tmp.set<VendorAtomValue::intValue>(3);
     values.push_back(tmp);
-    VendorAtom atom = {.reverseDomainName = "", .atomId = 1000, .values = values};
+    VendorAtom atom = {.atomId = 1000, .values = values};
     const ndk::ScopedAStatus ret = client->reportVendorAtom(atom);
 
     ASSERT_TRUE(ret.isOk());
@@ -122,7 +122,7 @@ TEST_P(StatsAidlTest, reportVendorAtomInvalidAtomIdHigh) {
     values.push_back(tmp);
     tmp.set<VendorAtomValue::intValue>(3);
     values.push_back(tmp);
-    VendorAtom atom = {.reverseDomainName = "", .atomId = 300001, .values = values};
+    VendorAtom atom = {.atomId = 300001, .values = values};
     const ndk::ScopedAStatus ret = client->reportVendorAtom(atom);
 
     ASSERT_TRUE(ret.isOk());
@@ -143,9 +143,7 @@ TEST_P(StatsAidlTest, reportVendorAtomInvalidDomainNameTooLong) {
     values.push_back(tmp);
     tmp.set<VendorAtomValue::intValue>(3);
     values.push_back(tmp);
-    VendorAtom atom = {.reverseDomainName = "",
-                       .atomId = 100001,
-                       .values = values};
+    VendorAtom atom = {.atomId = 100001, .values = values};
     const ndk::ScopedAStatus ret = client->reportVendorAtom(atom);
 
     ASSERT_TRUE(ret.isOk());

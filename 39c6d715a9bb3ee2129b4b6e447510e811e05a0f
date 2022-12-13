@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5a8607_d0b65728",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2022-12-13T18:20:27Z",
+      "side": 1,
+      "message": "Hello Steven, could you please take a look at your convenience\n\nRemoved explicit VendorAtom::reverseDomainName string member initialization - it is Ok to have the default constructor to be executed and string initialized to an empty string\n\nThank you",
+      "revId": "39c6d715a9bb3ee2129b4b6e447510e811e05a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eefdf1d2_70710759",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-12-13T00:57:29Z",
+      "side": 1,
+      "message": "sorry - the main concern here is \u0027VintfStability\u0027. I\u0027m okay with this interface if it\u0027s not frozen. Untyped binders in AIDL interfaces are common, and we can distinguish them by names, but we don\u0027t need to add it now. This is fine, but we should avoid freezing it as a stable VINTF interface",
+      "parentUuid": "f7903082_5035d04a",
+      "revId": "bacc7b97ee882400983576be36ce024ec4346b8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40363e85_1bae5e46",
         "filename": "stats/aidl/android/frameworks/stats/trusty/IStatsSetter.aidl",
         "patchSetId": 1

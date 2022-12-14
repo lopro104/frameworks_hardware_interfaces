@@ -33,6 +33,24 @@
       "message": "I\u0027m not sure what deprecated means here (and we do want these types called out, so I\u0027m curious what the other solution was). We still need to support it, especially for old versions.",
       "revId": "39c6d715a9bb3ee2129b4b6e447510e811e05a0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076ceaf9_0073dff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2022-12-14T01:35:20Z",
+      "side": 1,
+      "message": "updated the commit message to make it more appropriate\n\nThere is a public member string field as part of VendorAtom class - we do not use it anymore - we keep it as an empty string.\nremoved the code which initialized to empty string explicitly - the implicit initialization to empty string (that is what hidl_string/std::string do by default) work for us",
+      "parentUuid": "a4903bc1_753a6d43",
+      "revId": "39c6d715a9bb3ee2129b4b6e447510e811e05a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

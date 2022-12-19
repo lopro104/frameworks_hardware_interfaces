@@ -33,6 +33,46 @@
       "message": "This is a cherry-pick from an internal master branch",
       "revId": "e856f4b9c2234c8ad1a230d45ad4fc3f55db5604",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "918be727_d099b3f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-12-19T23:05:54Z",
+      "side": 1,
+      "message": "+2 for cherry-pick",
+      "revId": "e856f4b9c2234c8ad1a230d45ad4fc3f55db5604",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb229c4e_64bf5e3d",
+        "filename": "stats/aidl/vts/java/AndroidTest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-12-19T23:05:54Z",
+      "side": 1,
+      "message": "can this be auto-generated?",
+      "range": {
+        "startLine": 16,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "e856f4b9c2234c8ad1a230d45ad4fc3f55db5604",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

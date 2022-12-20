@@ -73,6 +73,30 @@
       },
       "revId": "e856f4b9c2234c8ad1a230d45ad4fc3f55db5604",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa5608b_bb46fd89",
+        "filename": "stats/aidl/vts/java/AndroidTest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2022-12-20T00:14:48Z",
+      "side": 1,
+      "message": "I need to double check - In most cases, test configuration, which is an XML file used by Trade Federation to run a VTS test, is automatically generated during the build - but that is how the original commit was submitted to the internal master branch - so I could follow up on that in following CL if that is feasible.",
+      "parentUuid": "bb229c4e_64bf5e3d",
+      "range": {
+        "startLine": 16,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "e856f4b9c2234c8ad1a230d45ad4fc3f55db5604",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

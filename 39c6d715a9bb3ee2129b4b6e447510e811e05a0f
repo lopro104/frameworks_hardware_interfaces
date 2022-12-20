@@ -51,6 +51,24 @@
       "parentUuid": "a4903bc1_753a6d43",
       "revId": "39c6d715a9bb3ee2129b4b6e447510e811e05a0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c649114_cb529ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-12-20T21:17:53Z",
+      "side": 1,
+      "message": "We can\u0027t remove support for something we supported before. It\u0027s an API.",
+      "parentUuid": "076ceaf9_0073dff4",
+      "revId": "39c6d715a9bb3ee2129b4b6e447510e811e05a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

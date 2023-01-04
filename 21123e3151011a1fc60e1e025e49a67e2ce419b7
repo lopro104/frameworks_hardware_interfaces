@@ -22,6 +22,30 @@
       },
       "revId": "21123e3151011a1fc60e1e025e49a67e2ce419b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2baac6b_cfb19eba",
+        "filename": "sensorservice/1.0/vts/functional/VtsHalSensorManagerV1_0TargetTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-01-04T22:47:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ca81ee9b_c99d06ac",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 5
+      },
+      "revId": "21123e3151011a1fc60e1e025e49a67e2ce419b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

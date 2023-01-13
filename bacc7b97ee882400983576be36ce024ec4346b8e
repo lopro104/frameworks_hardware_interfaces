@@ -109,6 +109,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73ccc26c_aff10385",
+        "filename": "stats/aidl/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2023-01-13T01:05:45Z",
+      "side": 1,
+      "message": "I get an error if this isn\u0027t `android.frameworks.stats-V1`:\n\n```\nerror: frameworks/hardware/interfaces/stats/aidl/Android.bp:53:12: module \"android.frameworks.stats.trusty_interface\": imports: \"android.frameworks.stats.trusty\" depends on \"android.frameworks.stats\" but does not specify a version \n(must be one of [\"1\" \"2\"])\n```\n\nAre you seeing the same problem?",
+      "revId": "bacc7b97ee882400983576be36ce024ec4346b8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40363e85_1bae5e46",
         "filename": "stats/aidl/android/frameworks/stats/trusty/IStatsSetter.aidl",
         "patchSetId": 1

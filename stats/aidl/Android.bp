@@ -50,7 +50,7 @@ aidl_interface {
         "android/frameworks/stats/trusty/IStatsSetter.aidl",
     ],
     stability: "vintf",
-    imports: ["android.frameworks.stats"],
+    imports: ["android.frameworks.stats-V2"],
     backend: {
         cpp: {
             enabled: true,
@@ -69,6 +69,4 @@ aidl_interface {
             imports: ["android.frameworks.stats-V1"],
         },
     ],
-    frozen: true,
-
 }

@@ -34,6 +34,6 @@
 package android.frameworks.stats.trusty;
 @VintfStability
 interface IStatsSetter {
-  void setInterface(in android.frameworks.stats.IStats istats);
+  void setInterface(in @nullable android.frameworks.stats.IStats istats);
   const @utf8InCpp String PORT = "com.android.frameworks.stats.trusty.stats_setter.service";
 }

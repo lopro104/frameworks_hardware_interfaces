@@ -32,4 +32,5 @@ interface IStats {
      *        atom ID and server-side configs.
      */
     oneway void reportVendorAtom(in VendorAtom vendorAtom);
+    void reportVendorAtomSync(in VendorAtom vendorAtom);
 }

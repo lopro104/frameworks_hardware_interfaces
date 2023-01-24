@@ -25,6 +25,6 @@ interface IStatsSetter {
      * @param istats the IStats facet provided by the caller for the remote
      *        service to report IStat's VendorAtom.
      */
-    void setInterface(in IStats istats);
+    void setInterface(in @nullable IStats istats);
 
 }

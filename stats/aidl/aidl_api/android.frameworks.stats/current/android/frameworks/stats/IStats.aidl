@@ -35,4 +35,5 @@ package android.frameworks.stats;
 @VintfStability
 interface IStats {
   oneway void reportVendorAtom(in android.frameworks.stats.VendorAtom vendorAtom);
+  void reportVendorAtomSync(in android.frameworks.stats.VendorAtom vendorAtom);
 }

@@ -14,17 +14,13 @@
  * limitations under the License.
  */
 #include <aidl/android/frameworks/stats/IStats.h>
-
 #include <android/binder_manager.h>
-
+#include <getopt.h>
 #include <statslog.h>
 
-#include <getopt.h>
 #include <iostream>
 
-using aidl::android::frameworks::stats::IStats;
-using aidl::android::frameworks::stats::VendorAtom;
-using aidl::android::frameworks::stats::VendorAtomValue;
+using namespace aidl::android::frameworks::stats;
 
 void expect_message(int32_t action) {
     std::cout << "expect the following log in logcat:\n";
@@ -105,7 +101,55 @@ int main(int argc, char* argv[]) {
                 std::vector<uint8_t> byteArrayValue = {21, 50, 3};
                 tmp.set<VendorAtomValue::byteArrayValue>(byteArrayValue);
                 values.push_back(tmp);
-                VendorAtom atom = {.reverseDomainName = "", .atomId = 104999, .values = values};
+
+                // example of atom level annotation
+                AnnotationValue annotation;
+                annotation.set<AnnotationValue::truncateTimestamp>(true);
+
+                std::vector<std::optional<AnnotationValue>> atomAnnotations;
+                atomAnnotations.push_back(std::make_optional<AnnotationValue>(annotation));
+
+                // values annotation
+                std::vector<std::optional<AnnotationValueSet>> valuesAnnotations;
+                {
+                    AnnotationValueSet annotationValueSet;
+                    annotationValueSet.valueIndex = 0;
+                    annotation.set<AnnotationValue::primaryField>(true);
+                    annotationValueSet.annotations.push_back(annotation);
+                    valuesAnnotations.push_back(
+                        std::make_optional<AnnotationValueSet>(annotationValueSet));
+                }
+                {
+                    AnnotationValueSet annotationValueSet;
+                    annotationValueSet.valueIndex = 1;
+                    annotation.set<AnnotationValue::isUid>(true);
+                    annotationValueSet.annotations.push_back(annotation);
+                    valuesAnnotations.push_back(
+                        std::make_optional<AnnotationValueSet>(annotationValueSet));
+                }
+                {
+                    AnnotationValueSet annotationValueSet;
+                    annotationValueSet.valueIndex = 4;
+                    annotation.set<AnnotationValue::exclusiveState>(true);
+                    annotationValueSet.annotations.push_back(annotation);
+                    annotation.set<AnnotationValue::stateNested>(true);
+                    annotationValueSet.annotations.push_back(annotation);
+                    annotation.set<AnnotationValue::triggerStateReset>(0);
+                    annotationValueSet.annotations.push_back(annotation);
+                    valuesAnnotations.push_back(
+                        std::make_optional<AnnotationValueSet>(annotationValueSet));
+                }
+
+                VendorAtom atom = {
+                    .reverseDomainName = "",
+                    .atomId = 104999,
+                    .values = values,
+                    .atomAnnotations =
+                        std::make_optional<std::vector<std::optional<AnnotationValue>>>(
+                            atomAnnotations),
+                    .valuesAnnotations =
+                        std::make_optional<std::vector<std::optional<AnnotationValueSet>>>(
+                            valuesAnnotations)};
                 const ndk::ScopedAStatus ret = service->reportVendorAtom(atom);
                 if (!ret.isOk()) {
                     std::cout << "reportVendorAtom failed: " << ret.getServiceSpecificError()

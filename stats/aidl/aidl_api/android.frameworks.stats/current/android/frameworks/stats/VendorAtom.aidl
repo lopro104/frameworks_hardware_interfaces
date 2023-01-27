@@ -37,4 +37,5 @@ parcelable VendorAtom {
   String reverseDomainName;
   int atomId;
   android.frameworks.stats.VendorAtomValue[] values;
+  @nullable android.frameworks.stats.VendorAtomAnnotationSet[] annotations;
 }

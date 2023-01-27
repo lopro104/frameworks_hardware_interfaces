@@ -14,17 +14,13 @@
  * limitations under the License.
  */
 #include <aidl/android/frameworks/stats/IStats.h>
-
 #include <android/binder_manager.h>
-
+#include <getopt.h>
 #include <statslog.h>
 
-#include <getopt.h>
 #include <iostream>
 
-using aidl::android::frameworks::stats::IStats;
-using aidl::android::frameworks::stats::VendorAtom;
-using aidl::android::frameworks::stats::VendorAtomValue;
+using namespace aidl::android::frameworks::stats;
 
 void expect_message(int32_t action) {
     std::cout << "expect the following log in logcat:\n";
@@ -105,7 +101,18 @@ int main(int argc, char* argv[]) {
                 std::vector<uint8_t> byteArrayValue = {21, 50, 3};
                 tmp.set<VendorAtomValue::byteArrayValue>(byteArrayValue);
                 values.push_back(tmp);
-                VendorAtom atom = {.reverseDomainName = "", .atomId = 104999, .values = values};
+
+                VendorAtomAnnotation atomAnnotation{AnnotationIds::TRUNCATE_TIMESTAMP, true};
+                std::vector<std::optional<VendorAtomAnnotation>> atomAnnotations;
+                atomAnnotations.push_back(std::make_optional<VendorAtomAnnotation>(atomAnnotation));
+
+                VendorAtom atom = {
+                    .reverseDomainName = "",
+                    .atomId = 104999,
+                    .values = values,
+                    .atomAnnotations =
+                        std::make_optional<std::vector<std::optional<VendorAtomAnnotation>>>(
+                            atomAnnotations)};
                 const ndk::ScopedAStatus ret = service->reportVendorAtom(atom);
                 if (!ret.isOk()) {
                     std::cout << "reportVendorAtom failed: " << ret.getServiceSpecificError()

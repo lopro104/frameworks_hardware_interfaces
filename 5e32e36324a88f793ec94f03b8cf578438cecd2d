@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9a078a_24ef295a",
+        "filename": "stats/aidl/android/frameworks/stats/VendorAtomValueAnnotation.aidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-01-28T05:11:14Z",
+      "side": 1,
+      "message": "@smoreland@google.com\nthe value of `annotationId` should be on of enum from AnnotationValue.aidl\n\nI was thinking to use the Pair similar to system/tools/aidl/tests/android/aidl/tests/generic/Pair.aidl instead of VendorAtomValueAnnotation altogether\n\nto have something like\n```\nPair\u003cAnnotationIds, AnnotationValue\u003e[] annotations;\n\n```\n\nCan I use this? I did not find Pair usage in the AIDL documentation\n\nThank you",
+      "revId": "5e32e36324a88f793ec94f03b8cf578438cecd2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

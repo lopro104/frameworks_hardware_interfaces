@@ -93,6 +93,30 @@
       },
       "revId": "47392543485a2a524542a7f20905e882839de301",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b17d62_8307e279",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationIds.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1286922
+      },
+      "writtenOn": "2023-01-28T02:15:29Z",
+      "side": 1,
+      "message": "+1. We need these in the native APIs since they need to be c-style apis and have global namespacing. If vendor interfaces do not have that restriction, could we drop the STATSLOG prefix and use names like we have in StatsLog.java? https://source.corp.google.com/android-internal/packages/modules/StatsD/framework/java/android/util/StatsLog.java\n\nI\u0027m also fine removing the ANNOTATION_ID prefix if we have the namespacing.",
+      "parentUuid": "99dcfe3c_7b499468",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "47392543485a2a524542a7f20905e882839de301",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

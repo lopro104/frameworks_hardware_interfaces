@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e41fe2c5_142b2cef",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationIds.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-01-28T00:07:14Z",
+      "side": 1,
+      "message": "do we need the header to copy the values, or could it re-export these? Do we have static asserts for it?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 80
+      },
+      "revId": "47392543485a2a524542a7f20905e882839de301",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e4d5b76_573d9527",
         "filename": "stats/aidl/android/frameworks/stats/AnnotationIds.aidl",
         "patchSetId": 2
@@ -14,6 +37,30 @@
       "writtenOn": "2023-01-27T20:53:25Z",
       "side": 1,
       "message": "@singhtejinder@google.com\n\nI prefer to remove the prefix ASTATSLOG - wdyt?",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "47392543485a2a524542a7f20905e882839de301",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99dcfe3c_7b499468",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationIds.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-01-28T00:07:14Z",
+      "side": 1,
+      "message": "+1 and actually, also remove \"ANNOTATION_ID\" since we will have to refer to these as AnnotationIds::IS_UID (namespaced)",
+      "parentUuid": "0e4d5b76_573d9527",
       "range": {
         "startLine": 28,
         "startChar": 4,

@@ -16,6 +16,24 @@
       "message": "@smoreland@google.com\n\nthe value of `annotationId` should be on of enum from AnnotationValue.aidl\n\nI was thinking to use the Pair similar to system/tools/aidl/tests/android/aidl/tests/generic/Pair.aidl instead of `VendorAtomValueAnnotation` altogether\n\nto have something like\n```\nPair\u003cAnnotationIds, AnnotationValue\u003e[] annotations;\n```\nCan I use this? I did not find Pair usage in the AIDL documentation\n\nif I am using as below:\n```\nAnnotationIds annotationId;\n```\nI have an build time warning\n```\nThe enum field \u0027annotationId\u0027 has no explicit value. [-Wenum-explicit-default]\n```\nThank you",
       "revId": "b024a333e94f4517d31d704d3877a3c9f1b5b9a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfc5dd33_62a50128",
+        "filename": "stats/aidl/android/frameworks/stats/VendorAtomAnnotation.aidl",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-01-30T20:26:44Z",
+      "side": 1,
+      "message": "I lean towards define `UNKNOWN \u003d 0` in `AnnotationIds` enum and use it as a default value for the enum field\n\n```\nparcelable VendorAtomAnnotation {\n    AnnotationIds annotationId \u003d UNKNOWN;\n```\n\n@smoreland@google.com, what is the conventional approach?",
+      "parentUuid": "7184cae6_e9afe421",
+      "revId": "b024a333e94f4517d31d704d3877a3c9f1b5b9a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

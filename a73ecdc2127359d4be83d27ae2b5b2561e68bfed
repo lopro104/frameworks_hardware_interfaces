@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c32ed8a0_97101afa",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationIds.aidl",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-02-01T22:04:19Z",
+      "side": 1,
+      "message": "given these are all defined here, can we use a union of values? That way - the type and the name will be related, whereas in the current design, the client must also validate the type that goes with each entry",
+      "revId": "a73ecdc2127359d4be83d27ae2b5b2561e68bfed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fdec7cd_d607267b",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationValue.aidl",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-02-01T22:04:19Z",
+      "side": 1,
+      "message": "do we need a new value type, or can we use the existing one?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "a73ecdc2127359d4be83d27ae2b5b2561e68bfed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

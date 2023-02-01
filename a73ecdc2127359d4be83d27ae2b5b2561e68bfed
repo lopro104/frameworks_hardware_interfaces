@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3638810_0d1ca1df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-02-01T22:18:55Z",
+      "side": 1,
+      "message": "u",
+      "revId": "a73ecdc2127359d4be83d27ae2b5b2561e68bfed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c32ed8a0_97101afa",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "I did not get your suggestion fully, Could you please elaborate it or share an example/reference to demonstrate the idea, thank you!",
       "parentUuid": "c32ed8a0_97101afa",
+      "revId": "a73ecdc2127359d4be83d27ae2b5b2561e68bfed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b97b7d3_a0896476",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationIds.aidl",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-02-01T22:18:55Z",
+      "side": 1,
+      "message": "union Annotation {\n    boolean isUid;\n    int timestamp; // comment w/ units, etc..\n    ...\n}\n\nThen we can pass Annotation[] or Annotation.Tag around. I think it would simplify the additions so that we only need ~1 new type, and the type system will do some of the checks you\u0027d have to do here manually. WDYT?",
+      "parentUuid": "73275f8c_b3ce5c5b",
       "revId": "a73ecdc2127359d4be83d27ae2b5b2561e68bfed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

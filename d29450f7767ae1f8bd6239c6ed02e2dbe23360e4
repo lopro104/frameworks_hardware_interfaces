@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab734cb_07ef3bfa",
+        "filename": "stats/aidl/android/frameworks/stats/trusty/IStatsSetter.aidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-02-01T22:09:03Z",
+      "side": 1,
+      "message": "also this is an official Android API - we should make the name generic as well if possible",
+      "range": {
+        "startLine": 16,
+        "startChar": 33,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "d29450f7767ae1f8bd6239c6ed02e2dbe23360e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88935f90_bba0282f",
+        "filename": "stats/aidl/android/frameworks/stats/trusty/IStatsSetter.aidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-02-01T22:09:03Z",
+      "side": 1,
+      "message": "Can we avoid this in the interface? or what is this for?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 94
+      },
+      "revId": "d29450f7767ae1f8bd6239c6ed02e2dbe23360e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

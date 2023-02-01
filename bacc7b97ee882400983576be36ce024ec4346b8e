@@ -142,6 +142,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9020d483_19edb20c",
+        "filename": "stats/aidl/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2023-02-01T05:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78396cf4_d99ed38c",
+      "revId": "bacc7b97ee882400983576be36ce024ec4346b8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40363e85_1bae5e46",

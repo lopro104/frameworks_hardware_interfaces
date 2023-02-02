@@ -34,6 +34,24 @@
       "parentUuid": "7184cae6_e9afe421",
       "revId": "b024a333e94f4517d31d704d3877a3c9f1b5b9a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4890f55e_cba1e151",
+        "filename": "stats/aidl/android/frameworks/stats/VendorAtomAnnotation.aidl",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-02T01:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfc5dd33_62a50128",
+      "revId": "b024a333e94f4517d31d704d3877a3c9f1b5b9a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

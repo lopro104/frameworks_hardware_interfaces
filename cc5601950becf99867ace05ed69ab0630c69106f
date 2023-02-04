@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d1edc1_afb557c6",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationValue.aidl",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-04T04:28:42Z",
+      "side": 1,
+      "message": "Right, updated comments to represent values semantic",
+      "parentUuid": "c3f8cda5_789496d5",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "cc5601950becf99867ace05ed69ab0630c69106f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70dcb4c2_aa19fa34",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea3c812b_fcaa5cf4",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationValue.aidl",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-04T04:28:42Z",
+      "side": 1,
+      "message": "Values could be arbitrary, they are computed/provided at runtime by logging code,  according to rules/conventions used by atoms annotation definitions in the proto files",
+      "parentUuid": "70dcb4c2_aa19fa34",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 7
+      },
+      "revId": "cc5601950becf99867ace05ed69ab0630c69106f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1cff55db_e4696156",
         "filename": "stats/aidl/android/frameworks/stats/VendorAtom.aidl",
         "patchSetId": 12
@@ -60,6 +108,24 @@
       "writtenOn": "2023-02-04T03:36:01Z",
       "side": 1,
       "message": "instead of having a parallel array where we store the index, could we allow VendorAtomValue to have an AnnotationValue[] and remove AnnotationValueSet? To me, this is more intuitive than having this be toplevel.",
+      "revId": "cc5601950becf99867ace05ed69ab0630c69106f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087d01b6_73b1cc73",
+        "filename": "stats/aidl/android/frameworks/stats/VendorAtom.aidl",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-04T04:28:42Z",
+      "side": 1,
+      "message": "That was my initial idea, but it did not work out. It is not Ok to extend VendorAtomValue in such way - http://cs/android-internal/frameworks/hardware/interfaces/stats/aidl/android/frameworks/stats/VendorAtomValue.aidl - is the union, which could have only one value at the time - does not allow to combine value \u0026 annotation within a union as a value and array\n\nAlso, the array could be absent or have size much smaller compared to values[] array - due to usually minority of fields have annotations.\n\nThis representation should be more memory efficient compared to have optional array as part of each VendorAtomValue - for comparison - we have atom `FaceAuthEnrollmentAttempted` with 58 fields without any annotations. If we will make annotation array as part of VendorAtomValue - semantically it will add a vector\u003c\u003e as an overhead to each value",
+      "parentUuid": "1cff55db_e4696156",
       "revId": "cc5601950becf99867ace05ed69ab0630c69106f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

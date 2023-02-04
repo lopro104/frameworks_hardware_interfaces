@@ -45,6 +45,30 @@
       },
       "revId": "c1ec9ef89ec08bc90b1defd850280518d7eedc52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f35102_09eac51a",
+        "filename": "stats/aidl/test_client/AidlStatsClient.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-04T10:38:07Z",
+      "side": 1,
+      "message": "same reason why we use optional\u003c\u003e with std::vector\u003cstd::optional\u003cstd::string\u003e\u003e on the line 94\n\nI believe that is how AIDL implemented - it wrap array item (if it has a non generic type) into optional\u003c\u003e when array defined as @nullable - which means array could be null or elements of array could be null/not provided\n\nFrom the guide:\n```\nFor a list-like type L such as T[] or List\u003cT\u003e, @nullable L maps to std::optional\u003cstd::vector\u003cstd::optional\u003cT\u003e\u003e\u003e\n```\n\nhttps://source.android.com/docs/core/architecture/aidl/aidl-annotations",
+      "parentUuid": "1929db6f_4a58e799",
+      "range": {
+        "startLine": 109,
+        "startChar": 33,
+        "endLine": 109,
+        "endChar": 41
+      },
+      "revId": "c1ec9ef89ec08bc90b1defd850280518d7eedc52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

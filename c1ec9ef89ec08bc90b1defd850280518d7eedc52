@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9d14326_9245b68b",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationValue.aidl",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-06T17:40:11Z",
+      "side": 1,
+      "message": "The is the same as my initial proposal - see PS #6 - https://r.android.com/c/platform/frameworks/hardware/interfaces/+/2403576/6/stats/aidl/android/frameworks/stats/VendorAtomAnnotation.aidl\n\nThe discussion is https://r.android.com/c/platform/frameworks/hardware/interfaces/+/2403576/9..13/stats/aidl/android/frameworks/stats/AnnotationIds.aidl#b22\n\nWith new constant being added - we still need to modify the underlying server side code to pass proper value to the Socket - the reason is we need to perform validation of input - user can assign wrong type to annotation id - which will result in invalid atom\n\nThe benefit of current approach is - less types and\n```\n Type system will do some of the checks we would have to do manually\n```",
+      "parentUuid": "316731c2_83ab1907",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "c1ec9ef89ec08bc90b1defd850280518d7eedc52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1929db6f_4a58e799",
         "filename": "stats/aidl/test_client/AidlStatsClient.cpp",
         "patchSetId": 13

@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4500f68f_5a882080",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationValue.aidl",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-07T02:21:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43a7347e_d3b15671",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "c1ec9ef89ec08bc90b1defd850280518d7eedc52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1929db6f_4a58e799",

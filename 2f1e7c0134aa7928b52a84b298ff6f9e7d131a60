@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e01f38_0ba36e6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286922
+      },
+      "writtenOn": "2023-02-07T06:31:41Z",
+      "side": 1,
+      "message": "Is it a requirement that each message/enum/union be in a different file? If not, it could be helpful to combine some of these together?",
+      "revId": "2f1e7c0134aa7928b52a84b298ff6f9e7d131a60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32325aed_023a87b2",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationIds.aidl",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1286922
+      },
+      "writtenOn": "2023-02-07T06:31:41Z",
+      "side": 1,
+      "message": "Add that these ids must stay consistent with those in stats_annotations.h",
+      "revId": "2f1e7c0134aa7928b52a84b298ff6f9e7d131a60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0288a9a0_7b245400",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationIds.aidl",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1286922
+      },
+      "writtenOn": "2023-02-07T06:31:41Z",
+      "side": 1,
+      "message": "nit: AnnotationId singular?",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "2f1e7c0134aa7928b52a84b298ff6f9e7d131a60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f49ec792_ec4f92af",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationIds.aidl",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1286922
+      },
+      "writtenOn": "2023-02-07T06:31:41Z",
+      "side": 1,
+      "message": "nit: is this needed for vendor? if it is, I believe this would be api 34",
+      "revId": "2f1e7c0134aa7928b52a84b298ff6f9e7d131a60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

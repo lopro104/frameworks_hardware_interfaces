@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f04cf811_84edc347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-07T10:20:15Z",
+      "side": 1,
+      "message": "yes\n\n```\nERROR: frameworks/hardware/interfaces/stats/aidl/android/frameworks/stats/Annotation.aidl:74.11-22: You must declare only one type per file.\n```",
+      "parentUuid": "30e01f38_0ba36e6a",
+      "revId": "2f1e7c0134aa7928b52a84b298ff6f9e7d131a60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32325aed_023a87b2",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-07T06:31:41Z",
       "side": 1,
       "message": "Add that these ids must stay consistent with those in stats_annotations.h",
+      "revId": "2f1e7c0134aa7928b52a84b298ff6f9e7d131a60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64c0e6f_ac54444b",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationIds.aidl",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-07T10:20:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "32325aed_023a87b2",
       "revId": "2f1e7c0134aa7928b52a84b298ff6f9e7d131a60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c62e007e_0f965d1e",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationIds.aidl",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-07T10:20:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0288a9a0_7b245400",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "2f1e7c0134aa7928b52a84b298ff6f9e7d131a60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f49ec792_ec4f92af",
@@ -71,6 +131,24 @@
       "writtenOn": "2023-02-07T06:31:41Z",
       "side": 1,
       "message": "nit: is this needed for vendor? if it is, I believe this would be api 34",
+      "revId": "2f1e7c0134aa7928b52a84b298ff6f9e7d131a60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3faa7fb0_aafa22e0",
+        "filename": "stats/aidl/android/frameworks/stats/AnnotationIds.aidl",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-07T10:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f49ec792_ec4f92af",
       "revId": "2f1e7c0134aa7928b52a84b298ff6f9e7d131a60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

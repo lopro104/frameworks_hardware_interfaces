@@ -86,7 +86,6 @@ public class VtsVendorAtomJavaTest {
             VendorAtomValue.repeatedStringValue(new java.lang.String[] {"test1", "", "test2"});
         atom.values[9] = VendorAtomValue.repeatedIntValue(new int[] {});
         atom.values[10] = VendorAtomValue.repeatedBoolValue(new boolean[] {false, true});
-        atom.values[11] = VendorAtomValue.byteArrayValue(new byte[] {5, 10, 21});
 
         try {
             statsService.get().reportVendorAtom(atom);
@@ -117,8 +116,7 @@ public class VtsVendorAtomJavaTest {
         atom.values[5] =
             VendorAtomValue.repeatedStringValue(new java.lang.String[] {null, "test2", null});
         atom.values[6] = VendorAtomValue.repeatedBoolValue(null);
-        atom.values[7] = VendorAtomValue.byteArrayValue(null);
-        atom.values[8] = VendorAtomValue.stringValue("test");
+        atom.values[7] = VendorAtomValue.stringValue("test");
 
         try {
             statsService.get().reportVendorAtom(atom);

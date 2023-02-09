@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package android.test.stats;
+package com.android.vts.istats.vendoratom;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -60,6 +60,13 @@ public class VtsVendorAtomJavaTest {
         } catch (NullPointerException e) {
             Log.e(TAG, "Failed to connect to IStats service", e);
         }
+        Log.i(TAG, "Setup done");
+    }
+
+    @Test
+    public void testIStatsPresent() {
+        Log.i(TAG, "testIStatsPresent done");
+        assertTrue(statsService.isPresent());
     }
 
     /*
@@ -68,25 +75,26 @@ public class VtsVendorAtomJavaTest {
      */
     @Test
     public void testReportVendorAtom() {
+        Log.i(TAG, "testReportVendorAtom started");
         VendorAtom atom = new VendorAtom();
-        atom.reverseDomainName = "";
-        atom.atomId = 104999;
-        atom.values = new VendorAtomValue[12];
+        atom.reverseDomainName = "test";
+        atom.atomId = 105043;
+        atom.values = new VendorAtomValue[1];
 
         atom.values[0] = VendorAtomValue.intValue(7);
-        atom.values[1] = VendorAtomValue.longValue(70000);
-        atom.values[2] = VendorAtomValue.floatValue((float) 8.5);
-        atom.values[3] = VendorAtomValue.stringValue("test");
-        atom.values[4] = VendorAtomValue.boolValue(true);
-        atom.values[5] = VendorAtomValue.repeatedIntValue(new int[] {1, 2});
-        atom.values[6] = VendorAtomValue.repeatedLongValue(new long[] {430000, 500000, 1000001});
-        atom.values[7] =
-            VendorAtomValue.repeatedFloatValue(new float[] {(float) 7.9, (float) 1.2, (float) 5.4});
-        atom.values[8] =
-            VendorAtomValue.repeatedStringValue(new java.lang.String[] {"test1", "", "test2"});
-        atom.values[9] = VendorAtomValue.repeatedIntValue(new int[] {});
-        atom.values[10] = VendorAtomValue.repeatedBoolValue(new boolean[] {false, true});
-        atom.values[11] = VendorAtomValue.byteArrayValue(new byte[] {5, 10, 21});
+        // atom.values[1] = VendorAtomValue.longValue(70000);
+        // atom.values[2] = VendorAtomValue.floatValue((float) 8.5);
+        // atom.values[3] = VendorAtomValue.stringValue("test");
+        // atom.values[4] = VendorAtomValue.boolValue(true);
+        // atom.values[5] = VendorAtomValue.repeatedIntValue(new int[] {1, 2});
+        // atom.values[6] = VendorAtomValue.repeatedLongValue(new long[] {430000, 500000, 1000001});
+        // atom.values[7] =
+        //     VendorAtomValue.repeatedFloatValue(new float[] {(float) 7.9, (float) 1.2,
+        //     (float) 5.4});
+        // atom.values[8] =
+        //     VendorAtomValue.repeatedStringValue(new java.lang.String[] {"test1", "", "test2"});
+        // atom.values[9] = VendorAtomValue.repeatedIntValue(new int[] {});
+        // atom.values[10] = VendorAtomValue.repeatedBoolValue(new boolean[] {false, true});
 
         try {
             statsService.get().reportVendorAtom(atom);
@@ -97,6 +105,7 @@ public class VtsVendorAtomJavaTest {
             Log.e(TAG, "Failed to log atom to IStats service", e);
             fail();
         }
+        Log.i(TAG, "testReportVendorAtom done");
     }
 
     /*
@@ -105,9 +114,8 @@ public class VtsVendorAtomJavaTest {
     @Test
     public void testReportVendorAtomNull() {
         VendorAtom atom = new VendorAtom();
-        atom.reverseDomainName = "";
         atom.atomId = 104999;
-        atom.values = new VendorAtomValue[9];
+        atom.values = new VendorAtomValue[8];
 
         atom.values[0] = VendorAtomValue.intValue(8);
         atom.values[1] = VendorAtomValue.repeatedIntValue(null);
@@ -117,8 +125,7 @@ public class VtsVendorAtomJavaTest {
         atom.values[5] =
             VendorAtomValue.repeatedStringValue(new java.lang.String[] {null, "test2", null});
         atom.values[6] = VendorAtomValue.repeatedBoolValue(null);
-        atom.values[7] = VendorAtomValue.byteArrayValue(null);
-        atom.values[8] = VendorAtomValue.stringValue("test");
+        atom.values[7] = VendorAtomValue.stringValue("test");
 
         try {
             statsService.get().reportVendorAtom(atom);

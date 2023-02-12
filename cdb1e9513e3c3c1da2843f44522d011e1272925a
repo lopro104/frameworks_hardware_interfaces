@@ -16,6 +16,24 @@
       "message": "@jeffreyhuang@google.com\n\nI have added apk as dependency but still see\n```\nSTACKTRACE:\njava.lang.Error: Failed to successfully run device tests for com.android.server.cts.device.statsdatom: Unable to find instrumentation info for: ComponentInfo{com.android.server.cts.device.statsdatom/androidx.test.runner.AndroidJUnitRunner}. onError: commandError\u003dtrue message\u003dINSTRUMENTATION_FAILED: com.android.server.cts.device.statsdatom/androidx.test.runner.AndroidJUnitRunner\n\tat android.cts.statsdatom.lib.DeviceUtils.internalRunDeviceTests(DeviceUtils.java:135)\n```\n\nDo you have any hint what have I missed?",
       "revId": "cdb1e9513e3c3c1da2843f44522d011e1272925a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc0b8ca_aa449cd1",
+        "filename": "stats/aidl/vts/java/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-12T01:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef1a0db8_a3a71d62",
+      "revId": "cdb1e9513e3c3c1da2843f44522d011e1272925a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

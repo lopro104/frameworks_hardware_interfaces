@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae8d3c1a_44d6c891",
+        "filename": "stats/aidl/vts/java/src/com/android/vts/istats/VendorAtomTests.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-12T02:29:34Z",
+      "side": 1,
+      "message": "To make it work I need to define below in atoms.proto\n```\nTestVendorAtomReported test_vendor_atom_reported \u003d 104999 [(module) \u003d \"cts\"];\n```\n\n@jeffrey @muhammad\nAny suggestion how could I make atom id 104999 visible to platformprotos?\nJust add a pixelatoms.proto into\nhttp://cs/android-internal/frameworks/base/ProtoLibraries.bp?l\u003d80",
+      "revId": "e1f538419314596e83ce0a2e06c320cda56c6e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

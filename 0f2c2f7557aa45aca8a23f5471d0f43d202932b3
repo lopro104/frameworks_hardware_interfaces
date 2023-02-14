@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "178b5438_f2b0ffae",
+        "filename": "stats/aidl/vts/java/src/com/android/vts/istats/VendorAtomTests.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-14T05:39:43Z",
+      "side": 1,
+      "message": "At this point I have a runtime issue:\n```\nSTACKTRACE:\njava.lang.NoClassDefFoundError: android/hardware/google/pixel/PixelAtoms$TestVendorAtomReported\n\tat com.android.vts.istats.VendorAtomTests.testReportVendorAtom(VendorAtomTests.java:87)\n```\n\nWhile I have added TestVendorAtomReported into pixelatoms.proto - see https://r.android.com/c/platform/hardware/google/pixel/+/2434992/1/pixelstats/pixelatoms.proto#1283",
+      "revId": "0f2c2f7557aa45aca8a23f5471d0f43d202932b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

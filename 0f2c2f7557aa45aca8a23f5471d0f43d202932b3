@@ -16,6 +16,41 @@
       "message": "At this point I have a runtime issue:\n```\nSTACKTRACE:\njava.lang.NoClassDefFoundError: android/hardware/google/pixel/PixelAtoms$TestVendorAtomReported\n\tat com.android.vts.istats.VendorAtomTests.testReportVendorAtom(VendorAtomTests.java:87)\n```\n\nWhile I have added TestVendorAtomReported into pixelatoms.proto - see https://r.android.com/c/platform/hardware/google/pixel/+/2434992/1/pixelstats/pixelatoms.proto#1283",
       "revId": "0f2c2f7557aa45aca8a23f5471d0f43d202932b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43974f2_3d058c3a",
+        "filename": "stats/aidl/vts/java/src/com/android/vts/istats/VendorAtomTests.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-14T06:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "178b5438_f2b0ffae",
+      "revId": "0f2c2f7557aa45aca8a23f5471d0f43d202932b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97642293_d5d060f3",
+        "filename": "stats/aidl/vts/java/src/com/android/vts/istats/VendorAtomTests.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2023-02-14T06:10:13Z",
+      "side": 1,
+      "message": "still see the error\n```\n02-14 06:00:39 D/ReportUtils: Atom at 292407242646150:\n105043: {\n  1: {\n  }\n  2: 7\n}\n\n02-14 06:00:39 D/VendorAtomTests: testReportVendorAtom(): \n02-14 06:00:39 D/VendorAtomTests: testReportVendorAtom(): 0\n```",
+      "revId": "0f2c2f7557aa45aca8a23f5471d0f43d202932b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

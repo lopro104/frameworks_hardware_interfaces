@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1be7c3a1_9d9d39ac",
+        "filename": "stats/aidl/android/frameworks/stats/trusty/IStatsSetter.aidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2023-03-07T07:05:29Z",
+      "side": 1,
+      "message": "Would it make sense to move it up into `android.frameworks.stats`? It would only be used by Trusty, at least for now.\n\nAlternatively, we could try to move it somewhere else.",
+      "parentUuid": "0ab734cb_07ef3bfa",
+      "range": {
+        "startLine": 16,
+        "startChar": 33,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "d29450f7767ae1f8bd6239c6ed02e2dbe23360e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88935f90_bba0282f",
         "filename": "stats/aidl/android/frameworks/stats/trusty/IStatsSetter.aidl",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-01T22:09:03Z",
       "side": 1,
       "message": "Can we avoid this in the interface? or what is this for?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 94
+      },
+      "revId": "d29450f7767ae1f8bd6239c6ed02e2dbe23360e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab4547f1_836dee6a",
+        "filename": "stats/aidl/android/frameworks/stats/trusty/IStatsSetter.aidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2023-03-07T07:05:29Z",
+      "side": 1,
+      "message": "This is the IPC port that serves this interface. We could move it out of the interface, we\u0027d just need to find a place for it that\u0027s shared between Android and Trusty.",
+      "parentUuid": "88935f90_bba0282f",
       "range": {
         "startLine": 21,
         "startChar": 0,

@@ -93,6 +93,30 @@
       },
       "revId": "d29450f7767ae1f8bd6239c6ed02e2dbe23360e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d6c0326_7311be25",
+        "filename": "stats/aidl/android/frameworks/stats/trusty/IStatsSetter.aidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-03-10T22:23:47Z",
+      "side": 1,
+      "message": "An interface should theoretically be usable on multiple different ports. We don\u0027t want to go with a design that suggests single-instances for these things, or would require an interface change to add to another port.\n\nCan we add a generic setter? Could Trusty have a single root interface that describes what it exposes, for instance?",
+      "parentUuid": "ab4547f1_836dee6a",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 94
+      },
+      "revId": "d29450f7767ae1f8bd6239c6ed02e2dbe23360e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

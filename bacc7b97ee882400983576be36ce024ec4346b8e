@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f355680d_6ddbd690",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2023-03-14T04:44:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t need `VintfStability` because we\u0027re only using it inside vendor, to talk between Android and Trusty.",
+      "parentUuid": "eefdf1d2_70710759",
+      "revId": "bacc7b97ee882400983576be36ce024ec4346b8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73ccc26c_aff10385",
         "filename": "stats/aidl/Android.bp",
         "patchSetId": 1

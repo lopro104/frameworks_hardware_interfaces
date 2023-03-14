@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5fb8f40_95c4974e",
+        "filename": "stats/aidl/android/frameworks/stats/setter/IStatsSetter.aidl",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2023-03-14T05:06:35Z",
+      "side": 1,
+      "message": "There might be an alternative to this location: we could move this interface to `system/core/trusty`. Do we particularly need or want these files here?",
+      "revId": "939461e19437aa1822e3bb5231d0e88af0674c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

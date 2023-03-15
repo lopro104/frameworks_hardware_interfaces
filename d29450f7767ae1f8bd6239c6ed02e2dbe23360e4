@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ce159c_8e20745e",
+        "filename": "stats/aidl/android/frameworks/stats/trusty/IStatsSetter.aidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2023-03-15T21:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "803b080b_16093597",
+      "range": {
+        "startLine": 16,
+        "startChar": 33,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "d29450f7767ae1f8bd6239c6ed02e2dbe23360e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88935f90_bba0282f",

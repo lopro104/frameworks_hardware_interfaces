@@ -26,6 +26,7 @@ import android.frameworks.stats.VendorAtomValue;
 import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.util.Log;
+import com.android.vts.istats.vendoratom.VendorAtomsLog;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 import org.junit.Assert;
@@ -38,8 +39,6 @@ import org.junit.runners.JUnit4;
 public class VtsVendorAtomJavaTest {
     private static final String TAG = "VtsTest";
     Optional<IStats> statsService;
-
-    private static final int TestVendorAtomId = 109999;
 
     @Before
     public void setUp() {
@@ -76,7 +75,7 @@ public class VtsVendorAtomJavaTest {
     @Test
     public void testReportVendorAtomInt() {
         VendorAtom atom = new VendorAtom();
-        atom.atomId = TestVendorAtomId;
+        atom.atomId = VendorAtomsLog.TEST_VENDOR_ATOM_REPORTED;
         atom.reverseDomainName = "com.test.domain";
         atom.values = new VendorAtomValue[1];
         atom.values[0] = VendorAtomValue.intValue(7);
@@ -119,7 +118,7 @@ public class VtsVendorAtomJavaTest {
     @Test
     public void testReportVendorAtomRepeated() {
         VendorAtom atom = new VendorAtom();
-        atom.atomId = TestVendorAtomId;
+        atom.atomId = VendorAtomsLog.TEST_VENDOR_ATOM_REPORTED;
         atom.reverseDomainName = "com.test.domain";
         atom.values = new VendorAtomValue[10];
         atom.values[0] = VendorAtomValue.intValue(7);

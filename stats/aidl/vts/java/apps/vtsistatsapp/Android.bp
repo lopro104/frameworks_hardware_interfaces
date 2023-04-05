@@ -19,6 +19,7 @@ android_test {
     platform_apis: true,
     srcs: [
         "src/**/*.java",
+        ":vendor-atom-test-java-gen",
     ],
     privileged: true,
     static_libs: [
@@ -28,5 +29,22 @@ android_test {
     ],
     libs: [
         "android.test.runner",
+    ],
+}
+
+genrule {
+    name: "vendor-atom-test-java-gen",
+    tools: ["stats-log-api-gen"],
+    cmd: "$(location stats-log-api-gen) --java $(out)" +
+        " --javaPackage com.android.vts.istats.vendoratom" +
+        " --javaClass VendorAtomsLog" +
+        " --vendor-proto frameworks/hardware/interfaces/stats/aidl/vts/java/test_vendor_atom.proto",
+    out: [
+        "com/android/vts/istats/vendoratom/VendorAtomsLog.java",
+    ],
+    srcs: [
+        ":vts_istats_test_protos",
+        ":libprotobuf-internal-descriptor-proto",
+        ":libstats_atom_options_protos",
     ],
 }

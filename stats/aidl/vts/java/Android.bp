@@ -22,7 +22,7 @@ java_test_host {
     name: "VtsVendorAtomHostJavaTest",
     srcs: [
         "src/**/*.java",
-        "test_vendor_atom.proto",
+        ":vts_istats_test_protos",
         ":libstats_atom_options_protos",
     ],
     test_suites: [
@@ -52,4 +52,12 @@ java_test_host {
             "frameworks/proto_logging/stats",
         ],
     },
+}
+
+// Filegroup for stats-log-api-gen test proto.
+filegroup {
+    name: "vts_istats_test_protos",
+    srcs: [
+        "test_vendor_atom.proto",
+    ],
 }

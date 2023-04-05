@@ -78,10 +78,10 @@ public class VendorAtomTests extends DeviceTestCase implements IBuildReceiver {
     public void testReportVendorAtomInt() throws Exception {
         assertThat(isIStatsPresentOnDevice()).isTrue();
         ConfigUtils.uploadConfigForPushedAtom(getDevice(), ISTATS_TEST_PKG,
-            TestVendorAtom.Atom.TEST_VENDOR_ATOM_REPORTED_FIELD_NUMBER);
+            TestVendorAtom.Atom.TEST_VENDOR_ATOM_INT_REPORTED_FIELD_NUMBER);
 
         List<EventMetricData> data = runVendorAtomDeviceTests("testReportVendorAtomInt");
-        final TestVendorAtom.TestVendorAtomReported vendorAtom = getVendorAtom(data);
+        final TestVendorAtom.TestVendorAtomIntReported vendorAtom = getVendorAtomInt(data);
         assertThat(vendorAtom.getReverseDomainName()).isEqualTo("com.test.domain");
         assertThat(vendorAtom.getIntValue()).isEqualTo(7);
     }
@@ -142,6 +142,22 @@ public class VendorAtomTests extends DeviceTestCase implements IBuildReceiver {
         assertThat(atom.hasTestVendorAtomReported()).isTrue();
 
         return atom.getTestVendorAtomReported();
+    }
+
+    private TestVendorAtom.TestVendorAtomIntReported getVendorAtomInt(
+        @Nonnull List<EventMetricData> data) throws Exception {
+        assertThat(data).hasSize(1);
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        CodedOutputStream codedos = CodedOutputStream.newInstance(outputStream);
+        data.get(0).getAtom().writeTo(codedos);
+        codedos.flush();
+
+        ByteArrayInputStream inputStream = new ByteArrayInputStream(outputStream.toByteArray());
+        CodedInputStream codedis = CodedInputStream.newInstance(inputStream);
+        final TestVendorAtom.Atom atom = TestVendorAtom.Atom.parseFrom(codedis);
+        assertThat(atom.hasTestVendorAtomIntReported()).isTrue();
+
+        return atom.getTestVendorAtomIntReported();
     }
 
     private List<EventMetricData> runVendorAtomDeviceTests(String testMethodName) throws Exception {

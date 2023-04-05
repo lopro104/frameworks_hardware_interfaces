@@ -26,6 +26,7 @@ import android.frameworks.stats.VendorAtomValue;
 import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.util.Log;
+import com.android.vts.istats.vendoratom.VendorAtomsLog;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 import org.junit.Assert;
@@ -38,8 +39,6 @@ import org.junit.runners.JUnit4;
 public class VtsVendorAtomJavaTest {
     private static final String TAG = "VtsTest";
     Optional<IStats> statsService;
-
-    private static final int TestVendorAtomId = 109999;
 
     @Before
     public void setUp() {
@@ -75,12 +74,8 @@ public class VtsVendorAtomJavaTest {
      */
     @Test
     public void testReportVendorAtomInt() {
-        VendorAtom atom = new VendorAtom();
-        atom.atomId = TestVendorAtomId;
-        atom.reverseDomainName = "com.test.domain";
-        atom.values = new VendorAtomValue[1];
-        atom.values[0] = VendorAtomValue.intValue(7);
-
+        VendorAtom atom = VendorAtomsLog.createVendorAtom(
+            VendorAtomsLog.TEST_VENDOR_ATOM_INT_REPORTED, "com.test.domain", 7);
         try {
             statsService.get().reportVendorAtom(atom);
         } catch (NoSuchElementException e) {
@@ -97,11 +92,7 @@ public class VtsVendorAtomJavaTest {
      */
     @Test
     public void testReportVendorAtomWrongId() {
-        VendorAtom atom = new VendorAtom();
-        atom.atomId = 1000;
-        atom.reverseDomainName = "com.test.domain";
-        atom.values = new VendorAtomValue[1];
-        atom.values[0] = VendorAtomValue.intValue(7);
+        VendorAtom atom = VendorAtomsLog.createVendorAtom(1000, "com.test.domain", 7);
         try {
             statsService.get().reportVendorAtom(atom);
         } catch (NoSuchElementException e) {
@@ -118,22 +109,10 @@ public class VtsVendorAtomJavaTest {
      */
     @Test
     public void testReportVendorAtomRepeated() {
-        VendorAtom atom = new VendorAtom();
-        atom.atomId = TestVendorAtomId;
-        atom.reverseDomainName = "com.test.domain";
-        atom.values = new VendorAtomValue[10];
-        atom.values[0] = VendorAtomValue.intValue(7);
-        atom.values[1] = VendorAtomValue.longValue(70000L);
-        atom.values[2] = VendorAtomValue.floatValue(8.5f);
-        atom.values[3] = VendorAtomValue.stringValue("testString");
-        atom.values[4] = VendorAtomValue.boolValue(true);
-        atom.values[5] = VendorAtomValue.repeatedIntValue(new int[] {11, 12, 13});
-        atom.values[6] = VendorAtomValue.repeatedLongValue(new long[] {11000L, 12000L, 13000L});
-        atom.values[7] = VendorAtomValue.repeatedFloatValue(new float[] {0.1f, 0.2f, 0.3f});
-        atom.values[8] = VendorAtomValue.repeatedStringValue(new String[] {"abc", "def", "xyz"});
-        atom.values[9] =
-            VendorAtomValue.repeatedBoolValue(new boolean[] {true, false, false, true});
-
+        VendorAtom atom = VendorAtomsLog.createVendorAtom(VendorAtomsLog.TEST_VENDOR_ATOM_REPORTED,
+            "com.test.domain", 7, 70000L, 8.5f, "testString", true, new int[] {11, 12, 13},
+            new long[] {11000L, 12000L, 13000L}, new float[] {0.1f, 0.2f, 0.3f},
+            new String[] {"abc", "def", "xyz"}, new boolean[] {true, false, false, true});
         try {
             statsService.get().reportVendorAtom(atom);
         } catch (NoSuchElementException e) {

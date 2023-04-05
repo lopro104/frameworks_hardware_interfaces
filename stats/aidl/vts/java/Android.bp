@@ -24,6 +24,7 @@ java_test_host {
         "src/**/*.java",
         "test_vendor_atom.proto",
         ":libstats_atom_options_protos",
+        ":vendor-atom-test-java-gen",
     ],
     test_suites: [
         "vts",
@@ -52,4 +53,18 @@ java_test_host {
             "frameworks/proto_logging/stats",
         ],
     },
+}
+
+genrule {
+    name: "vendor-atom-test-java-gen",
+    tools: ["stats-log-api-gen"],
+    cmd: "$(location stats-log-api-gen) --java $(out) --javaPackage com.android.test.stats --javaClass VendorAtomsLog --vendor-proto frameworks/hardware/interfaces/stats/aidl/vts/java/test_vendor_atom.proto",
+    out: [
+        "com/android/test/stats/VendorAtomsLog.java",
+    ],
+    srcs: [
+        "test_vendor_atom.proto",
+        ":libprotobuf-internal-descriptor-proto",
+        ":libstats_atom_options_protos",
+    ],
 }

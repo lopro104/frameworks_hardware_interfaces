@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "840b8021_0b9f558e",
+        "filename": "stats/aidl/vts/java/src/com/android/vts/istats/VendorAtomTests.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1431413
+      },
+      "writtenOn": "2023-04-10T20:51:02Z",
+      "side": 1,
+      "message": "Are we trying to convert atoms.proto atom to pixelatoms.proto atom here? Can we add some comments here?",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 65
+      },
+      "revId": "c8ad8657ab568ccf98ae1144ffd131c8d4e18bcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

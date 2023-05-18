@@ -2,6 +2,9 @@
   "presubmit": [
     {
       "name": "hal_implementation_test"
+    },
+    {
+    	"name":"testy_test"
     }
   ]
 }

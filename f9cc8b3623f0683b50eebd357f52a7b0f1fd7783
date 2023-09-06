@@ -16,6 +16,24 @@
       "message": "use less time or cycles to stress, and keep the test, if it\u0027s too long?",
       "revId": "f9cc8b3623f0683b50eebd357f52a7b0f1fd7783",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b866538e_173ad56f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-09-06T18:00:47Z",
+      "side": 1,
+      "message": "Looked into it a bit more and we can enable/disable the first sensor we find instead of all of them for each possible FD in the rlimit. That went from 4 mins to 50s on Cuttlefish.\n\nMaybe that\u0027s enough to get the tests to pass and keep this case. I think it\u0027s worth trying. aosp/2743876",
+      "parentUuid": "0e9587a3_28091f67",
+      "revId": "f9cc8b3623f0683b50eebd357f52a7b0f1fd7783",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f76ddfe_d71e8ee0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-09-11T21:58:33Z",
+      "side": 1,
+      "message": "retrying. Failed due to a reboot test which is unrelated to this VTS testcase.",
+      "revId": "ae31cbf13660e836ea2559597e83372c833801f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

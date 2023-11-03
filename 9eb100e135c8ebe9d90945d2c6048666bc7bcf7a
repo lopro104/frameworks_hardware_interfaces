@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a41c9e0_cce7ab95",
+        "filename": "automotive/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1010674
+      },
+      "writtenOn": "2023-11-03T20:08:44Z",
+      "side": 1,
+      "message": "I think right component would be 526680. Eric (reviewer in the bug) can confirm.",
+      "revId": "9eb100e135c8ebe9d90945d2c6048666bc7bcf7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39943f4b_1812011e",
         "filename": "sensorservice/OWNERS",
         "patchSetId": 3

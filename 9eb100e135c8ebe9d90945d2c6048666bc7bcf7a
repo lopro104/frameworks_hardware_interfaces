@@ -16,6 +16,29 @@
       "message": "* Updated the component ID with the correct one for location.\n* Fixed all \"no new line at end of the file\" warning for all the other files.\n* Reformatted the commit message. Line width should be 72.\n* +2 is for location only.",
       "revId": "9eb100e135c8ebe9d90945d2c6048666bc7bcf7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39943f4b_1812011e",
+        "filename": "sensorservice/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-11-03T16:19:57Z",
+      "side": 1,
+      "message": "this should probably be sensor team component, but since Treble team originally owned it, it\u0027s also okay for now",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "9eb100e135c8ebe9d90945d2c6048666bc7bcf7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

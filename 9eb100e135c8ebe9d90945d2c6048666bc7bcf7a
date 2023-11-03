@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de03f26_ed56065f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1059933
+      },
+      "writtenOn": "2023-11-03T15:40:36Z",
+      "side": 1,
+      "message": "* Updated the component ID with the correct one for location.\n* Fixed all \"no new line at end of the file\" warning for all the other files.\n* Reformatted the commit message. Line width should be 72.\n* +2 is for location only.",
+      "revId": "9eb100e135c8ebe9d90945d2c6048666bc7bcf7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

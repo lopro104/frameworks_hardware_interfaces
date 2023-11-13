@@ -5,3 +5,12 @@ package {
 hidl_package_root {
     name: "android.frameworks",
 }
+
+test_spec {
+    name: "frameworks-interfaces-test-spec-6455244783222784",
+    teamId: 6455244783222784,
+    tests: [
+        "VtsHalCameraServiceV2_0TargetTest",
+        "VtsAidlCameraServiceTargetTest"
+    ],
+}

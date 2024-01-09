@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab14f1b4_8739312c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-01-09T23:45:54Z",
+      "side": 1,
+      "message": "what\u0027s bad about std::not1? Can you please explain it in the commit message?",
+      "revId": "fa17036cd5f7b916ab1563290cbe6abdd64d8d13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

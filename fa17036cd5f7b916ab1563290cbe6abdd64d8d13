@@ -16,6 +16,24 @@
       "message": "what\u0027s bad about std::not1? Can you please explain it in the commit message?",
       "revId": "fa17036cd5f7b916ab1563290cbe6abdd64d8d13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d420244a_b7b41aee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2024-01-10T00:02:55Z",
+      "side": 1,
+      "message": "It\u0027s removed in C++20. Added to commit message.",
+      "parentUuid": "ab14f1b4_8739312c",
+      "revId": "fa17036cd5f7b916ab1563290cbe6abdd64d8d13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

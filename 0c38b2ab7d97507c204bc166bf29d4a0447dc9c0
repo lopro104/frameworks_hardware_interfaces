@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f900f7c2_cacebbd6",
+        "filename": "automotive/display/aidl/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-01-30T22:22:22Z",
+      "side": 1,
+      "message": "ANativeWindow/Surface is `@RustOnlyStableParcelable` (aosp/2906958). \n\nI couldn\u0027t find any examples of using it though. I imagine we could add `libnativewindow_rs` to `additional_shared_libraries` and it would build OK.\n\nIf the rust backend isn\u0027t used right now, either way is fine by me, but if we kept it enabled here (or in _some_ aidl_interface) with `libnativewindow_rs` we would have more coverage.",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "0c38b2ab7d97507c204bc166bf29d4a0447dc9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

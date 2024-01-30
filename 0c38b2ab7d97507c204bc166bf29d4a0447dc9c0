@@ -22,6 +22,30 @@
       },
       "revId": "0c38b2ab7d97507c204bc166bf29d4a0447dc9c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b00cb046_80cd9d6a",
+        "filename": "automotive/display/aidl/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-01-30T22:51:35Z",
+      "side": 1,
+      "message": "My goal is to get the default changed. Since Rust isn\u0027t needed here now, I didn\u0027t want to do the extra work.",
+      "parentUuid": "f900f7c2_cacebbd6",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "0c38b2ab7d97507c204bc166bf29d4a0447dc9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

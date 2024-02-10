@@ -23,14 +23,14 @@ aidl_interface {
     srcs: ["android/frameworks/stats/*.aidl"],
     stability: "vintf",
     backend: {
-        cpp: {
-            enabled: true,
-        },
         java: {
             enabled: true,
             platform_apis: true,
         },
         ndk: {
+            enabled: true,
+        },
+        ndk_vendor: {
             enabled: true,
         },
     },

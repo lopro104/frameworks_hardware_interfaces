@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48b06a7_5f7ecdd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-02-12T21:57:37Z",
+      "side": 1,
+      "message": "`trendy_team_cloud_android` and `trendy_team_context_hub` don\u0027t seem like the right teams here.",
+      "revId": "cc31791e6c3f199faf14f1fa17c69197cf168a65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca47589e_22a97bdf",
+        "filename": "sensorservice/aidl/vts/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-02-12T21:57:37Z",
+      "side": 1,
+      "message": "I think `trendy_team_android_sensors` is better for all of these based on the options in https://cs.android.com/android/platform/superproject/main/+/main:build/make/teams/Android.bp",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "cc31791e6c3f199faf14f1fa17c69197cf168a65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

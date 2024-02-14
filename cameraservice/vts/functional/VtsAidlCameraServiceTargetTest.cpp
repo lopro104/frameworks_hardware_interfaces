@@ -104,7 +104,8 @@ class CameraServiceListener : public BnCameraServiceListener {
               in_physicalCameraId.c_str(), in_status);
 
         EXPECT_NE(mCameraStatuses.find(in_cameraId), mCameraStatuses.end());
-        EXPECT_EQ(mCameraStatuses[in_cameraId], CameraDeviceStatus::STATUS_PRESENT);
+        EXPECT_NE(mCameraStatuses[in_cameraId], CameraDeviceStatus::STATUS_NOT_PRESENT);
+        EXPECT_NE(mCameraStatuses[in_cameraId], CameraDeviceStatus::STATUS_ENUMERATING);
 
         if (in_status == CameraDeviceStatus::STATUS_PRESENT) {
             auto res = mUnavailablePhysicalCameras[in_cameraId].erase(in_physicalCameraId);

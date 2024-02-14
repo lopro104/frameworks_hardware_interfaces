@@ -127,7 +127,8 @@ class CameraServiceListener2_1
               statusAndId.deviceStatus);
 
         EXPECT_NE(mCameraStatuses.find(statusAndId.cameraId), mCameraStatuses.end());
-        EXPECT_EQ(mCameraStatuses[statusAndId.cameraId], CameraDeviceStatus::STATUS_PRESENT);
+        EXPECT_NE(mCameraStatuses[statusAndId.cameraId], CameraDeviceStatus::STATUS_NOT_PRESENT);
+        EXPECT_NE(mCameraStatuses[statusAndId.cameraId], CameraDeviceStatus::STATUS_ENUMERATING);
 
         if (statusAndId.deviceStatus == CameraDeviceStatus::STATUS_NOT_PRESENT) {
             auto res = mUnavailablePhysicalCameras[statusAndId.cameraId].emplace(

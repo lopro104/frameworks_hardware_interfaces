@@ -22,6 +22,30 @@
       },
       "revId": "afad15afac777dbf3f70c323fb65ef5d54eacab8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc6cd83_d0b44c36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1482458
+      },
+      "writtenOn": "2024-02-16T08:14:01Z",
+      "side": 1,
+      "message": "I updated the patch set 2 with the polished commit message to capture a context clearly. Thanks!",
+      "parentUuid": "2fd47010_ed7944f7",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "afad15afac777dbf3f70c323fb65ef5d54eacab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

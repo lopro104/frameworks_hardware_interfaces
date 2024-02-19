@@ -33,6 +33,41 @@
       "message": "Adrian elrod",
       "revId": "f6760060602a6c5203d0e689e29791a4ea39f423",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6644454f_098e5769",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3294456
+      },
+      "writtenOn": "2024-02-19T18:25:18Z",
+      "side": 1,
+      "message": "\u003e Comment removed by: Bill Rassieur; Reason: spam violates AOSP policy",
+      "parentUuid": "ab3d12ac_aa5d074f",
+      "revId": "f6760060602a6c5203d0e689e29791a4ea39f423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00fd01f_75218a5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3294456
+      },
+      "writtenOn": "2024-02-19T18:25:18Z",
+      "side": 1,
+      "message": "tell me everything please\n*.*\n\n\n\n\n\n\n\n\n                 ###",
+      "revId": "f6760060602a6c5203d0e689e29791a4ea39f423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [

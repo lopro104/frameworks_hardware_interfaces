@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd4ce3a_e797e506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1634819
+      },
+      "writtenOn": "2024-07-23T22:45:40Z",
+      "side": 1,
+      "message": "Hello, i\u0027m adding you as you are listed as owners of this. Can you please review this change and let me know whether i can do anything else?\nIt would be pretty useful to have these utility functions supported in this shim. ASensorManager_getDefaultSensorEx could now be implemented aswell using getSensorList and ASensor_isWakeUpSensor, let me know if you want me to add this as well.\n\nThanks for your time already :)",
+      "revId": "f3646bbeffad0d325680acd29ee287aaee662a77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

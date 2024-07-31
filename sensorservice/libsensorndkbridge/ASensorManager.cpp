@@ -145,8 +145,18 @@ ASensorRef ASensorManager::getDefaultSensor(int type) {
 }
 
 ASensorRef ASensorManager::getDefaultSensorEx(
-        int /* type */, bool /* wakeup */) {
+        int type, bool wakeup) {
     // XXX ISensorManager's getDefaultSensorEx() lacks a "wakeup" parameter.
+    // Thus, search within the list of all sensors.
+    (void)getSensorList(NULL /* list */);
+
+    for (size_t i = 0; i < mSensors.size(); ++i) {
+        ASensorRef sensor = reinterpret_cast<ASensorRef>(&mSensors[i]);
+        if (ASensor_getType(sensor) == type && ASensor_isWakeUpSensor(sensor) == wakeup) {
+            return sensor;
+        }
+    }
+
     return NULL;
 }
 
@@ -238,14 +248,12 @@ ASensor const* ASensorManager_getDefaultSensor(
     return manager->getDefaultSensor(type);
 }
 
-#if 0
 ASensor const* ASensorManager_getDefaultSensorEx(
         ASensorManager* manager, int type, bool wakeUp) {
     RETURN_IF_MANAGER_IS_NULL(NULL);
 
     return manager->getDefaultSensorEx(type, wakeUp);
 }
-#endif
 
 ASensorEventQueue* ASensorManager_createEventQueue(
         ASensorManager* manager,

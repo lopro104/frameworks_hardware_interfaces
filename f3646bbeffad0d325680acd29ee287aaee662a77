@@ -75,6 +75,30 @@
       ],
       "revId": "f3646bbeffad0d325680acd29ee287aaee662a77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef63878_24c33efa",
+        "filename": "sensorservice/libsensorndkbridge/ASensorManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1634819
+      },
+      "writtenOn": "2024-07-31T20:49:43Z",
+      "side": 1,
+      "message": "Done, thanks for the suggestion! :)",
+      "parentUuid": "c8ef28e2_b079c543",
+      "range": {
+        "startLine": 410,
+        "startChar": 9,
+        "endLine": 412,
+        "endChar": 60
+      },
+      "revId": "f3646bbeffad0d325680acd29ee287aaee662a77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

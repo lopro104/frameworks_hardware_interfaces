@@ -16,6 +16,65 @@
       "message": "Hello, i\u0027m adding you as you are listed as owners of this. Can you please review this change and let me know whether i can do anything else?\nIt would be pretty useful to have these utility functions supported in this shim. ASensorManager_getDefaultSensorEx could now be implemented aswell using getSensorList and ASensor_isWakeUpSensor, let me know if you want me to add this as well.\n\nThanks for your time already :)",
       "revId": "f3646bbeffad0d325680acd29ee287aaee662a77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8385867c_538ecd34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1094493
+      },
+      "writtenOn": "2024-07-31T20:08:01Z",
+      "side": 1,
+      "message": "Thanks for the contribution! I\u0027d be happy to review changes to implement out the other missing functions, as well.",
+      "parentUuid": "0dd4ce3a_e797e506",
+      "revId": "f3646bbeffad0d325680acd29ee287aaee662a77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ef28e2_b079c543",
+        "filename": "sensorservice/libsensorndkbridge/ASensorManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1094493
+      },
+      "writtenOn": "2024-07-31T20:08:01Z",
+      "side": 1,
+      "message": "Please use `SENSOR_FLAG_BITS_MASK_REPORTING_MODE` here instead",
+      "range": {
+        "startLine": 410,
+        "startChar": 9,
+        "endLine": 412,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e7542d7b_6ca19323",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sensorservice/libsensorndkbridge/ASensorManager.cpp",
+              "range": {
+                "startLine": 410,
+                "startChar": 0,
+                "endLine": 413,
+                "endChar": 0
+              },
+              "replacement": "        SensorInfo::SENSOR_FLAG_BITS_MASK_REPORTING_MODE;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f3646bbeffad0d325680acd29ee287aaee662a77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

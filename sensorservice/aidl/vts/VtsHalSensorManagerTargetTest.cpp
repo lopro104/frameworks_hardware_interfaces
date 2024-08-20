@@ -28,6 +28,7 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 #include <sys/mman.h>
+#include <log/log.h>
 
 #include <chrono>
 #include <thread>
@@ -43,6 +44,10 @@ using ::android::sp;
 using ndk::ScopedAStatus;
 using ndk::ScopedFileDescriptor;
 using ::testing::Contains;
+
+using aidl::android::frameworks::sensorservice::IEventQueue;
+using aidl::android::frameworks::sensorservice::BnEventQueueCallback;
+
 
 static inline ::testing::AssertionResult isOk(const ScopedAStatus& status) {
     return status.isOk() ? ::testing::AssertionSuccess()
@@ -73,6 +78,18 @@ static ::testing::AssertionResult isIncreasing(I begin, I end, F getField) {
 
 class SensorManagerTest : public ::testing::TestWithParam<std::string> {
    public:
+
+    struct Callback : public aidl::android::frameworks::sensorservice::BnEventQueueCallback
+    {
+        SensorManagerTest* me;
+        Callback(SensorManagerTest* pme) : me(pme) {};
+        ndk::ScopedAStatus onEvent(const ::aidl::android::hardware::sensors::Event & event) override;
+    };
+
+    std::shared_ptr<ISensorManager> mManager;
+    std::shared_ptr<IEventQueue> mEventQueue;
+    std::shared_ptr<SensorManagerTest::Callback> mCallBackQueue;
+
     virtual void SetUp() override {
         manager_ = ISensorManager::fromBinder(
             ndk::SpAIBinder(AServiceManager_waitForService(GetParam().c_str())));
@@ -89,6 +106,21 @@ class SensorManagerTest : public ::testing::TestWithParam<std::string> {
                             out_info->end());
         }
         return ret;
+    }
+
+    ndk::ScopedAStatus Callback::onEvent(const ::aidl::android::hardware::sensors::Event &event)
+    {
+        ALOGD("%s\n", __FUNCTION__);
+        ALOGD("sensorType = %d\n", event.sensorType);
+
+        switch(event.sensorType)
+        {
+            case SensorType::PRESSURE:
+                ALOGD("SensorClient::Callback::onEvent(), Pressure, pressure = %f \n",
+                        event.payload.get<::aidl::android::hardware::sensors::Event::EventPayload::scalar>());
+                break;
+        }
+        return ndk::ScopedAStatus::ok();
     }
 
     std::shared_ptr<ISensorManager> manager_;
@@ -110,6 +142,14 @@ TEST_P(SensorManagerTest, List) {
     auto res = GetSensorList(&sensorList);
     ASSERT_OK(res) << res.getDescription();
 }
+
+TEST_P(SensorManagerTest, Pressure) {
+    std::vector<SensorInfo> sensorList;
+    auto res = GetSensorList(
+        &sensorList, [](const auto& info) { return info.type == SensorType::PRESSURE; });
+    ASSERT_OK(res) << res.getDescription();
+}
+
 
 TEST_P(SensorManagerTest, Ashmem) {
     std::vector<SensorInfo> sensorList;

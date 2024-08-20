@@ -111,6 +111,14 @@ TEST_P(SensorManagerTest, List) {
     ASSERT_OK(res) << res.getDescription();
 }
 
+TEST_P(SensorManagerTest, Pressure) {
+    std::vector<SensorInfo> sensorList;
+    auto res = GetSensorList(
+        &sensorList, [](const auto& info) { return info.type == SensorType::PRESSURE; });
+    ASSERT_OK(res) << res.getDescription();
+}
+
+
 TEST_P(SensorManagerTest, Ashmem) {
     std::vector<SensorInfo> sensorList;
     auto res = GetSensorList(&sensorList, [](const auto& info) {

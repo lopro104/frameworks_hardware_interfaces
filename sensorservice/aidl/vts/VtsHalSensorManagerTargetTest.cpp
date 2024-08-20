@@ -18,6 +18,8 @@
 #include <aidl/Gtest.h>
 #include <aidl/Vintf.h>
 #include <aidl/android/frameworks/sensorservice/ISensorManager.h>
+#include <aidl/android/frameworks/sensorservice/BnEventQueueCallback.h>
+#include <aidl/android/frameworks/sensorservice/IEventQueue.h>
 #include <aidl/sensors/convert.h>
 #include <android-base/logging.h>
 #include <android-base/result.h>
@@ -28,6 +30,7 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 #include <sys/mman.h>
+#include <log/log.h>
 
 #include <chrono>
 #include <thread>
@@ -43,6 +46,10 @@ using ::android::sp;
 using ndk::ScopedAStatus;
 using ndk::ScopedFileDescriptor;
 using ::testing::Contains;
+
+using aidl::android::frameworks::sensorservice::IEventQueue;
+using aidl::android::frameworks::sensorservice::BnEventQueueCallback;
+
 
 static inline ::testing::AssertionResult isOk(const ScopedAStatus& status) {
     return status.isOk() ? ::testing::AssertionSuccess()
@@ -73,10 +80,77 @@ static ::testing::AssertionResult isIncreasing(I begin, I end, F getField) {
 
 class SensorManagerTest : public ::testing::TestWithParam<std::string> {
    public:
+
+    struct Callback : public aidl::android::frameworks::sensorservice::BnEventQueueCallback
+    {
+        SensorManagerTest* me;
+        Callback(SensorManagerTest* pme) : me(pme) {};
+        ndk::ScopedAStatus onEvent(const ::aidl::android::hardware::sensors::Event & event) {
+            ALOGD("%s\n", __FUNCTION__);
+            ALOGD("sensorType = %d\n", event.sensorType);
+            switch(event.sensorType)
+            {
+                case SensorType::PRESSURE:
+                    ALOGD("SensorClient::Callback::onEvent(), Pressure, pressure = %f \n",
+                            event.payload.get<::aidl::android::hardware::sensors::Event::EventPayload::scalar>());
+                    break;
+                case aidl::android::hardware::sensors::SensorType::META_DATA:
+                case aidl::android::hardware::sensors::SensorType::ACCELEROMETER:
+                case aidl::android::hardware::sensors::SensorType::MAGNETIC_FIELD:
+                case aidl::android::hardware::sensors::SensorType::ORIENTATION:
+                case aidl::android::hardware::sensors::SensorType::GYROSCOPE:
+                case aidl::android::hardware::sensors::SensorType::LIGHT:
+                case aidl::android::hardware::sensors::SensorType::PROXIMITY:
+                case aidl::android::hardware::sensors::SensorType::GRAVITY:
+                case aidl::android::hardware::sensors::SensorType::LINEAR_ACCELERATION:
+                case aidl::android::hardware::sensors::SensorType::ROTATION_VECTOR:
+                case aidl::android::hardware::sensors::SensorType::RELATIVE_HUMIDITY:
+                case aidl::android::hardware::sensors::SensorType::AMBIENT_TEMPERATURE:
+                case aidl::android::hardware::sensors::SensorType::MAGNETIC_FIELD_UNCALIBRATED:
+                case aidl::android::hardware::sensors::SensorType::GAME_ROTATION_VECTOR:
+                case aidl::android::hardware::sensors::SensorType::GYROSCOPE_UNCALIBRATED:
+                case aidl::android::hardware::sensors::SensorType::SIGNIFICANT_MOTION:
+                case aidl::android::hardware::sensors::SensorType::STEP_DETECTOR:
+                case aidl::android::hardware::sensors::SensorType::STEP_COUNTER:
+                case aidl::android::hardware::sensors::SensorType::GEOMAGNETIC_ROTATION_VECTOR:
+                case aidl::android::hardware::sensors::SensorType::HEART_RATE:
+                case aidl::android::hardware::sensors::SensorType::TILT_DETECTOR:
+                case aidl::android::hardware::sensors::SensorType::WAKE_GESTURE:
+                case aidl::android::hardware::sensors::SensorType::GLANCE_GESTURE:
+                case aidl::android::hardware::sensors::SensorType::PICK_UP_GESTURE:
+                case aidl::android::hardware::sensors::SensorType::WRIST_TILT_GESTURE:
+                case aidl::android::hardware::sensors::SensorType::DEVICE_ORIENTATION:
+                case aidl::android::hardware::sensors::SensorType::POSE_6DOF:
+                case aidl::android::hardware::sensors::SensorType::STATIONARY_DETECT:
+                case aidl::android::hardware::sensors::SensorType::MOTION_DETECT:
+                case aidl::android::hardware::sensors::SensorType::HEART_BEAT:
+                case aidl::android::hardware::sensors::SensorType::DYNAMIC_SENSOR_META:
+                case aidl::android::hardware::sensors::SensorType::ADDITIONAL_INFO:
+                case aidl::android::hardware::sensors::SensorType::LOW_LATENCY_OFFBODY_DETECT:
+                case aidl::android::hardware::sensors::SensorType::ACCELEROMETER_UNCALIBRATED:
+                case aidl::android::hardware::sensors::SensorType::HINGE_ANGLE:
+                case aidl::android::hardware::sensors::SensorType::HEAD_TRACKER:
+                case aidl::android::hardware::sensors::SensorType::ACCELEROMETER_LIMITED_AXES:
+                case aidl::android::hardware::sensors::SensorType::GYROSCOPE_LIMITED_AXES:
+                case aidl::android::hardware::sensors::SensorType::
+                    ACCELEROMETER_LIMITED_AXES_UNCALIBRATED:
+                case aidl::android::hardware::sensors::SensorType::
+                    GYROSCOPE_LIMITED_AXES_UNCALIBRATED:
+                case aidl::android::hardware::sensors::SensorType::HEADING:
+                case aidl::android::hardware::sensors::SensorType::DEVICE_PRIVATE_BASE:
+                    break;
+            }
+            return ndk::ScopedAStatus::ok();
+        }
+    };
+
     virtual void SetUp() override {
         manager_ = ISensorManager::fromBinder(
             ndk::SpAIBinder(AServiceManager_waitForService(GetParam().c_str())));
         ASSERT_NE(manager_, nullptr);
+        mCallBackQueue = ndk::SharedRefBase::make<SensorManagerTest::Callback>(this);
+        auto res = manager_->createEventQueue(mCallBackQueue, &mEventQueue);
+        ASSERT_OK(res);
     }
 
     // Call getSensorList. Filter result based on |pred| if it is provided.
@@ -91,6 +165,30 @@ class SensorManagerTest : public ::testing::TestWithParam<std::string> {
         return ret;
     }
 
+
+
+    void enablePressureSensor() {
+        ALOGD("%s()\n", __FUNCTION__);
+        auto res = manager_->getDefaultSensor(SensorType::PRESSURE, &pressureSensor);
+        ASSERT_OK(res);
+
+        res = mEventQueue->enableSensor(reinterpret_cast<SensorInfo*>(&pressureSensor)->sensorHandle, 250000, 0);
+        ASSERT_OK(res);
+    }
+
+    void disablePressureSensor()
+    {
+        ALOGD("%s\n",__FUNCTION__);
+        auto res = manager_->getDefaultSensor(SensorType::PRESSURE, &pressureSensor);
+        ASSERT_OK(res);
+
+        res = mEventQueue->disableSensor(reinterpret_cast<SensorInfo*>(&pressureSensor)->sensorHandle);
+        ASSERT_OK(res);
+    }
+
+    SensorInfo pressureSensor;
+    std::shared_ptr<IEventQueue> mEventQueue;
+    std::shared_ptr<SensorManagerTest::Callback> mCallBackQueue;
     std::shared_ptr<ISensorManager> manager_;
 };
 
@@ -110,6 +208,13 @@ TEST_P(SensorManagerTest, List) {
     auto res = GetSensorList(&sensorList);
     ASSERT_OK(res) << res.getDescription();
 }
+
+TEST_P(SensorManagerTest, Pressure) {
+    enablePressureSensor();
+    std::this_thread::sleep_for(std::chrono::seconds(5));
+    disablePressureSensor();
+}
+
 
 TEST_P(SensorManagerTest, Ashmem) {
     std::vector<SensorInfo> sensorList;

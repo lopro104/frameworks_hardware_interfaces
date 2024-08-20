@@ -35,6 +35,7 @@ cc_test {
     static_libs: [
         "android.hardware.sensors-V1-convert",
         "libgmock",
+        "libhidlbase",
     ],
     cflags: [
         "-O0",

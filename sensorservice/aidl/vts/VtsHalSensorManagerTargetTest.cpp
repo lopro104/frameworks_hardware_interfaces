@@ -18,6 +18,8 @@
 #include <aidl/Gtest.h>
 #include <aidl/Vintf.h>
 #include <aidl/android/frameworks/sensorservice/ISensorManager.h>
+#include <aidl/android/frameworks/sensorservice/BnEventQueueCallback.h>
+#include <aidl/android/frameworks/sensorservice/IEventQueue.h>
 #include <aidl/sensors/convert.h>
 #include <android-base/logging.h>
 #include <android-base/result.h>
@@ -28,9 +30,15 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 #include <sys/mman.h>
+#include <log/log.h>
 
 #include <chrono>
 #include <thread>
+
+#include <android/binder_auto_utils.h>
+#include <android/binder_ibinder_platform.h>
+#include <android/binder_process.h>
+#include <android/looper.h>
 
 using aidl::android::frameworks::sensorservice::IDirectReportChannel;
 using aidl::android::frameworks::sensorservice::ISensorManager;
@@ -43,6 +51,10 @@ using ::android::sp;
 using ndk::ScopedAStatus;
 using ndk::ScopedFileDescriptor;
 using ::testing::Contains;
+
+using aidl::android::frameworks::sensorservice::IEventQueue;
+using aidl::android::frameworks::sensorservice::BnEventQueueCallback;
+
 
 static inline ::testing::AssertionResult isOk(const ScopedAStatus& status) {
     return status.isOk() ? ::testing::AssertionSuccess()
@@ -73,10 +85,36 @@ static ::testing::AssertionResult isIncreasing(I begin, I end, F getField) {
 
 class SensorManagerTest : public ::testing::TestWithParam<std::string> {
    public:
+
+    struct Callback : public aidl::android::frameworks::sensorservice::BnEventQueueCallback
+    {
+        SensorManagerTest* me;
+        Callback(SensorManagerTest* pme) : me(pme) {};
+        ndk::ScopedAStatus onEvent(const ::aidl::android::hardware::sensors::Event & event) {
+            ALOGD("%s\n", __FUNCTION__);
+            ALOGD("sensorType = %d\n", event.sensorType);
+            switch(event.sensorType)
+            {
+                case SensorType::PRESSURE:
+                    ALOGD("SensorClient::Callback::onEvent(), Pressure, pressure = %f \n",
+                            event.payload.get<::aidl::android::hardware::sensors::Event::EventPayload::scalar>());
+                    break;
+                default:
+                    break;
+            }
+            return ndk::ScopedAStatus::ok();
+        }
+    };
+
     virtual void SetUp() override {
+        ABinderProcess_setThreadPoolMaxThreadCount(1);
+        ABinderProcess_startThreadPool();
         manager_ = ISensorManager::fromBinder(
             ndk::SpAIBinder(AServiceManager_waitForService(GetParam().c_str())));
         ASSERT_NE(manager_, nullptr);
+        mCallBackQueue = ndk::SharedRefBase::make<SensorManagerTest::Callback>(this);
+        auto res = manager_->createEventQueue(mCallBackQueue, &mEventQueue);
+        ASSERT_OK(res);
     }
 
     // Call getSensorList. Filter result based on |pred| if it is provided.
@@ -91,6 +129,28 @@ class SensorManagerTest : public ::testing::TestWithParam<std::string> {
         return ret;
     }
 
+    void enablePressureSensor() {
+        ALOGD("%s()\n", __FUNCTION__);
+        auto res = manager_->getDefaultSensor(SensorType::PRESSURE, &pressureSensor);
+        ASSERT_OK(res);
+
+        res = mEventQueue->enableSensor(reinterpret_cast<SensorInfo*>(&pressureSensor)->sensorHandle, 250000, 0);
+        ASSERT_OK(res);
+    }
+
+    void disablePressureSensor()
+    {
+        ALOGD("%s\n",__FUNCTION__);
+        auto res = manager_->getDefaultSensor(SensorType::PRESSURE, &pressureSensor);
+        ASSERT_OK(res);
+
+        res = mEventQueue->disableSensor(reinterpret_cast<SensorInfo*>(&pressureSensor)->sensorHandle);
+        ASSERT_OK(res);
+    }
+
+    SensorInfo pressureSensor;
+    std::shared_ptr<IEventQueue> mEventQueue;
+    std::shared_ptr<SensorManagerTest::Callback> mCallBackQueue;
     std::shared_ptr<ISensorManager> manager_;
 };
 
@@ -110,6 +170,13 @@ TEST_P(SensorManagerTest, List) {
     auto res = GetSensorList(&sensorList);
     ASSERT_OK(res) << res.getDescription();
 }
+
+TEST_P(SensorManagerTest, Pressure) {
+    enablePressureSensor();
+    std::this_thread::sleep_for(std::chrono::seconds(5));
+    disablePressureSensor();
+}
+
 
 TEST_P(SensorManagerTest, Ashmem) {
     std::vector<SensorInfo> sensorList;

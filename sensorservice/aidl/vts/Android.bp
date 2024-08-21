@@ -35,6 +35,7 @@ cc_test {
     static_libs: [
         "android.hardware.sensors-V1-convert",
         "libgmock",
+        "libhidlbase",
     ],
     cflags: [
         "-O0",
@@ -46,4 +47,11 @@ cc_test {
         "vts",
         "general-test",
     ],
+    target: {
+        android: {
+            shared_libs: [
+                "libvndksupport",
+            ],
+        },
+    },
 }

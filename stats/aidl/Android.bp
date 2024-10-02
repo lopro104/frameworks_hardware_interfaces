@@ -33,6 +33,7 @@ aidl_interface {
             enabled: true,
         },
         rust: {
+            apex_available: ["com.android.virt"],
             enabled: true,
         },
     },
@@ -47,6 +48,7 @@ aidl_interface {
         },
 
     ],
+
     host_supported: true,
     frozen: true,
 }

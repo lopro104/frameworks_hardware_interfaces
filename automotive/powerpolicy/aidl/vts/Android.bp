@@ -15,6 +15,7 @@
 //
 
 package {
+    default_team: "trendy_team_aaos_power_triage",
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
@@ -39,4 +40,11 @@ cc_test {
         "general-tests",
         "vts",
     ],
+}
+
+team {
+    name: "trendy_team_aaos_power_triage",
+
+    // go/trendy/manage/engineers/5074705254285312
+    trendy_team_id: "5074705254285312",
 }

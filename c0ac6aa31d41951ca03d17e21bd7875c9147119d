@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "490a9f8f_b5b9a656",
+        "filename": "automotive/display/1.0/vts/functional/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1384660
+      },
+      "writtenOn": "2024-10-21T13:37:03Z",
+      "side": 1,
+      "message": "Please assign this test module to `trendy_team_perception_virtualization` team. Thanks!",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 41
+      },
+      "revId": "c0ac6aa31d41951ca03d17e21bd7875c9147119d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca0d351_2c2750df",
+        "filename": "automotive/display/aidl/vts/functional/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1384660
+      },
+      "writtenOn": "2024-10-21T13:37:03Z",
+      "side": 1,
+      "message": "Please assign this test module to `trendy_team_perception_virtualization` team. Thanks!",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 41
+      },
+      "revId": "c0ac6aa31d41951ca03d17e21bd7875c9147119d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

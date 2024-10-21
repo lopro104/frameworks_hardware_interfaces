@@ -46,6 +46,30 @@
       },
       "revId": "e76e3c3fdd20ceec34ce29f971dc8e527662ba80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ebdd56_961e73eb",
+        "filename": "sensorservice/1.0/vts/functional/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1897543
+      },
+      "writtenOn": "2024-10-21T23:59:52Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "12c71a0b_dc7114c0",
+      "range": {
+        "startLine": 18,
+        "startChar": 31,
+        "endLine": 18,
+        "endChar": 42
+      },
+      "revId": "e76e3c3fdd20ceec34ce29f971dc8e527662ba80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

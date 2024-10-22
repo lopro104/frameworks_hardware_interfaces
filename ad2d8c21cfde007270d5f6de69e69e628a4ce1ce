@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dd5e13c_9ded6aec",
+        "filename": "automotive/powerpolicy/aidl/vts/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1967145
+      },
+      "writtenOn": "2024-10-22T06:18:54Z",
+      "side": 1,
+      "message": "Thank you for all your comments and suggestions, @smoreland@google.com.  In the cases of one test module containing multiple packages owned by different teams, for the time being, we have to name a primary Trendy team, unless the involved teams are willing to split up the current test modules into different ones.  \n\nWhich team would you suggest to be designated as the primary owner of this current test module?  Please consider: which package is most prone to churn/changes/etc.  Thx!",
+      "parentUuid": "f896c84b_75dea10e",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 45
+      },
+      "revId": "ad2d8c21cfde007270d5f6de69e69e628a4ce1ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c508969_bdaad9d2",
         "filename": "displayservice/1.0/vts/functional/Android.bp",
         "patchSetId": 2

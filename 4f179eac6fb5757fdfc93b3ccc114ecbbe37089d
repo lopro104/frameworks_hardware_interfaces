@@ -16,6 +16,24 @@
       "message": "This should be owned by platform telemetry team",
       "revId": "4f179eac6fb5757fdfc93b3ccc114ecbbe37089d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e4ddae_41af664f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1967145
+      },
+      "writtenOn": "2024-10-22T06:15:56Z",
+      "side": 1,
+      "message": "Hi @smoreland@google.com, there are 4 \"telemetry\" Trendy teams in the system.  Would you please advise which one we should go with here?\nConnectivity \u0026 Telemetry\nAndroid Telemetry Client Infra\nAndroid Telemetry Server Infra\nAndroid Telemetry\n\nThank you for your help!",
+      "parentUuid": "d0b3975f_368cb6b1",
+      "revId": "4f179eac6fb5757fdfc93b3ccc114ecbbe37089d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

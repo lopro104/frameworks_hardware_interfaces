@@ -34,6 +34,24 @@
       "parentUuid": "d0b3975f_368cb6b1",
       "revId": "4f179eac6fb5757fdfc93b3ccc114ecbbe37089d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ada8f2a_7ee59497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-10-23T00:24:56Z",
+      "side": 1,
+      "message": "Android Telemetry",
+      "parentUuid": "52e4ddae_41af664f",
+      "revId": "4f179eac6fb5757fdfc93b3ccc114ecbbe37089d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

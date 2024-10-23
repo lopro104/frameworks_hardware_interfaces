@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7368d1bf_20e197ae",
+        "filename": "automotive/powerpolicy/aidl/vts/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1967145
+      },
+      "writtenOn": "2024-10-23T07:05:33Z",
+      "side": 1,
+      "message": "OK, @slotus@google.com, let\u0027s take Steven\u0027s suggestions then.\nFor this test module, let us use: \nTrendy Team Name: AAOS power triage\nTrendy Team ID: 5074705254285312\n\nThx!",
+      "parentUuid": "7029b940_85fb2f70",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 45
+      },
+      "revId": "ad2d8c21cfde007270d5f6de69e69e628a4ce1ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c508969_bdaad9d2",
@@ -109,6 +133,30 @@
       "writtenOn": "2024-10-21T21:45:49Z",
       "side": 1,
       "message": "should be graphics, e.g. same as surface flinger",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 45
+      },
+      "revId": "ad2d8c21cfde007270d5f6de69e69e628a4ce1ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eeed354_39507a54",
+        "filename": "displayservice/1.0/vts/functional/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1967145
+      },
+      "writtenOn": "2024-10-23T07:05:33Z",
+      "side": 1,
+      "message": "@slotus@google.com, let us use: \nTrendy Team Name: Android Core Graphics Stack\nTrendy Team Id: 5260625399644160",
+      "parentUuid": "3c508969_bdaad9d2",
       "range": {
         "startLine": 18,
         "startChar": 19,
@@ -142,6 +190,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b69d7e3_d28fd2fb",
+        "filename": "location/altitude/aidl/vts/functional/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1967145
+      },
+      "writtenOn": "2024-10-23T07:05:33Z",
+      "side": 1,
+      "message": "@slotus@google.com, let us use: \nTrendy Team Name: Location \u0026 Time\nTrendy Team ID: 4883807600017408",
+      "parentUuid": "9ffd2b21_be431409",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 45
+      },
+      "revId": "ad2d8c21cfde007270d5f6de69e69e628a4ce1ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fe58db5_3f90b408",
@@ -155,6 +227,30 @@
       "writtenOn": "2024-10-21T21:45:49Z",
       "side": 1,
       "message": "should be sensor team",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 45
+      },
+      "revId": "ad2d8c21cfde007270d5f6de69e69e628a4ce1ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006db816_7fd50e1d",
+        "filename": "sensorservice/aidl/vts/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1967145
+      },
+      "writtenOn": "2024-10-23T07:05:33Z",
+      "side": 1,
+      "message": "@slotus@google.com, let us use: \nTrendy Team Name: Android Sensors\nTrendy Team ID: 4776371090259968",
+      "parentUuid": "3fe58db5_3f90b408",
       "range": {
         "startLine": 18,
         "startChar": 19,

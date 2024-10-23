@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7029b940_85fb2f70",
+        "filename": "automotive/powerpolicy/aidl/vts/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-10-23T00:27:32Z",
+      "side": 1,
+      "message": "\u003e these four modules need to be mapped to different trendy team and for each module he made a suggestion.\n\nright",
+      "parentUuid": "dc4e3081_0a8db91d",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 45
+      },
+      "revId": "ad2d8c21cfde007270d5f6de69e69e628a4ce1ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c508969_bdaad9d2",
         "filename": "displayservice/1.0/vts/functional/Android.bp",
         "patchSetId": 2

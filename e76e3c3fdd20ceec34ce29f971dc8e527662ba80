@@ -94,6 +94,30 @@
       },
       "revId": "e76e3c3fdd20ceec34ce29f971dc8e527662ba80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad4f99d_a1bb5fa0",
+        "filename": "sensorservice/1.0/vts/functional/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1967145
+      },
+      "writtenOn": "2024-11-01T16:21:12Z",
+      "side": 1,
+      "message": "Hi @slotus@google.com, let us use, as Brian suggested: \nTrendy Team name: Android Sensors\nTrendy team ID: 4776371090259968\n\nThank you.",
+      "parentUuid": "68648851_9cf5c9f6",
+      "range": {
+        "startLine": 18,
+        "startChar": 31,
+        "endLine": 18,
+        "endChar": 42
+      },
+      "revId": "e76e3c3fdd20ceec34ce29f971dc8e527662ba80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

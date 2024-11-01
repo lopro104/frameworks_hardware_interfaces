@@ -70,6 +70,30 @@
       },
       "revId": "e76e3c3fdd20ceec34ce29f971dc8e527662ba80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68648851_9cf5c9f6",
+        "filename": "sensorservice/1.0/vts/functional/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1094493
+      },
+      "writtenOn": "2024-11-01T14:55:31Z",
+      "side": 1,
+      "message": "I don\u0027t see any change applied.",
+      "parentUuid": "f6ebdd56_961e73eb",
+      "range": {
+        "startLine": 18,
+        "startChar": 31,
+        "endLine": 18,
+        "endChar": 42
+      },
+      "revId": "e76e3c3fdd20ceec34ce29f971dc8e527662ba80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

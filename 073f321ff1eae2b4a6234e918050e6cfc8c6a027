@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e97fcd0_67d31f74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1165189
+      },
+      "writtenOn": "2024-11-06T18:32:26Z",
+      "side": 1,
+      "message": "Trendy teams under AAOS framework including trendy_team_aaos_power_triage are being onboarded. Better to wait for it.\nI mark this CL -2 to hold until the onboarding is completed.",
+      "revId": "073f321ff1eae2b4a6234e918050e6cfc8c6a027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

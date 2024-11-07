@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c42266d9_f1f84146",
+        "filename": "automotive/powerpolicy/aidl/vts/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1967145
+      },
+      "writtenOn": "2024-11-07T19:19:52Z",
+      "side": 1,
+      "message": "On hold.  ericjeong@ is onboarding several trendy teams under AAOS framework including trendy_team_aaos_power_triage. Once he completes the onboarding, he will help update the CL, give +2, etc. For the time being, he has marked the CL -2 to hold it.",
+      "parentUuid": "7368d1bf_20e197ae",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 45
+      },
+      "revId": "ad2d8c21cfde007270d5f6de69e69e628a4ce1ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c508969_bdaad9d2",
         "filename": "displayservice/1.0/vts/functional/Android.bp",
         "patchSetId": 2

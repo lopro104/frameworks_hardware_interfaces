@@ -16,6 +16,24 @@
       "message": "nit: should we use the p/m/statsd copy? I lean towards trying to consolidate everything to that one since it\u0027s home to of our code.",
       "revId": "1d6ef5c865aa8aed924d6815862af280ebdd1d68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f65a456_2f212894",
+        "filename": "stats/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1286922
+      },
+      "writtenOn": "2024-11-15T19:34:40Z",
+      "side": 1,
+      "message": "https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:packages/modules/StatsD/OWNERS?q\u003dpackages%2Fmodules%2Fstatsd%20owners\u0026sq\u003dgit:googleplex-android%2Fplatform%2Fsuperproject%2Fmain@main\u0026type\u003dcs",
+      "parentUuid": "9dee725a_88a76a4c",
+      "revId": "1d6ef5c865aa8aed924d6815862af280ebdd1d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

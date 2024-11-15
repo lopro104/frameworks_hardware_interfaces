@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dee725a_88a76a4c",
+        "filename": "stats/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1286922
+      },
+      "writtenOn": "2024-11-15T19:34:30Z",
+      "side": 1,
+      "message": "nit: should we use the p/m/statsd copy? I lean towards trying to consolidate everything to that one since it\u0027s home to of our code.",
+      "revId": "1d6ef5c865aa8aed924d6815862af280ebdd1d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

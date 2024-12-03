@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c5776e5_e673fe3e",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-12-03T17:14:33Z",
+      "side": 1,
+      "message": "Can this mutex be removed?",
+      "range": {
+        "startLine": 65,
+        "startChar": 57,
+        "endLine": 66,
+        "endChar": 52
+      },
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

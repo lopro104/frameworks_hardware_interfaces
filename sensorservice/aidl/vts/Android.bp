@@ -23,6 +23,8 @@ cc_test {
     defaults: [
         "VtsHalTargetTestDefaults",
         "use_libaidlvintf_gtest_helper_static",
+        "android.hardware.graphics.allocator-ndk_shared",
+        "android.hardware.graphics.common-ndk_shared",
     ],
     tidy_timeout_srcs: ["VtsHalSensorManagerTargetTest.cpp"],
     srcs: ["VtsHalSensorManagerTargetTest.cpp"],
@@ -35,6 +37,7 @@ cc_test {
     static_libs: [
         "android.hardware.sensors-V1-convert",
         "libgmock",
+        "libui",
     ],
     cflags: [
         "-O0",

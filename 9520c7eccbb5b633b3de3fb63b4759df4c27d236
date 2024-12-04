@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3372f5a5_e4e9392a",
+        "filename": "sensorservice/aidl/vts/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1956847
+      },
+      "writtenOn": "2024-12-04T08:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0303c29_bb9ed0f9",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09b1eb0c_02245387",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69660ba8_b3980147",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1956847
+      },
+      "writtenOn": "2024-12-04T08:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b1eb0c_02245387",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c5776e5_e673fe3e",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-12-03T17:14:33Z",
       "side": 1,
       "message": "Can this mutex be removed?",
+      "range": {
+        "startLine": 65,
+        "startChar": 57,
+        "endLine": 66,
+        "endChar": 52
+      },
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3ff455_b05324b6",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1956847
+      },
+      "writtenOn": "2024-12-04T08:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c5776e5_e673fe3e",
       "range": {
         "startLine": 65,
         "startChar": 57,
@@ -128,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "987661d8_feb38965",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1956847
+      },
+      "writtenOn": "2024-12-04T08:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d2564ae_a9742b74",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 57
+      },
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c8e88a1_dcf6f49e",
@@ -141,6 +237,30 @@
       "writtenOn": "2024-12-04T01:05:42Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 157
+      },
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1a4a39_98d1654c",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1956847
+      },
+      "writtenOn": "2024-12-04T08:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c8e88a1_dcf6f49e",
       "range": {
         "startLine": 305,
         "startChar": 0,
@@ -174,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc68d53_68e15631",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1956847
+      },
+      "writtenOn": "2024-12-04T08:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37ef79ab_1f0984c7",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 150
+      },
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8701ab0c_d776289e",
@@ -187,6 +331,30 @@
       "writtenOn": "2024-12-04T01:05:42Z",
       "side": 1,
       "message": "The test should not assume an accelerometer is present",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 19
+      },
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fa4aab0_eaa1fa9f",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1956847
+      },
+      "writtenOn": "2024-12-04T08:29:00Z",
+      "side": 1,
+      "message": "the implementation of getDefaultSensor is as below: \n163  ndk::ScopedAStatus SensorManagerAidl::getDefaultSensor(SensorType in_type,\n164                                                         SensorInfo* _aidl_return) {\n165      ::android::Sensor const* sensor \u003d\n166              getInternalManager().getDefaultSensor(static_cast\u003cint\u003e(in_type));\n167      if (!sensor) {\n168          return ndk::ScopedAStatus::fromServiceSpecificError(ISensorManager::RESULT_NOT_EXIST);\n169      }\n170      *_aidl_return \u003d convertSensor(*sensor);\n171      return ndk::ScopedAStatus::ok();\n\nso we assert true here to see if info is null or not, then we add assert in line 324 to see if info.type is as expected.\n\nwe just use acceleromter to test the aidl interface since TEST_P(SensorManagerTest, GetDefaultAccelerometer) also use it.",
+      "parentUuid": "8701ab0c_d776289e",
       "range": {
         "startLine": 321,
         "startChar": 0,

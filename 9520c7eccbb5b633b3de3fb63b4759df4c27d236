@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30f5f02d_40e90e3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1094493
+      },
+      "writtenOn": "2024-12-04T01:05:42Z",
+      "side": 1,
+      "message": "Thanks for the contribution!",
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0303c29_bb9ed0f9",
@@ -26,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09b1eb0c_02245387",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1094493
+      },
+      "writtenOn": "2024-12-04T01:05:42Z",
+      "side": 1,
+      "message": "Please put these inside a test fixture rather than file-global, for example in `SensorManagerTest` or a new fixture that inherits from it. Also please be sure to rename them to follow the naming conventions for member variables.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c5776e5_e673fe3e",
         "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
         "patchSetId": 7
@@ -42,6 +82,116 @@
         "startChar": 57,
         "endLine": 66,
         "endChar": 52
+      },
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d2564ae_a9742b74",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1094493
+      },
+      "writtenOn": "2024-12-04T01:05:42Z",
+      "side": 1,
+      "message": "Please indent",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "733b4da0_c49266f5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+              "range": {
+                "startLine": 299,
+                "startChar": 0,
+                "endLine": 302,
+                "endChar": 0
+              },
+              "replacement": "        static_cast\u003cuint64_t\u003e(BufferUsage::SENSOR_DIRECT_DATA) |\n        static_cast\u003cuint64_t\u003e(BufferUsage::CPU_READ_OFTEN) |\n        static_cast\u003cuint64_t\u003e(BufferUsage::CPU_WRITE_RARELY);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c8e88a1_dcf6f49e",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1094493
+      },
+      "writtenOn": "2024-12-04T01:05:42Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 157
+      },
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ef79ab_1f0984c7",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1094493
+      },
+      "writtenOn": "2024-12-04T01:05:42Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 150
+      },
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8701ab0c_d776289e",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1094493
+      },
+      "writtenOn": "2024-12-04T01:05:42Z",
+      "side": 1,
+      "message": "The test should not assume an accelerometer is present",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 19
       },
       "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

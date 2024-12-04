@@ -363,6 +363,30 @@
       },
       "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d545607d_dd72977c",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1094493
+      },
+      "writtenOn": "2024-12-04T17:48:12Z",
+      "side": 1,
+      "message": "Yes but GetDefaultAccelerometer has this code which allows the test to pass if there is no accelerometer:\n\n```\n    if (sensorList.empty()) {\n        ASSERT_EQ(ISensorManager::RESULT_NOT_EXIST, res.getServiceSpecificError());\n```\n\nIn this new test there isn\u0027t code to handle the `RESULT_NOT_EXIST` case and skip the rest of the test.",
+      "parentUuid": "6fa4aab0_eaa1fa9f",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 19
+      },
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

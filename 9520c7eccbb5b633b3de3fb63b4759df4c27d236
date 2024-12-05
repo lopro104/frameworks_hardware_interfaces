@@ -387,6 +387,30 @@
       },
       "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d907b1_2dba682d",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1956847
+      },
+      "writtenOn": "2024-12-05T02:21:24Z",
+      "side": 1,
+      "message": "ok.\n\n1.add implementation of GetDefaultAccelerometer to the new case#EnableAndDisableSensor.\n2. it seems GetDefaultAccelerometer is useless after 1.",
+      "parentUuid": "d545607d_dd72977c",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 19
+      },
+      "revId": "9520c7eccbb5b633b3de3fb63b4759df4c27d236",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

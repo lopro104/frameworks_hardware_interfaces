@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7947f7_d10f0d5a",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1094493
+      },
+      "writtenOn": "2024-12-07T01:17:20Z",
+      "side": 1,
+      "message": "Looks like we should have `GTEST_SKIP` here, otherwise the test will still try to enable the (nonexistent) sensor.",
+      "fixSuggestions": [
+        {
+          "fixId": "0f4aec8c_53895052",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "        GTEST_SKIP() \u003c\u003c \"No accelerometer sensor, skipping\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48a63e1975442510ad1679e7d770acfa62fd5db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

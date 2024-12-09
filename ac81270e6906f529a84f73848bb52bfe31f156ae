@@ -16,6 +16,23 @@
       "message": "https://issuetracker.google.com/35570956",
       "revId": "ac81270e6906f529a84f73848bb52bfe31f156ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddd23a86_e0057c1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3776413
+      },
+      "writtenOn": "2024-12-09T19:22:53Z",
+      "side": 1,
+      "message": "git commit",
+      "revId": "ac81270e6906f529a84f73848bb52bfe31f156ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

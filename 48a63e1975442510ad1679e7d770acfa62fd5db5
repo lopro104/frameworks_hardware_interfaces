@@ -34,6 +34,24 @@
       ],
       "revId": "48a63e1975442510ad1679e7d770acfa62fd5db5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c64f4b9_893a27d4",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1956847
+      },
+      "writtenOn": "2024-12-09T06:09:28Z",
+      "side": 1,
+      "message": "got it, Done.",
+      "parentUuid": "be7947f7_d10f0d5a",
+      "revId": "48a63e1975442510ad1679e7d770acfa62fd5db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

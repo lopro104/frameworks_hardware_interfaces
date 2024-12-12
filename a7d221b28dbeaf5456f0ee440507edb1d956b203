@@ -1,0 +1,177 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b344fb02_6a21fcf3",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-12-12T02:06:55Z",
+      "side": 1,
+      "message": "this may wake up spuriously, you can use the predicate variation and check that an event occured with a boolean, which justifies using the lock in both places.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "55224b4a_0ac1b8d3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "        if (e.sensorType \u003d\u003d SensorType::ACCELEROMETER \u0026\u0026 !eventReceived) {\n            eventReceived \u003d true;\n"
+            },
+            {
+              "path": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "        auto res \u003d cv.wait_for(lck, std::chrono::seconds(1), [this]() { return eventReceived; });\n        EXPECT_TRUE(eventReceived) \u003c\u003c \"wait event timeout\";\n"
+            },
+            {
+              "path": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "    bool eventReceived \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a7d221b28dbeaf5456f0ee440507edb1d956b203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc9e05d_7a6fd162",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-12-12T02:06:55Z",
+      "side": 1,
+      "message": "Avoid recursive mutexes.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f06cd5a5_2a208604",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "        std::unique_lock\u003cstd::mutex\u003e lck(mtx);\n"
+            },
+            {
+              "path": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "        std::unique_lock\u003cstd::mutex\u003e lck(mtx);\n"
+            },
+            {
+              "path": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "    std::mutex mtx;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a7d221b28dbeaf5456f0ee440507edb1d956b203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2f0f8d_a64aa01f",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-12-12T02:06:55Z",
+      "side": 1,
+      "message": "nit: prefer `ASSERT_OK(manager_-\u003ecreateEventQueue(mSensorEventCallback, \u0026mSensorEventQueue));` - it will look slightly nicer",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "67232a68_d5a46dd9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+              "range": {
+                "startLine": 332,
+                "startChar": 0,
+                "endLine": 336,
+                "endChar": 0
+              },
+              "replacement": "    ASSERT_OK(manager_-\u003ecreateEventQueue(mSensorEventCallback, \u0026mSensorEventQueue));\n    ASSERT_OK(mSensorEventQueue-\u003eenableSensor(info.sensorHandle, info.minDelayUs, 0));\n"
+            },
+            {
+              "path": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+              "range": {
+                "startLine": 337,
+                "startChar": 0,
+                "endLine": 339,
+                "endChar": 0
+              },
+              "replacement": "    ASSERT_OK(mSensorEventQueue-\u003edisableSensor(info.sensorHandle));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a7d221b28dbeaf5456f0ee440507edb1d956b203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

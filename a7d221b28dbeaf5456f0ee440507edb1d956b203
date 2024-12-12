@@ -62,6 +62,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4653b1a4_bf44a170",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1956847
+      },
+      "writtenOn": "2024-12-12T06:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b344fb02_6a21fcf3",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 61
+      },
+      "revId": "a7d221b28dbeaf5456f0ee440507edb1d956b203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffc9e05d_7a6fd162",
@@ -123,6 +147,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2e0ce1_70246476",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1956847
+      },
+      "writtenOn": "2024-12-12T06:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffc9e05d_7a6fd162",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "a7d221b28dbeaf5456f0ee440507edb1d956b203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a2f0f8d_a64aa01f",
@@ -170,6 +218,30 @@
           ]
         }
       ],
+      "revId": "a7d221b28dbeaf5456f0ee440507edb1d956b203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e853fe94_cca16199",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1956847
+      },
+      "writtenOn": "2024-12-12T06:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a2f0f8d_a64aa01f",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 19
+      },
       "revId": "a7d221b28dbeaf5456f0ee440507edb1d956b203",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

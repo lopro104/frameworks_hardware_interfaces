@@ -314,7 +314,7 @@ TEST_P(SensorManagerTest, CreateGrallocDirectChannel) {
     ASSERT_NE(chan, nullptr);
 }
 
-TEST_P(SensorManagerTest, DISABLED_EnableAndDisableSensor) {
+TEST_P(SensorManagerTest, EnableAndDisableSensor) {
     std::vector<SensorInfo> sensorList;
     auto res = GetSensorList(
         &sensorList, [](const auto& info) { return info.type == SensorType::ACCELEROMETER; });
@@ -332,8 +332,9 @@ TEST_P(SensorManagerTest, DISABLED_EnableAndDisableSensor) {
         ndk::SharedRefBase::make<EventCallback>();
     std::shared_ptr<IEventQueue> mSensorEventQueue;
     ASSERT_OK(manager_->createEventQueue(mSensorEventCallback, &mSensorEventQueue));
-    ASSERT_OK(mSensorEventQueue->enableSensor(info.sensorHandle, info.minDelayUs, 0));
     mSensorEventCallback->waitForEvent();
+    ASSERT_OK(mSensorEventQueue->enableSensor(info.sensorHandle, info.minDelayUs, 0));
+    std::this_thread::sleep_for(500ms);
     ASSERT_OK(mSensorEventQueue->disableSensor(info.sensorHandle));
 }
 

@@ -59,7 +59,7 @@ class EventCallback : public BnEventQueueCallback {
     ~EventCallback() {}
     ndk::ScopedAStatus onEvent(const Event &e) override {
         std::unique_lock<std::mutex> lck(mtx);
-        if (e.sensorType == SensorType::ACCELEROMETER && !eventReceived) {
+        if (e.sensorType == SensorType::ACCELEROMETER && !eventReceived && waitForEventCalled) {
             eventReceived = true;
             cv.notify_all();
         }
@@ -67,6 +67,7 @@ class EventCallback : public BnEventQueueCallback {
     }
     void waitForEvent() {
         std::unique_lock<std::mutex> lck(mtx);
+        waitForEventCalled = true;
         cv.wait_for(lck, std::chrono::seconds(1), [this](){ return eventReceived; });
         EXPECT_TRUE(eventReceived) << "wait event timeout";
     }
@@ -74,6 +75,7 @@ class EventCallback : public BnEventQueueCallback {
     std::mutex mtx;
     std::condition_variable_any cv;
     bool eventReceived = false;
+    bool waitForEventCalled = false;
 };
 
 static inline ::testing::AssertionResult isOk(const ScopedAStatus& status) {
@@ -314,7 +316,7 @@ TEST_P(SensorManagerTest, CreateGrallocDirectChannel) {
     ASSERT_NE(chan, nullptr);
 }
 
-TEST_P(SensorManagerTest, DISABLED_EnableAndDisableSensor) {
+TEST_P(SensorManagerTest, EnableAndDisableSensor) {
     std::vector<SensorInfo> sensorList;
     auto res = GetSensorList(
         &sensorList, [](const auto& info) { return info.type == SensorType::ACCELEROMETER; });

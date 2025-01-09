@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e60545_f0691cb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1094493
+      },
+      "writtenOn": "2025-01-09T16:43:35Z",
+      "side": 1,
+      "message": "Please add `Fixes: 388806836` to link this to the newly created ticket",
+      "revId": "7b113f6bcf56577771d33b0b98fbc93c75f9760f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b5dc59_3d765083",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1094493
+      },
+      "writtenOn": "2025-01-09T16:43:35Z",
+      "side": 1,
+      "message": "The reason the test was failing was because we were hitting this timeout. I think the code change in this CL wouldn\u0027t help this situation (it would just mean that if we receive an event before calling waitForEvent(), we will ignore it and wait on the next one), so instead could you increase this timeout? Since the test isn\u0027t trying to validate performance, I suggest a large timeout like 10 seconds such that if we hit the timeout then we are quite sure it\u0027s because no events were generated at all, not just that the system was slow (which could be expected if it is under heavy load).",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 59
+      },
+      "revId": "7b113f6bcf56577771d33b0b98fbc93c75f9760f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

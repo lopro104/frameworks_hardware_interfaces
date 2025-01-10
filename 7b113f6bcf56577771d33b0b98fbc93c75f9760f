@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "814d7c62_c710fd79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1956847
+      },
+      "writtenOn": "2025-01-10T07:42:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72e60545_f0691cb5",
+      "revId": "7b113f6bcf56577771d33b0b98fbc93c75f9760f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25b5dc59_3d765083",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "increase wait time is added to 10s.",
       "parentUuid": "25b5dc59_3d765083",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 59
+      },
+      "revId": "7b113f6bcf56577771d33b0b98fbc93c75f9760f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d3e99da_2d212d90",
+        "filename": "sensorservice/aidl/vts/VtsHalSensorManagerTargetTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1956847
+      },
+      "writtenOn": "2025-01-10T07:42:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00982d5e_39bf6202",
       "range": {
         "startLine": 72,
         "startChar": 8,

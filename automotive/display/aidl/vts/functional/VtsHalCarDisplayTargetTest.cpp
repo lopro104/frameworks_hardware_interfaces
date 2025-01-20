@@ -27,6 +27,7 @@
 #include <android/binder_process.h>
 #include <android/binder_status.h>
 #include <bufferqueueconverter/BufferQueueConverter.h>
+#include <hidl/ServiceManagement.h>
 
 namespace {
 
@@ -84,6 +85,11 @@ class CarDisplayAidlTest : public ::testing::TestWithParam<std::string> {
 TEST_P(CarDisplayAidlTest, getIGBPObject) {
     LOG(INFO) << "Test getHGraphicBufferProducer method";
 
+    if (!android::hardware::isHidlSupported()) {
+        // This test assumes that HIDL is supported on the target device.
+        GTEST_SKIP() << "Assumption failed; HIDL is not supported.";
+    }
+
     for (const auto& id : mDisplayIds) {
         // Get a display info.
         DisplayDesc desc;
@@ -109,21 +115,6 @@ TEST_P(CarDisplayAidlTest, getIGBPObject) {
     }
 }
 
-TEST_P(CarDisplayAidlTest, showWindow) {
-    LOG(INFO) << "Test showWindow method";
-    for (const auto& id : mDisplayIds) {
-        ASSERT_TRUE(mDisplayProxy->showWindow(id).isOk());
-    }
-}
-
-TEST_P(CarDisplayAidlTest, hideWindow) {
-    LOG(INFO) << "Test hideWindow method";
-
-    for (const auto& id : mDisplayIds) {
-        ASSERT_TRUE(mDisplayProxy->hideWindow(id).isOk());
-    }
-}
-
 TEST_P(CarDisplayAidlTest, getSurface) {
     LOG(INFO) << "Test getSurface method";
 
@@ -140,6 +131,22 @@ TEST_P(CarDisplayAidlTest, getSurface) {
         ANativeWindow* nativeWindow = shimSurface.get();
         ASSERT_EQ(desc.width, ANativeWindow_getWidth(nativeWindow));
         ASSERT_EQ(desc.height, ANativeWindow_getHeight(nativeWindow));
+    }
+}
+
+TEST_P(CarDisplayAidlTest, showWindow) {
+    LOG(INFO) << "Test showWindow method";
+
+    for (const auto& id : mDisplayIds) {
+        ASSERT_TRUE(mDisplayProxy->showWindow(id).isOk());
+    }
+}
+
+TEST_P(CarDisplayAidlTest, hideWindow) {
+    LOG(INFO) << "Test hideWindow method";
+
+    for (const auto& id : mDisplayIds) {
+        ASSERT_TRUE(mDisplayProxy->hideWindow(id).isOk());
     }
 }
 

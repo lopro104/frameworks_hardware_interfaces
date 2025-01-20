@@ -27,12 +27,14 @@
 #include <android/binder_process.h>
 #include <android/binder_status.h>
 #include <bufferqueueconverter/BufferQueueConverter.h>
+#include <hidl/ServiceManagement.h>
 
 namespace {
 
 using ::aidl::android::frameworks::automotive::display::DisplayDesc;
 using ::aidl::android::frameworks::automotive::display::ICarDisplayProxy;
 using ::aidl::android::hardware::common::NativeHandle;
+using ::android::hardware::isHidlSupported;
 
 android::sp<HGraphicBufferProducer> convertNativeHandleToHGBP(const NativeHandle& aidlHandle) {
     native_handle_t* handle = ::android::dupFromAidl(aidlHandle);
@@ -62,6 +64,9 @@ class CarDisplayAidlTest : public ::testing::TestWithParam<std::string> {
         mDisplayProxy = ICarDisplayProxy::fromBinder(ndk::SpAIBinder(binder));
         ASSERT_NE(mDisplayProxy, nullptr);
         LOG(INFO) << "Test target service: " << serviceName;
+        if (!isHidlSupported()) {
+            GTEST_SKIP() << "Hidl is not supported, skip test";
+        }
 
         loadDisplayList();
     }

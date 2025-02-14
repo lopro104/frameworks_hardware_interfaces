@@ -84,6 +84,11 @@ class CarDisplayAidlTest : public ::testing::TestWithParam<std::string> {
 TEST_P(CarDisplayAidlTest, getIGBPObject) {
     LOG(INFO) << "Test getHGraphicBufferProducer method";
 
+    if (!android::hardware::isHidlSupported()) {
+        // This test assumes that HIDL is supported on the target device.
+        GTEST_SKIP() << "Assumption failed; HIDL is not supported.";
+    }
+
     for (const auto& id : mDisplayIds) {
         // Get a display info.
         DisplayDesc desc;
@@ -112,6 +117,10 @@ TEST_P(CarDisplayAidlTest, getIGBPObject) {
 TEST_P(CarDisplayAidlTest, showWindow) {
     LOG(INFO) << "Test showWindow method";
     for (const auto& id : mDisplayIds) {
+        // Get a display info.
+        DisplayDesc desc;
+        ASSERT_TRUE(mDisplayProxy->getDisplayInfo(id, &desc).isOk());
+
         ASSERT_TRUE(mDisplayProxy->showWindow(id).isOk());
     }
 }
@@ -120,6 +129,10 @@ TEST_P(CarDisplayAidlTest, hideWindow) {
     LOG(INFO) << "Test hideWindow method";
 
     for (const auto& id : mDisplayIds) {
+        // Get a display info.
+        DisplayDesc desc;
+        ASSERT_TRUE(mDisplayProxy->getDisplayInfo(id, &desc).isOk());
+
         ASSERT_TRUE(mDisplayProxy->hideWindow(id).isOk());
     }
 }

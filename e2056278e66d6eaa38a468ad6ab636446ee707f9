@@ -16,6 +16,47 @@
       "message": "Changyeon, can you TAL",
       "revId": "e2056278e66d6eaa38a468ad6ab636446ee707f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "334754d4_fb899de1",
+        "filename": "automotive/display/aidl/vts/functional/VtsHalCarDisplayTargetTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1384660
+      },
+      "writtenOn": "2025-02-14T20:04:46Z",
+      "side": 1,
+      "message": "This test must not be skipped.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c86b6939_6c3105be",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "automotive/display/aidl/vts/functional/VtsHalCarDisplayTargetTest.cpp",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e2056278e66d6eaa38a468ad6ab636446ee707f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

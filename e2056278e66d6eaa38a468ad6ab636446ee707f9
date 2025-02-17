@@ -81,6 +81,30 @@
       },
       "revId": "e2056278e66d6eaa38a468ad6ab636446ee707f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e1ee47a_d2e64e8b",
+        "filename": "automotive/display/aidl/vts/functional/VtsHalCarDisplayTargetTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 2044486
+      },
+      "writtenOn": "2025-02-17T15:35:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8e5ef68f_e3819e69",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 0
+      },
+      "revId": "e2056278e66d6eaa38a468ad6ab636446ee707f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

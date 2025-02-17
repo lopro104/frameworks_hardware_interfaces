@@ -57,6 +57,30 @@
       ],
       "revId": "e2056278e66d6eaa38a468ad6ab636446ee707f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e5ef68f_e3819e69",
+        "filename": "automotive/display/aidl/vts/functional/VtsHalCarDisplayTargetTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1384660
+      },
+      "writtenOn": "2025-02-17T05:36:38Z",
+      "side": 1,
+      "message": "Please try https://android-review.git.corp.google.com/c/platform/packages/services/Car/+/3288028 instead.",
+      "parentUuid": "334754d4_fb899de1",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 0
+      },
+      "revId": "e2056278e66d6eaa38a468ad6ab636446ee707f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

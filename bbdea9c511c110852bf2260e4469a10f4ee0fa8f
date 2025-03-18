@@ -16,6 +16,24 @@
       "message": "This interface is meant for logging from vendor processes. Is there a reason you cannot use libstatssocket/libstatspull from the system? Sorry I am not familiar with virt, but I thought mainline code was not for vendor?",
       "revId": "bbdea9c511c110852bf2260e4469a10f4ee0fa8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da59a524_86be498b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1827146
+      },
+      "writtenOn": "2025-03-18T18:20:39Z",
+      "side": 1,
+      "message": "I believe it is due to process in \"vm\" does not have direct access to \"socket on host\". And according to go/vm-to-host-sm the convention is to communicate via Stable Binder APIs (provided by various AIDL services running on host) through proxy implemented by virtualizationmanager",
+      "parentUuid": "83d91591_46e59343",
+      "revId": "bbdea9c511c110852bf2260e4469a10f4ee0fa8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

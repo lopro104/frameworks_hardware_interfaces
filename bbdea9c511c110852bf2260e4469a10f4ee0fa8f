@@ -34,6 +34,24 @@
       "parentUuid": "83d91591_46e59343",
       "revId": "bbdea9c511c110852bf2260e4469a10f4ee0fa8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ec3771_5589d0ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2025-03-27T20:41:54Z",
+      "side": 1,
+      "message": "+1 to @sharaienko@google.com\u0027s explanation. The process doing the logging is inside the VM and with binder RPC we can use the stable interface everywhere without needing to write another.",
+      "parentUuid": "da59a524_86be498b",
+      "revId": "bbdea9c511c110852bf2260e4469a10f4ee0fa8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
